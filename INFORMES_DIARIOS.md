@@ -47,17 +47,6 @@
 - **Automatización:** Integrar catálogo KEV de CISA en flujo de priorización de tickets, automatizar alertas ante nuevas adiciones con deadline federal, orquestar contención inicial para CVEs críticos.
 - **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL.
 
-## 6. Contexto de seguimiento
-
-| CVE | Estado | Acción |
-|---|---|---|
-| CVE-2026-136716 (Drupal) | 🟢 | Vigente, plazo 30/11, sin cambios |
-| CVE-2026-120705/129243 (GeoServer) | 🟢 | Vigente, plazo 30/11, sin cambios |
-| CVE-2026-133469 (Xen Orchestra) | 🔴 | Plazo 28/11 vencido, verificar cierre |
-| CVE-2026-133323/133303/133275/133311/133324 (Mitel) | 🔴 | Plazo 28/11 vencido, verificar cierre |
-| CVE-2026-103406 (HPE Juniper) | 🔴 | Plazo 28/11 vencido, verificar cierre |
-| CVE-2023-25914/25915, CVE-2025-41450 (Danfoss) | 🟡 | Plazo 28/11 (algunos 09/12), verificar cierre |
-
 ## META DEL PANEL (no se muestra en la tarjeta)
 
 `json
@@ -114,15 +103,6 @@
 - Mejora de proceso: Inventario de instancias GeoServer/Drupal/Traefik, verificación de versiones EOL.
 
 
-## 6. Contexto de seguimiento
-
-| CVE | Estado | Acción |
-|---|---|---|
-| CVE-2026-136716 (Drupal) | 🟢 | Nuevo en KEV 27/11, follow-up de CVE-2026-132165 (SA-CORE-2026-017), sin cambios adicionales |
-| CVE-2026-120705/129243 (GeoServer) | 🟡 | Nuevos en KEV 27/11, explotación activa desde 25/11 (watchTowr honeypot) |
-| CVE-2026-137481 (Traefik) | 🟡 | Publicado 27/11, sin KEV |
-| CVE-2026-137738 (RealVNC) | 🟡 | Publicado 27/11, sin KEV |
-
 ## 1. Atender primero
 
 ### Top 5 atacar hoy
@@ -162,15 +142,6 @@
 - Automatización: Integrar KEV en el flujo de parcheo con alertas de plazo.
 - Mejora de proceso: Inventario de plugins WordPress y versiones de Budibase.
 
-
-## 6. Contexto de seguimiento
-
-| CVE | Estado | Acción |
-|---|---|---|
-| CVE-2026-133323 y otros Mitel MiCollab | 🟢 | Sin novedades desde 25/11 |
-| CVE-2026-133469 Xen Orchestra | 🟢 | Sin novedades |
-| CVE-2026-103406 HPE Juniper | 🟢 | Sin novedades |
-| CVE-2026-129713 Danfoss | 🟢 | Sin parche, mitigaciones vigentes |
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 
@@ -227,13 +198,6 @@
 - **Automatización:** Integrar catálogo KEV de CISA en flujo de priorización de tickets, automatizar alertas ante nuevas adiciones con deadline federal, orquestar contención inicial para CVEs críticos.
 - **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL.
 
-## 6. Contexto de seguimiento
-
-| CVE | Estado | Acción |
-|---|---|---|
-| CVE-2026-134624 (N-able MailAssure) | 🟢 | Sin novedades, parche 20261121.1943 disponible |
-| CVEs deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall) | 🟡 | Verificar cierre |
-
 ## META DEL PANEL (no se muestra en la tarjeta)
 <!--
 {"fecha":"2026-11-25","cves":[{"id":"CVE-2026-133275","producto":"Mitel MiCollab","cvss":5.3,"severidad":"Media","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab, restringir acceso externo AWV, revisar logs de subida de archivos","epss":null,"iocs":[],"sigma":"detection: Mitel_micollab_arbitrary_file_upload","playbook":{"triage":["Verificar versión MiCollab","Revisar logs AWV"],"contencion":["Restringir acceso externo AWV","Aplicar parche"],"verificacion":["Confirmar versión 10.3.0.18","Validar logs limpios"]}}, {"id":"CVE-2026-133303","producto":"Mitel MiCollab","cvss":9.0,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab, revisar inyección XML en AWV","epss":null,"iocs":[],"sigma":"detection: Mitel_micollab_xml_injection","playbook":{"triage":["Verificar versión","Revisar logs XML"],"contencion":["Aplicar parche","Restringir AWV"],"verificacion":["Confirmar parche","Validar sin comandos ejecutados"]}}, {"id":"CVE-2026-133311","producto":"Mitel MiCollab","cvss":5.9,"severidad":"Media","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab, revisar accesos no autorizados","epss":null,"iocs":[],"sigma":"detection: Mitel_micollab_unauth_access","playbook":{"triage":["Verificar versión","Revisar logs de acceso"],"contencion":["Aplicar parche"],"verificacion":["Confirmar versión","Validar sin fugas"]}}, {"id":"CVE-2026-133323","producto":"Mitel MiCollab","cvss":10.0,"severidad":"Critica","mitre":{"id":"T1059","nombre":"Command and Scripting Interpreter"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab, buscar ejecución de comandos en AWV","epss":null,"iocs":[],"sigma":"detection: Mitel_micollab_command_injection","playbook":{"triage":["Verificar versión","Buscar comandos ejecutados"],"contencion":["Aplicar parche","Aislar AWV"],"verificacion":["Confirmar versión","Validar sin RCE"]}}, {"id":"CVE-2026-133324","producto":"Mitel MiCollab","cvss":5.3,"severidad":"Media","mitre":{"id":"T1078","nombre":"Valid Accounts"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab, revisar bypass de autenticación","epss":null,"iocs":[],"sigma":"detection: Mitel_micollab_auth_bypass","playbook":{"triage":["Verificar versión","Revisar logs auth"],"contencion":["Aplicar parche"],"verificacion":["Confirmar versión","Validar auth"]}}, {"id":"CVE-2026-133469","producto":"Vates Xen Orchestra","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1078","nombre":"Valid Accounts"},"explotacion":"KEV","parche":"Parchear Xen Orchestra","runbook":"Parchear, bloquear IP 91.211.251.112, revisar tokens vacíos","epss":null,"iocs":["91.211.251.112:8001","ustar3rqxgnskzgnwkgpofgtvxevm6cx3lxdbwt4mndtveqyaohid.onion:3333"],"sigma":"detection: Xen_orchestra_empty_json_token_bypass","playbook":{"triage":["Revisar tokens vacíos","Buscar acciones admin"],"contencion":["Bloquear IPs","Parchear"],"verificacion":["Confirmar parche","Validar sin bypass"]}}, {"id":"CVE-2026-103406","producto":"HPE Juniper Session Smart","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1059","nombre":"Command and Scripting Interpreter"},"explotacion":"KEV","parche":"Actualizar Session Smart","runbook":"Actualizar, revisar salt minion IDs sospechosos","epss":null,"iocs":[],"sigma":"detection: Juniper_session_smart_salt_minion_injection","playbook":{"triage":["Revisar salt minion IDs","Buscar comandos root"],"contencion":["Actualizar firmware"],"verificacion":["Confirmar versión","Validar sin RCE"]}}, {"id":"CVE-2023-25914","producto":"Danfoss AK-SM 800A","cvss":8.8,"severidad":"Alta","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar firmware","runbook":"Parchear firmware, revisar acceso XML","epss":null,"iocs":[],"sigma":"detection: Danfoss_aksm800a_path_traversal","playbook":{"triage":["Verificar firmware","Revisar logs XML"],"contencion":["Parchear"],"verificacion":["Confirmar firmware","Validar sin traversal"]}}, {"id":"CVE-2023-25915","producto":"Danfoss AK-SM 800A","cvss":9.9,"severidad":"Critica","mitre":{"id":"T1059","nombre":"Command and Scripting Interpreter"},"explotacion":"KEV","parche":"Actualizar firmware","runbook":"Parchear firmware, buscar comandos ejecutados","epss":null,"iocs":[],"sigma":"detection: Danfoss_aksm800a_command_injection","playbook":{"triage":["Verificar firmware","Buscar comandos"],"contencion":["Parchear"],"verificacion":["Confirmar firmware","Validar sin RCE"]}}, {"id":"CVE-2025-41450","producto":"Danfoss AK-SM 800A","cvss":8.5,"severidad":"Alta","mitre":{"id":"T1078","nombre":"Valid Accounts"},"explotacion":"KEV","parche":"Actualizar firmware","runbook":"Parchear firmware, revisar informes web generados","epss":null,"iocs":[],"sigma":"detection: Danfoss_aksm800a_info_disclosure","playbook":{"triage":["Verificar firmware","Revisar informes web"],"contencion":["Parchear"],"verificacion":["Confirmar firmware","Validar sin fuga"]}}, {"id":"CVE-2026-129713","producto":"Danfoss AK-SM 8xxA","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"sin explotacion confirmada","parche":"Sin parche (previsto 5.5.X), mitigaciones temporales","runbook":"Aplicar VPN/Strict mode/aislamiento, monitorear CGI POST","epss":null,"iocs":[],"sigma":"detection: Danfoss_aksm8xxa_cgi_buffer_overflow","playbook":{"triage":["Verificar versión ≤5.4.0","Monitorear CGI POST"],"contencion":["VPN/Strict mode","Aislar red OT"],"verificacion":["Confirmar mitigaciones","Validar sin explotación"]}}],"otras_amenazas":[{"nombre":"Shahid Kaveh (Cyber Aveng3rs)","tipo":"APT","resumen":"Unidad cibernética iraní vinculada a ataques a supermercados europeos usando Danfoss AK-SM 800A."}]}
@@ -288,13 +252,6 @@
 - **Automatización:** Integrar catálogo KEV de CISA en flujo de priorización de tickets, automatizar alertas ante nuevas adiciones con deadline federal, orquestar contención inicial para CVEs críticos.
 - **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL.
 
-## 6. Contexto de seguimiento
-
-| CVE | Estado | Acción |
-|---|---|---|
-| CVE-2026-134624 (N-able MailAssure) | 🟢 | Sin novedades |
-| CVEs deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall) | 🟡 | Verificar cierre |
-
 ## META DEL PANEL (no se muestra en la tarjeta)
 
 -->json
@@ -345,27 +302,6 @@ echo done
 4. 🟡 **Mejoras de proceso:** Documentar estado de remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno.
 
 
-## 6. Contexto de seguimiento
-- CVE-2026-134624 (N-able MailAssure): Nuevo en KEV el 23/11, deadline 26/11.
-- CVE-2026-124194 (Outlook): Sin cambios, deadline 24/11.
-- CVE-2026-59310 (vCenter): Sin cambios, deadline 23/11 vencida.
-- CVE-2026-129448 (Roller): Sin cambios, deadline 23/11 vencida.
-- CVE-2026-76466 (Expressway): Sin cambios, deadline 23/11 vencida.
-- CVE-2024-10441 (Synology DSM): Sin cambios, deadline 23/11 vencida.
-- CVE-2026-123007 (NGINX): Sin cambios.
-- CVE-2025-42884 (SAP NetWeaver): Sin cambios, deadline 23/11 vencida.
-- CVE-2026-19868 (SonicWall): Sin cambios.
-
-
----
-
-# 📡 Informe CTI Diario - 2026-11-22
-
-**Fecha del informe:** 23/11/2026  **Cobertura:** Novedades del domingo 22 de noviembre de 2026 (America/Santiago)
-**Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-
-> ⚡ **Resumen:** CISA no añadió nuevos CVEs al KEV el 22/11. Se reporta por primera vez CVE-2026-124194 (Microsoft Outlook spoofing, CVSS 6.5, KEV, deadline federal 24/11) con explotación activa y fuga de hash NTLMv2. La prioridad sigue siendo cerrar los CVEs con deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall).
-
 ## 1. Atender primero
 
 ### Top 5 atacar hoy
@@ -400,16 +336,6 @@ echo done
 2. 🟠 **Threat hunting:** Buscar conexiones SMB/NTLM anómalas desde endpoints, buscar webshells en NGINX, buscar RPC anómalos en Expressway.
 3. 🟡 **Tuning de detecciones:** Alertar ante nuevas adiciones KEV, mantener reglas Sigma/YARA existentes.
 4. 🟡 **Mejoras de proceso:** Documentar estado de remediación por CVE antes de deadlines 23/11 y 24/11.
-
-
-## 6. Contexto de seguimiento
-- CVE-2026-59310 (vCenter): Sin cambios, deadline 23/11.
-- CVE-2026-129448 (Roller): Sin cambios, deadline 23/11.
-- CVE-2026-76466 (Expressway): Sin cambios, deadline 23/11.
-- CVE-2024-10441 (Synology DSM): Sin cambios, deadline 23/11.
-- CVE-2026-123007 (NGINX): Sin cambios.
-- CVE-2025-42884 (SAP NetWeaver): Sin cambios, deadline 23/11.
-- CVE-2026-19868 (SonicWall): Sin cambios.
 
 
 ## 1. Atender primero
@@ -447,29 +373,6 @@ echo done
 3. 🟢 **Tuning de detecciones:** Mantener reglas Sigma/YARA existentes, alertar ante nuevas adiciones KEV.
 4. 🟢 **Mejoras de proceso:** Documentar estado de remediación por CVE antes del deadline 23/11.
 
-
-## 5. Contexto de seguimiento
-
-| CVE | Estado | Acción |
-|---|---|---|
-| CVE-2024-10441 (Synology DSM) — KEV desde 18/11, deadline 23/11, ransomware C3RB3R. Sin cambios. | 🟡 | - |
-| CVE-2026-123007 y hermanos (NGINX) — PoC público. Sin cambios. | 🟡 | - |
-| CVE-2026-59310 (VMware vCenter) — KEV desde 20/11, deadline 23/11. Sin cambios. | 🟡 | - |
-| CVE-2026-129448 (Apache Roller) — KEV desde 20/11, deadline 23/11. Sin cambios. | 🟡 | - |
-| CVE-2026-76466 (Cisco Expressway) — KEV desde 20/11, deadline 23/11. Sin cambios. | 🟡 | - |
-| CVE-2025-42884 (SAP NetWeaver EP) — KEV desde 20/11, deadline 23/11. Sin cambios. | 🟡 | - |
-| CVE-2026-19868 (SonicWall SonicOS) — KEV desde 06/11. Sin cambios. | 🟡 | - |
-
----
-
-Informe CTI Diario — 2026-11-20
-
-**Fecha del informe:** 21/11/2026  **Cobertura:** Novedades del viernes 20 de noviembre de 2026 (America/Santiago)
-**Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-
-> 📌 **Resumen:** CISA añadió 4 CVEs al KEV el 20/11 con deadline federal 23/11: VMware vCenter (CVE-2026-59310, directory traversal, 9.8), Apache Roller (CVE-2026-129448, deserialización XML-RPC, 9.8), Cisco Expressway (CVE-2026-76466, credenciales hard-coded, 9.8) y SAP NetWeaver Enterprise Portal (CVE-2025-42884, SQL injection, 6.5). Parchear antes del 23/11, asumir compromiso si no es posible.
-
----
 
 ## 1. Atender primero
 
@@ -612,38 +515,6 @@ Informe CTI Diario — 2026-11-20
   - **Triage:** Inventariar firewalls SonicWall con SSLVPN, verificar versión SonicOS, revisar logs de auth SSLVPN.
   - **Contención:** Actualizar a 7.3.4-7013/8.2.3-8015, deshabilitar SSLVPN si no se usa, forzar MFA en todos los métodos de auth.
   - **Verificación:** Confirmar versión parcheada, validar que MFA se aplique en todos los métodos, auditar accesos VPN.
-
----
-
-## 6. Contexto de seguimiento (sin cambios respecto al 18/11)
-
-| CVE | Estado | Acción |
-|---|---|---|
-| **CVE-2026-115731 (Puppet Enterprise)** | 🟢 | Deadline federal 01/12. Sin novedades el 20/11 |
-| **CVE-2024-10441 (Synology DSM)** | 🟢 | Ransomware C3RB3R activo. Sin novedades el 20/11 |
-| **CVE-2026-123007 y hermanos (NGINX)** | 🟢 | PoC público. Sin novedades el 20/11 |
-| **CVE-2026-90817 (REDCap)** | 🟢 | Deadline federal 21/11. Sin novedades el 20/11 |
-| **CVE-2026-90436 (Apache Axis 1.X)** | 🟢 | Deadline federal 21/11. Sin novedades el 20/11 |
-| **CVE-2026-40217 (LiteLLM)** | 🟢 | Deadline federal 02/12. Sin novedades el 20/11 |
-| **CVE-2026-124194 (Outlook, NTLMv2 leak)** | 🟢 | Sin cambios |
-| **Dispositivos EOL (D-Link, DrayTek)** | 🟢 | Sin cambios, pendiente de reemplazo |
-
----
-
-
----
-
-Ahora inserto esto en el documento. La entrada más reciente actual es del 18/11. Necesito poner la del 20/11 arriba.<|end|><|start|><|start|>assistant to=shell<|channel|>analysis <|constrain|>xml<|message|><rfl:Parameter name="command">
-cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
-
----
-
-# 🔴 Informe CTI Diario — 2026-11-18
-
-**Fecha del informe:** 19/11/2026  **Cobertura:** Novedades del martes 18 de noviembre de 2026 (America/Santiago)
-**Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-
-> 📌 **Resumen:** CISA añadió 4 CVEs al KEV el 18/11: Synology DSM (CVE-2024-10441, CVSS 9.8, explotado por ransomware C3RB3R), LiteLLM (CVE-2026-40217, RCE), Apache Axis 1.X (CVE-2026-90436, RCE unauth), REDCap (CVE-2026-90817, RCE unauth). Además se publicaron 5 CVEs críticos de NGINX (CVE-2026-123007, CVSS 9.2) con PoC público y explotación confirmada en cloud. Priorizar Synology (ransomware activo) y NGINX (PoC público).
 
 ---
 
@@ -790,30 +661,6 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ---
 
-## 6. Contexto de seguimiento (sin cambios respecto al 17/11)
-
-| CVE | Estado | Acción |
-|---|---|---|
-| **CVE-2026-115731 (Puppet Enterprise)** | 🟢 | Deadline federal 01/12. Sin novedades el 18/11 |
-| **CVE-2026-116779 (FreeSWITCH)** | 🟢 | En KEV desde 09/11. Sin novedades el 18/11 |
-| **CVE-2026-123039 (Check Point Gaia) y CVE-2026-114713 (UnrealIRCd)** | 🟢 | Deadline federal 16/11 cumplido. Sin novedades |
-| **CVE-2026-124194 (Outlook, NTLMv2 leak)** | 🟢 | Sin cambios |
-| **Dispositivos EOL (D-Link, DrayTek)** | 🟢 | Sin cambios, pendiente de reemplazo |
-
----
-
-
----
-
-# 📋 Informe CTI Diario — 2026-11-17
-
-**Fecha del informe:** 18/11/2026  **Cobertura:** Novedades del lunes 17 de noviembre de 2026 (America/Santiago)
-**Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-
-> 💡 **Resumen:** CISA añadió un nuevo CVE al KEV el 17/11: CVE-2026-115731 (Perforce Puppet Enterprise, deserialización, CVSS 4.0 9.4), con fecha federal de remediación el 01/12. Explotación confirmada, parche disponible desde el 03/11 (PE 2026.0.1/2025.12.1/2023.8.13 y Puppet Core 9.1.3/8.22.2). Revisar autosigning de certificados y certificados emitidos. Sin otras adiciones al KEV ese día.
-
----
-
 ## 1. Atender primero
 
 | # | Prioridad | Acción |
@@ -869,20 +716,6 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 - **Producto afectado:** Mismas líneas que CVE-2026-115731.
 - **Explotación:** Sin evidencia de explotación (no figura en KEV).
 - **Mitigación:** Se corrige en las mismas versiones, parchear una corrige ambas.
-
----
-
-## 6. Contexto de seguimiento (sin cambios respecto al 16/11)
-
-| CVE | Estado | Acción |
-|---|---|---|
-| **CVE-2026-123039 (Check Point Gaia)** y **CVE-2026-114713 (UnrealIRCd)** | 🟢 | Deadline federal 16/11 cumplido. Sin novedades adicionales. Sistemas sin parchear deben asumirse comprometidos |
-| **CVE-2026-124194 (Outlook, NTLMv2 leak)** | 🟢 | Sin cambios, controles de bloqueo NTLM saliente vigentes |
-| **PHP2Shell (CVE-2026-109618/109619)** | 🟢 | Explotación activa contra portales Mobile Access y PAN-OS, sin novedades el 17/11 |
-| **Dispositivos EOL (D-Link, DrayTek)** | 🟢 | Sin cambios, pendiente de reemplazo o segmentación |
-
----
-
 
 ---
 
@@ -978,28 +811,6 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ---
 
-## 5. Contexto de seguimiento (sin cambios respecto al 15/11)
-
-| CVE | Estado | Acción |
-|---|---|---|
-| **CVE-2026-123039 (Check Point Gaia)** y **CVE-2026-114713 (UnrealIRCd)** | 🟢 | Vencimiento federal cumplido el 16/11. Sin novedades adicionales. Un gateway/servidor sin parchear debe asumirse comprometido |
-| **CVE-2026-124194 (Outlook, NTLMv2 leak)** | 🟢 | Sin cambios, controles de bloqueo NTLM saliente vigentes |
-| **PHP2Shell (CVE-2026-109618/109619)** | 🟢 | Explotación activa contra portales Mobile Access y PAN-OS, sin novedades el 16/11 |
-| **Siemens Desigo / Node2Shell (CVE-2026-111497)** | 🟡 | Advisory ICSA-26-316-02 del 12/11, pendiente de análisis detallado |
-
----
-
-
----
-
-
-**Fecha del informe:** 16/11/2026  **Cobertura:** Novedades del sábado 15 de noviembre de 2026 (America/Santiago)
-**Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-
-> 💡 **Resumen:** Sin nuevas adiciones al KEV (última: 13/11). NVD publicó 112 CVEs el 15/11, 15 críticos, ninguno explotado. Prioridad real sigue siendo Check Point Gaia + UnrealIRCd (vencimiento federal **16/11**). Acción inmediata: Verificar parcheo antes de esa fecha.
-
----
-
 ## 1. Atender primero
 
 | # | Prioridad | Acción |
@@ -1078,20 +889,6 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ---
 
-## 5. Contexto de seguimiento (sin cambios respecto al 14/11)
-
-| CVE | Estado | Acción |
-|---|---|---|
-| **CVE-2026-123039 (Check Point Gaia)** y **CVE-2026-114713 (UnrealIRCd)** | 🟢 | Siguen en KEV, vencimiento federal 16/11. Sin novedades adicionales el 15/11. Un gateway sin parchear el 17/11 debe asumirse comprometido |
-| **CVE-2026-124194 (Outlook, NTLMv2 leak)** | 🟢 | Sin cambios, controles de bloqueo NTLM saliente vigentes |
-| **PHP2Shell (CVE-2026-109618/109619)** | 🟢 | Explotación activa contra portales Mobile Access y PAN-OS, sin novedades el 15/11 |
-| **Siemens Desigo / Node2Shell (CVE-2026-111497)** | 🟡 | Advisory ICSA-26-316-02 del 12/11, pendiente de análisis detallado |
-
----
-
-
----
-
 ## 1. Atender primero
 
 | # | Prioridad | Acción |
@@ -1138,19 +935,6 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 | 🔴 CVE-2026-126173 | Crítica | Plugin WordPress "AutomatorWP Pro" (webhook addon) | Bypass de autorización → reset de contraseña de cualquier usuario | Requiere configuración específica de webhooks |
 
 > ℹ️ Ninguno figura en el KEV ni tiene PoC pública confirmada a la fecha de consulta.
-
----
-
-## 5. Contexto de seguimiento (sin cambios respecto al 13/11)
-
-| CVE | Estado | Acción |
-|---|---|---|
-| **CVE-2026-123039 (Check Point Gaia)** y **CVE-2026-114713 (UnrealIRCd)** | 🟢 | Siguen en KEV con vencimiento federal 16/11. Sin novedades de explotación adicionales reportadas el 14/11 |
-| **CVE-2026-124194 (Outlook, NTLMv2 leak)** | 🟢 | Sin cambios, controles de bloqueo NTLM saliente siguen vigentes |
-| **PHP2Shell (CVE-2026-109618/109619)** | 🟢 | Sin cambios, explotación activa confirmada también contra interfaces de gestión PAN-OS |
-
----
-
 
 ---
 
