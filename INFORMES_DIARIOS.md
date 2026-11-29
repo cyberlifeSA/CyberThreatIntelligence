@@ -47,18 +47,6 @@
 - **Automatización:** Integrar catálogo KEV de CISA en flujo de priorización de tickets; automatizar alertas ante nuevas adiciones con deadline federal; orquestar contención inicial para CVEs críticos.
 - **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE; usar fechas KEV (BOD 26-04) como SLA interno; mantener inventario actualizado de activos expuestos y versiones EOL.
 
-## Tabla comparativa
-
-| CVE | Producto | CVSS | Explotación | Plazo FCEB | Estado |
-|---|---|---|---|---|---|
-| CVE-2026-136716 | Drupal Core | 9.8 | KEV | 30/11 | Vigente |
-| CVE-2026-129243 | GeoServer | 8.8 | KEV | 30/11 | Vigente |
-| CVE-2026-120705 | GeoServer | 8.6 | KEV | 30/11 | Vigente |
-| CVE-2026-133469 | Xen Orchestra | 9.8 | KEV + activa | 28/11 | Vencido |
-| CVE-2026-133323 | Mitel MiCollab | 10.0 | KEV | 28/11 | Vencido |
-| CVE-2026-103406 | HPE Juniper | 9.8 | KEV + activa | 28/11 | Vencido |
-| CVE-2023-25915 | Danfoss AK-SM 800A | 9.9 | KEV | 28/11 | Vencido |
-
 ## 6. Contexto de seguimiento
 
 - CVE-2026-136716 (Drupal): Vigente, plazo 30/11; sin cambios.
@@ -173,15 +161,6 @@
 - Mejora de proceso: Inventario de plugins WordPress y versiones de Budibase.
 
 
-## Tabla comparativa
-
-| CVE | Producto | CVSS | Explotación | Acción |
-|---|---|---|---|---|
-| CVE-2026-133968 | MONAI Label | 9.8 | KEV | Actualizar + aislar |
-| CVE-2026-134624 | N-able MailAssure | 9.1 | KEV | Actualizar + restringir API |
-| CVE-2026-133951 | WP Simple Membership | 9.8 | PoC | Actualizar plugin |
-| CVE-2026-137498/99 | Budibase | 8.X-9.8 | NVD | Actualizar a 4.0.0+ |
-
 ## 6. Contexto de seguimiento
 
 - CVE-2026-133323 y otros Mitel MiCollab: Sin novedades desde 25/11.
@@ -245,22 +224,6 @@
 - **Automatización:** Integrar catálogo KEV de CISA en flujo de priorización de tickets; automatizar alertas ante nuevas adiciones con deadline federal; orquestar contención inicial para CVEs críticos.
 - **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE; usar fechas KEV (BOD 26-04) como SLA interno; mantener inventario actualizado de activos expuestos y versiones EOL.
 
-## Tabla comparativa
-
-| CVE | Producto | CVSS | Explotación | Plazo FCEB |
-|---|---|---|---|---|
-| CVE-2026-133275 | Mitel MiCollab | 5.3 | KEV | 28/11 |
-| CVE-2026-133303 | Mitel MiCollab | 9.0 | KEV | 28/11 |
-| CVE-2026-133311 | Mitel MiCollab | 5.9 | KEV | 09/12 |
-| CVE-2026-133323 | Mitel MiCollab | 10.0 | KEV | 28/11 |
-| CVE-2026-133324 | Mitel MiCollab | 5.3 | KEV | 28/11 |
-| CVE-2026-133469 | Vates Xen Orchestra | 9.8 | KEV + activa | 28/11 |
-| CVE-2026-103406 | HPE Juniper Session Smart | 9.8 | KEV + activa | 28/11 |
-| CVE-2023-25914 | Danfoss AK-SM 800A | 8.8 | KEV | 28/11 |
-| CVE-2023-25915 | Danfoss AK-SM 800A | 9.9 | KEV | 28/11 |
-| CVE-2025-41450 | Danfoss AK-SM 800A | 8.5 | KEV | 09/12 |
-| CVE-2026-129713 | Danfoss AK-SM 8xxA | 9.8/9.3 | Sin parche | N/A |
-
 ## 6. Contexto de seguimiento
 
 - CVE-2026-134624 (N-able MailAssure): Sin novedades; parche 20261121.1943 disponible.
@@ -320,14 +283,6 @@
 - **Tuning de detecciones:** Crear/refinar reglas Sigma y YARA para patrones de ataque de Idunno AntiCsrf, Drupal Core, Optimizely; ajustar umbrales para reducir falsos positivos reportados por SOC L1.
 - **Automatización:** Integrar catálogo KEV de CISA en flujo de priorización de tickets; automatizar alertas ante nuevas adiciones con deadline federal; orquestar contención inicial para CVEs críticos.
 - **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE; usar fechas KEV (BOD 26-04) como SLA interno; mantener inventario actualizado de activos expuestos y versiones EOL.
-
-## Tabla comparativa
-
-| CVE | Producto | CVSS | Explotación | Plazo FCEB |
-|---|---|---|---|---|
-| CVE-2026-131914 | Idunno AntiCsrf | 9.8 | KEV | 27/11 |
-| CVE-2026-132165 | Drupal Core | 9.8 | KEV + activa | 27/11 |
-| CVE-2026-132224 | Optimizely Web Experimentation | 8.1 | KEV + activa | 27/11 |
 
 ## 6. Contexto de seguimiento
 
