@@ -32,11 +32,11 @@
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **CVE-2026-133469 (Xen Orchestra, plazo 28/11 vencido):** Crear ticket de incidente; revisar tokens de autenticación vacíos y bloquear IOC 91.211.251.112:8001 / dominio .onion:3333; clasificar como crítica y derivar a SOC L2 por explotación activa confirmada; comentar en el ticket la contención inmediata.
-2. 🔴 **Mitel MiCollab (5 CVEs, plazo 28/11 vencido):** Crear ticket de incidente; verificar parche 10.3.0.18; revisar logs de subida de archivos y comandos del componente AWV; clasificar como crítica y escalar a SOC L2; comentar cada ticket con el estado de explotación (KEV).
-3. 🔴 **CVE-2026-136716 (Drupal Core, plazo 30/11):** Crear ticket de incidente; revisar accesos a install.php y cambios en la cuenta 1 (user 1); clasificar como crítica; derivar a SOC L2 por RCE vía installer expuesto; comentar la acción de contención.
-4. 🟠 **CVE-2026-120705/129243 (GeoServer, plazo 30/11):** Crear ticket de incidente; revisar requests WFS GetFeatureById con ID malicioso y stored queries no autorizados en wfs/query; clasificar como alta; escalar a SOC L2 para evaluación de impacto; registrar comentarios sobre explotación (KEV/calle).
-5. 🟠 **HPE Juniper Session Smart y Danfoss AK-SM 800A (plazos 28/11 vencidos):** Crear ticket; verificar cierre de parche y mitigaciones (VPN, Strict mode, aislamiento OT); registrar comentarios sobre estado de explotación; escalar solo los TP confirmados a SOC L2.
+1. 🔴 **CVE-2026-133469 (Xen Orchestra, plazo 28/11 vencido):** Gestionar alerta; revisar tokens de autenticación vacíos y bloquear IOC 91.211.251.112:8001 / dominio .onion:3333; clasificar como crítica y derivar a SOC L2 por explotación activa confirmada; comentar en la alerta la contención inmediata.
+2. 🔴 **Mitel MiCollab (5 CVEs, plazo 28/11 vencido):** Gestionar alerta; verificar parche 10.3.0.18; revisar logs de subida de archivos y comandos del componente AWV; clasificar como crítica y escalar a SOC L2; comentar cada alerta con el estado de explotación (KEV).
+3. 🔴 **CVE-2026-136716 (Drupal Core, plazo 30/11):** Gestionar alerta; revisar accesos a install.php y cambios en la cuenta 1 (user 1); clasificar como crítica; derivar a SOC L2 por RCE vía installer expuesto; registrar la acción de contención en la alerta.
+4. 🟠 **CVE-2026-120705/129243 (GeoServer, plazo 30/11):** Gestionar alerta; revisar requests WFS GetFeatureById con ID malicioso y stored queries no autorizados en wfs/query; clasificar como alta; escalar a SOC L2 para evaluación de impacto; registrar comentarios sobre explotación (KEV/calle).
+5. 🟠 **HPE Juniper Session Smart y Danfoss AK-SM 800A (plazos 28/11 vencidos):** Gestionar alerta; verificar cierre de parche y mitigaciones (VPN, Strict mode, aislamiento OT); registrar en la alerta el estado de explotación; escalar solo los TP confirmados a SOC L2.
 6. 🟢 **Triage general:** Revisar todas las alertas del día; clasificar FP (falsos positivos) y TP (verdaderos positivos); comentar en cada alerta el motivo de clasificación; escalar solo los TP confirmados a SOC L2.
 
 ## 3. Recomendaciones SOC L2
@@ -231,10 +231,10 @@
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **CVE-2026-133323 (Mitel MiCollab, CVSS 10.0, plazo 28/11 vencido):** Crear ticket de incidente; verificar parche 10.3.0.18; revisar logs de subida de archivos y comandos del componente AWV; clasificar como crítica; derivar a SOC L2 por inyección de comandos OS activa; comentar en el ticket la contención inmediata.
-2. 🔴 **CVE-2026-133469 (Xen Orchestra, plazo 28/11 vencido):** Crear ticket de incidente; revisar tokens de autenticación vacíos; bloquear IOC 91.211.251.112:8001 y dominio .onion:3333; clasificar como crítica; derivar a SOC L2 por bypass de autenticación explotado en la calle; comentar cada ticket con estado KEV.
-3. 🔴 **CVE-2026-103406 (HPE Juniper Session Smart, plazo 28/11 vencido):** Crear ticket de incidente; verificar parche; revisar salt minion IDs sospechosos; clasificar como crítica; derivar a SOC L2 por inyección de comandos OS vía salt minion; comentar contención inmediata.
-4. 🟠 **Danfoss AK-SM 800A (3 CVEs, plazo 28/11 vencido) y CVE-2026-129713 (sin parche):** Crear ticket; aplicar mitigaciones temporales (VPN, Strict mode, aislamiento de red OT); clasificar como alta; escalar a SOC L2 para evaluación de impacto en entorno OT; registrar comentarios sobre estado de explotación.
+1. 🔴 **CVE-2026-133323 (Mitel MiCollab, CVSS 10.0, plazo 28/11 vencido):** Gestionar alerta; verificar parche 10.3.0.18; revisar logs de subida de archivos y comandos del componente AWV; clasificar como crítica; derivar a SOC L2 por inyección de comandos OS activa; comentar en la alerta la contención inmediata.
+2. 🔴 **CVE-2026-133469 (Xen Orchestra, plazo 28/11 vencido):** Gestionar alerta; revisar tokens de autenticación vacíos; bloquear IOC 91.211.251.112:8001 y dominio .onion:3333; clasificar como crítica; derivar a SOC L2 por bypass de autenticación explotado en la calle; comentar cada alerta con estado KEV.
+3. 🔴 **CVE-2026-103406 (HPE Juniper Session Smart, plazo 28/11 vencido):** Gestionar alerta; verificar parche; revisar salt minion IDs sospechosos; clasificar como crítica; derivar a SOC L2 por inyección de comandos OS vía salt minion; registrar contención inmediata en la alerta.
+4. 🟠 **Danfoss AK-SM 800A (3 CVEs, plazo 28/11 vencido) y CVE-2026-129713 (sin parche):** Gestionar alerta; aplicar mitigaciones temporales (VPN, Strict mode, aislamiento de red OT); clasificar como alta; escalar a SOC L2 para evaluación de impacto en entorno OT; registrar en la alerta el estado de explotación.
 5. 🟢 **Triage general:** Revisar todas las alertas del día; clasificar FP (falsos positivos) y TP (verdaderos positivos); comentar en cada alerta el motivo de clasificación; escalar solo los TP confirmados a SOC L2.
 
 ## 3. Recomendaciones SOC L2
@@ -306,11 +306,11 @@
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **CVE-2026-132165 (Drupal Core, plazo 27/11):** Crear ticket de incidente; actualizar Drupal Core; revisar instaladores; buscar RCE Fail2Install; clasificar como crítica; derivar a SOC L2; comentar contención inmediata en el ticket.
-2. 🔴 **CVE-2026-131914 (Idunno AntiCsrf):** Crear ticket de incidente; parchear componente AntiCsrf; buscar deserialización de datos no confiables; clasificar como crítica; derivar a SOC L2.
-3. 🟠 **CVE-2026-132224 (Optimizely Web Experimentation):** Crear ticket de incidente; auditar scripts Optimizely en sitios web; verificar integridad de CDN; buscar skimmers de tarjetas (CNN, BBC, Zoom); clasificar como alta; escalar a SOC L2 para evaluación de impacto.
-4. 🔴 **CVE-2026-134624 (N-able MailAssure):** Crear ticket de incidente; actualizar a 20261121.1943; rotar credenciales y API tokens; clasificar como crítica; derivar a SOC L2 por SSRF explotado en la calle; comentar cada ticket con estado KEV.
-5. 🔴 **CVE-2026-59310 (VMware vCenter, deadline vencida):** Crear ticket de incidente; parchear vCenter a versión fija; clasificar como crítica; derivar a SOC L2 por RCE activo con ransomware.
+1. 🔴 **CVE-2026-132165 (Drupal Core, plazo 27/11):** Gestionar alerta; actualizar Drupal Core; revisar instaladores; buscar RCE Fail2Install; clasificar como crítica; derivar a SOC L2; registrar contención inmediata en la alerta en el ticket.
+2. 🔴 **CVE-2026-131914 (Idunno AntiCsrf):** Gestionar alerta; parchear componente AntiCsrf; buscar deserialización de datos no confiables; clasificar como crítica; derivar a SOC L2.
+3. 🟠 **CVE-2026-132224 (Optimizely Web Experimentation):** Gestionar alerta; auditar scripts Optimizely en sitios web; verificar integridad de CDN; buscar skimmers de tarjetas (CNN, BBC, Zoom); clasificar como alta; escalar a SOC L2 para evaluación de impacto.
+4. 🔴 **CVE-2026-134624 (N-able MailAssure):** Gestionar alerta; actualizar a 20261121.1943; rotar credenciales y API tokens; clasificar como crítica; derivar a SOC L2 por SSRF explotado en la calle; comentar cada alerta con estado KEV.
+5. 🔴 **CVE-2026-59310 (VMware vCenter, deadline vencida):** Gestionar alerta; parchear vCenter a versión fija; clasificar como crítica; derivar a SOC L2 por RCE activo con ransomware.
 6. 🟢 **Triage general:** Revisar todas las alertas del día; clasificar FP (falsos positivos) y TP (verdaderos positivos); comentar en cada alerta el motivo de clasificación; escalar solo los TP confirmados a SOC L2.
 
 ## 3. Recomendaciones SOC L2
@@ -864,9 +864,9 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **CVE-2026-115731 (Perforce Puppet Enterprise, deadline federal 01/12):** Crear ticket de incidente; parchear a PE 2026.0.1 / 2025.12.1 / 2023.8.13 (o Puppet Core 9.1.3/8.22.2) y reiniciar Puppet Server; revisar autosigning y certificados emitidos; clasificar como crítica; derivar a SOC L2; comentar contención inmediata.
-2. 🔴 **CVE-2026-123039 (Check Point Gaia, vencimiento federal 16/11 cumplido):** Crear ticket de incidente; verificar parche Jumbo Hotfix; si el gateway sigue sin parchear, asumir compromiso y cazar IOCs (webshells TSGA/TSProxy, `/tmp/dynamic_socket`, `destroy_v6`); clasificar como crítica; derivar a SOC L2.
-3. 🔴 **CVE-2026-124194 (Outlook, fuga de hash NTLMv2):** Crear ticket de incidente; aplicar updates de Office noviembre 2026; bloquear SMB/NTLM saliente a Internet; clasificar como crítica; derivar a SOC L2; comentar cada ticket con estado de explotación.
+1. 🔴 **CVE-2026-115731 (Perforce Puppet Enterprise, deadline federal 01/12):** Gestionar alerta; parchear a PE 2026.0.1 / 2025.12.1 / 2023.8.13 (o Puppet Core 9.1.3/8.22.2) y reiniciar Puppet Server; revisar autosigning y certificados emitidos; clasificar como crítica; derivar a SOC L2; registrar contención inmediata en la alerta.
+2. 🔴 **CVE-2026-123039 (Check Point Gaia, vencimiento federal 16/11 cumplido):** Gestionar alerta; verificar parche Jumbo Hotfix; si el gateway sigue sin parchear, asumir compromiso y cazar IOCs (webshells TSGA/TSProxy, `/tmp/dynamic_socket`, `destroy_v6`); clasificar como crítica; derivar a SOC L2.
+3. 🔴 **CVE-2026-124194 (Outlook, fuga de hash NTLMv2):** Gestionar alerta; aplicar updates de Office noviembre 2026; bloquear SMB/NTLM saliente a Internet; clasificar como crítica; derivar a SOC L2; comentar cada alerta con estado de explotación.
 4. 🟢 **Triage general:** Revisar todas las alertas del día; clasificar FP (falsos positivos) y TP (verdaderos positivos); comentar en cada alerta el motivo de clasificación; escalar solo los TP confirmados a SOC L2.
 
 ## 3. Recomendaciones SOC L2
@@ -936,8 +936,8 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **Clasificación y tickets (CVEs críticos):** Crear tickets de incidente para Check Point Gaia, UnrealIRCd y ConnectWise ScreenConnect; clasificar cada alerta como crítica; derivar inmediatamente a SOC L2 por vencimiento federal del 16/11 y explotación activa; comentar en cada ticket la acción de contención inmediata.
-2. 🟠 **Clasificación y tickets (CVEs altos):** Crear tickets para D-Link DSL-6740C, DrayTek Vigor2960 y N-able N-central; clasificar como alta prioridad; escalar a SOC L2 para evaluación de impacto; registrar comentarios sobre estado de explotación (KEV/EOL/sin parche).
+1. 🔴 **Clasificación y tickets (CVEs críticos):** Gestionar alertas de Check Point Gaia, UnrealIRCd y ConnectWise ScreenConnect; clasificar cada alerta como crítica; derivar inmediatamente a SOC L2 por vencimiento federal del 16/11 y explotación activa; comentar en cada ticket la acción de contención inmediata.
+2. 🟠 **Clasificación y tickets (CVEs altos):** Gestionar alertas de D-Link DSL-6740C, DrayTek Vigor2960 y N-able N-central; clasificar como alta prioridad; escalar a SOC L2 para evaluación de impacto; registrar en la alerta el estado de explotación (KEV/EOL/sin parche).
 3. 🟢 **Triage general:** Revisar todas las alertas del día; clasificar FP (falsos positivos) y TP (verdaderos positivos); comentar en cada alerta el motivo de clasificación; escalar solo los TP confirmados a SOC L2.
 
 ## 3. Recomendaciones SOC L2
