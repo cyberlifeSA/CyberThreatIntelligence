@@ -52,7 +52,7 @@
 
 ### En simple
 
-El 28/11 no se registraron nuevas adiciones al catálogo KEV de CISA. El día marcó el vencimiento del plazo federal (28/11) para las vulnerabilidades añadidas el 25/11: cinco en Mitel MiCollab, una en HPE Juniper Session Smart, tres en Danfoss AK-SM 800A y una en Vates Xen Orchestra. Estas ya fueron documentadas en el informe del 25/11; la acción prioritaria es verificar que las remediaciones se completaron. Las vulnerabilidades de GeoServer y Drupal (añadidas el 27/11) mantienen plazo hasta el 30/11.
+El 28/11 no se registraron nuevas adiciones al catálogo KEV de CISA. El día marcó el vencimiento del plazo federal (28/11) para las vulnerabilidades añadidas el 25/11: Cinco en Mitel MiCollab, una en HPE Juniper Session Smart, tres en Danfoss AK-SM 800A y una en Vates Xen Orchestra. Estas ya fueron documentadas en el informe del 25/11; la acción prioritaria es verificar que las remediaciones se completaron. Las vulnerabilidades de GeoServer y Drupal (añadidas el 27/11) mantienen plazo hasta el 30/11.
 
 ### Detalle técnico
 
@@ -72,12 +72,12 @@ No se identificaron CVE nuevos con explotación confirmada en la calle el 28/11.
 
 ## 6. Contexto de seguimiento
 
-- CVE-2026-136716 (Drupal): vigente, plazo 30/11; sin cambios.
-- CVE-2026-120705/129243 (GeoServer): vigente, plazo 30/11; sin cambios.
-- CVE-2026-133469 (Xen Orchestra): plazo 28/11 vencido; verificar cierre.
-- CVE-2026-133323/133303/133275/133311/133324 (Mitel): plazo 28/11 vencido; verificar cierre.
-- CVE-2026-103406 (HPE Juniper): plazo 28/11 vencido; verificar cierre.
-- CVE-2023-25914/25915, CVE-2025-41450 (Danfoss): plazo 28/11 (algunos 09/12); verificar cierre.
+- CVE-2026-136716 (Drupal): Vigente, plazo 30/11; sin cambios.
+- CVE-2026-120705/129243 (GeoServer): Vigente, plazo 30/11; sin cambios.
+- CVE-2026-133469 (Xen Orchestra): Plazo 28/11 vencido; verificar cierre.
+- CVE-2026-133323/133303/133275/133311/133324 (Mitel): Plazo 28/11 vencido; verificar cierre.
+- CVE-2026-103406 (HPE Juniper): Plazo 28/11 vencido; verificar cierre.
+- CVE-2023-25914/25915, CVE-2025-41450 (Danfoss): Plazo 28/11 (algunos 09/12); verificar cierre.
 
 
 ## META DEL PANEL (no se muestra en la tarjeta)
@@ -94,7 +94,7 @@ No se identificaron CVE nuevos con explotación confirmada en la calle el 28/11.
 **Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
 **Leyenda de severidad:** 🔴 Crítica (9-10) 🟠 Alta (7-8.9) 🟡 Media (4-6.9) 🟢 Baja (<4).
 
-> 🔴 **Resumen en 30 segundos:** CISA añadió 3 CVE al KEV el 27/11: dos de GeoServer (CVE-2026-120705, CVE-2026-129243) y uno de Drupal Core (CVE-2026-136716), todos con plazo FCEB 30/11 y explotación activa. Los de GeoServer se encadenan con otros CVE para lograr RCE no autenticado.
+> 🔴 **Resumen en 30 segundos:** CISA añadió 3 CVE al KEV el 27/11: Dos de GeoServer (CVE-2026-120705, CVE-2026-129243) y uno de Drupal Core (CVE-2026-136716), todos con plazo FCEB 30/11 y explotación activa. Los de GeoServer se encadenan con otros CVE para lograr RCE no autenticado.
 
 ## 1. Turno de vigilancia — qué atender primero
 
@@ -130,11 +130,11 @@ No se identificaron CVE nuevos con explotación confirmada en la calle el 28/11.
 
 ## 3. Recomendaciones SOC L2
 
-- Hardening: restringir acceso a install.php en Drupal; deshabilitar WFS anónimo en GeoServer; restringir middlewares de Traefik.
-- Threat hunting: buscar stored queries no autorizados en GeoServer; accesos a install.php en Drupal; requests con service param prefijado.
-- Tuning: crear reglas Sigma/YARA para patrones de XML injection en WFS y bypass de autorización por prefijo.
-- Automatización: integrar KEV en flujo de parcheo con alertas de plazo 3 días.
-- Mejora de proceso: inventario de instancias GeoServer/Drupal/Traefik; verificación de versiones EOL.
+- Hardening: Restringir acceso a install.php en Drupal; deshabilitar WFS anónimo en GeoServer; restringir middlewares de Traefik.
+- Threat hunting: Buscar stored queries no autorizados en GeoServer; accesos a install.php en Drupal; requests con service param prefijado.
+- Tuning: Crear reglas Sigma/YARA para patrones de XML injection en WFS y bypass de autorización por prefijo.
+- Automatización: Integrar KEV en flujo de parcheo con alertas de plazo 3 días.
+- Mejora de proceso: Inventario de instancias GeoServer/Drupal/Traefik; verificación de versiones EOL.
 
 
 ## 5. Hallazgos
@@ -153,8 +153,8 @@ GeoServer es un servidor de mapas de código abierto muy usado por gobiernos y u
 - **Impacto:** lectura arbitraria de archivos locales + SSRF; encadenado con otros CVE para RCE no autenticado
 - **Mitigación:** actualizar a 2.27.7/2.28.6/3.0.2 y GeoTools 33.7/34.6/35.2; restringir WFS anónimo; bloquear service param con slash en proxy
 - **IOCs:** requests WFS GetFeatureById con ID malicioso; stored queries en data directory wfs/query
-- **Sigma:** `selection: cs-uri-query|contains: 'GetFeatureById' AND cs-uri-query|contains: '..'` (detección simplificada)
-- **Playbook:** Triage: verificar versión GeoServer y exposición WFS. Contención: restringir WFS anónimo, bloquear slash en service param. Verificación: revisar wfs/query por stored queries no creados, cambiar contraseñas admin.
+- **Sigma:** `selection: Cs-uri-query|contains: 'GetFeatureById' AND cs-uri-query|contains: '..'` (detección simplificada)
+- **Playbook:** Triage: Verificar versión GeoServer y exposición WFS. Contención: Restringir WFS anónimo, bloquear slash en service param. Verificación: Revisar wfs/query por stored queries no creados, cambiar contraseñas admin.
 
 **CVE-2026-129243 — OSGeo GeoServer Incorrect Authorization**
 - **CVE:** CVE-2026-129243 | **CVSS 3.1:** 8.8 (High) | **CWE:** CWE-863 | **EPSS:** no disponible
@@ -164,8 +164,8 @@ GeoServer es un servidor de mapas de código abierto muy usado por gobiernos y u
 - **Impacto:** bypass de service-level security rules vía prefixed service param (x/WFS), permite crear/deletar stored queries
 - **Mitigación:** mismo parche (2.27.7/2.28.6/3.0.2); bloquear service param con slash en proxy
 - **IOCs:** requests con service param prefijado (x/WFS); stored queries no autorizados
-- **Sigma:** `selection: cs-uri-query|contains: 'service=x/'`
-- **Playbook:** Triage: verificar versión y reglas de service security. Contención: bloquear slash en service param. Verificación: auditar stored queries y logs de acceso.
+- **Sigma:** `selection: Cs-uri-query|contains: 'service=x/'`
+- **Playbook:** Triage: Verificar versión y reglas de service security. Contención: Bloquear slash en service param. Verificación: Auditar stored queries y logs de acceso.
 
 **CVE-2026-136716 — Drupal Core Improper Check**
 - **CVE:** CVE-2026-136716 | **CVSS 3.1:** 9.8 (Critical, CISA-ADP) | **CWE:** CWE-754 | **EPSS:** 1.2%
@@ -175,8 +175,8 @@ GeoServer es un servidor de mapas de código abierto muy usado por gobiernos y u
 - **Impacto:** takeover del sitio vía installer expuesto en estado de instalación inusual/incompleto
 - **Mitigación:** actualizar a 10.6.23/11.3.23/11.4.14; ejecutar update.php; asegurar install.php
 - **IOCs:** accesos a install.php; cambios en cuenta 1 (user 1)
-- **Sigma:** `selection: cs-uri-stem|endswith: '/install.php' AND cs-status: 200`
-- **Playbook:** Triage: verificar versión Drupal y exposición de install.php. Contención: bloquear install.php en WAF/proxy. Verificación: ejecutar update.php; verificar cuenta 1; revisar logs.
+- **Sigma:** `selection: Cs-uri-stem|endswith: '/install.php' AND cs-status: 200`
+- **Playbook:** Triage: Verificar versión Drupal y exposición de install.php. Contención: Bloquear install.php en WAF/proxy. Verificación: Ejecutar update.php; verificar cuenta 1; revisar logs.
 
 **CVE-2026-137481 — Traefik Auth Middleware Bypass**
 - **CVE:** CVE-2026-137481 | **CVSS:** 9.3 | **EPSS:** no disponible
@@ -186,8 +186,8 @@ GeoServer es un servidor de mapas de código abierto muy usado por gobiernos y u
 - **Impacto:** bypass de middlewares de autenticación vía paths como /..;x/
 - **Mitigación:** actualizar a 2.11.62/3.7.18
 - **IOCs:** requests con paths /..;x/
-- **Sigma:** `selection: cs-uri-stem|contains: '/..;'`
-- **Playbook:** Triage: verificar versión Traefik. Contención: actualizar. Verificación: probar middleware con path malicioso.
+- **Sigma:** `selection: Cs-uri-stem|contains: '/..;'`
+- **Playbook:** Triage: Verificar versión Traefik. Contención: Actualizar. Verificación: Probar middleware con path malicioso.
 
 **CVE-2026-137738 — RealVNC Viewer Out-of-bounds Write**
 - **CVE:** CVE-2026-137738 | **CVSS:** 9.8 | **EPSS:** no disponible
@@ -198,14 +198,14 @@ GeoServer es un servidor de mapas de código abierto muy usado por gobiernos y u
 - **Mitigación:** actualizar a versión corregida
 - **IOCs:** no disponibles
 - **Sigma:** no disponible
-- **Playbook:** Triage: verificar versión RealVNC. Contención: actualizar. Verificación: confirmar versión parcheada.
+- **Playbook:** Triage: Verificar versión RealVNC. Contención: Actualizar. Verificación: Confirmar versión parcheada.
 
 ## 6. Contexto de seguimiento
 
-- CVE-2026-136716 (Drupal): nuevo en KEV 27/11, follow-up de CVE-2026-132165 (SA-CORE-2026-017); sin cambios adicionales.
-- CVE-2026-120705/129243 (GeoServer): nuevos en KEV 27/11; explotación activa desde 25/11 (watchTowr honeypot).
-- CVE-2026-137481 (Traefik): publicado 27/11, sin KEV.
-- CVE-2026-137738 (RealVNC): publicado 27/11, sin KEV.
+- CVE-2026-136716 (Drupal): Nuevo en KEV 27/11, follow-up de CVE-2026-132165 (SA-CORE-2026-017); sin cambios adicionales.
+- CVE-2026-120705/129243 (GeoServer): Nuevos en KEV 27/11; explotación activa desde 25/11 (watchTowr honeypot).
+- CVE-2026-137481 (Traefik): Publicado 27/11, sin KEV.
+- CVE-2026-137738 (RealVNC): Publicado 27/11, sin KEV.
 
 
 ## 1. Turno de vigilancia — qué atender primero
@@ -241,11 +241,11 @@ GeoServer es un servidor de mapas de código abierto muy usado por gobiernos y u
 
 ## 3. Recomendaciones SOC L2
 
-- Hardening: restringir endpoints de API y servicios de etiquetado a redes de confianza.
-- Threat hunting: buscar IOCs de deserialización y SSRF en logs de aplicación.
-- Tuning: crear reglas de detección para patrones de deserialización insegura y SSRF.
-- Automatización: integrar KEV en el flujo de parcheo con alertas de plazo.
-- Mejora de proceso: inventario de plugins WordPress y versiones de Budibase.
+- Hardening: Restringir endpoints de API y servicios de etiquetado a redes de confianza.
+- Threat hunting: Buscar IOCs de deserialización y SSRF en logs de aplicación.
+- Tuning: Crear reglas de detección para patrones de deserialización insegura y SSRF.
+- Automatización: Integrar KEV en el flujo de parcheo con alertas de plazo.
+- Mejora de proceso: Inventario de plugins WordPress y versiones de Budibase.
 
 
 ## 5. Hallazgos
@@ -260,29 +260,29 @@ MONAI Label es una herramienta de etiquetado de imágenes médicas que tiene una
 - CVSS: 9.8 (Crítica). CWE: CWE-502 (Deserialization of Untrusted Data).
 - MITRE ATT&CK: T1190 (Exploit Public-Facing Application); T1059 (Command and Scripting Interpreter).
 - Productos: MONAI Label (versiones afectadas según fabricante). Explotación: KEV (añadido 23/11/2026, plazo 26/11).
-- Impacto: ejecución remota de código sin autenticación en el servicio de etiquetado.
-- Mitigación: actualizar a versión corregida; aislar servicio; deshabilitar deserialización insegura.
+- Impacto: Ejecución remota de código sin autenticación en el servicio de etiquetado.
+- Mitigación: Actualizar a versión corregida; aislar servicio; deshabilitar deserialización insegura.
 
 **CVE-2026-134624 — N-able MailAssure (SSRF)**
 - CVSS: 9.1 (Alta). CWE: CWE-918 (Server-Side Request Forgery).
 - MITRE ATT&CK: T1190 (Exploit Public-Facing Application); T1090 (Proxy).
 - Productos: N-able MailAssure (versiones afectadas). Explotación: KEV (añadido 23/11/2026, plazo 26/11).
-- Impacto: sondeo de servicios internos y envío de datos elaborados.
-- Mitigación: actualizar; restringir API a IPs de confianza.
+- Impacto: Sondeo de servicios internos y envío de datos elaborados.
+- Mitigación: Actualizar; restringir API a IPs de confianza.
 
 **CVE-2026-133951 — WordPress Simple Membership (escalación de privilegios)**
 - CVSS: 9.8 (Crítica). CWE: CWE-269 (Improper Privilege Management).
 - MITRE ATT&CK: T1078 (Valid Accounts); T1136 (Create Account).
 - Productos: Simple Membership plugin ≤ 4.8.9. Explotación: PoC/NVD (publicado 26/11/2026).
-- Impacto: escalación de privilegios a administrador.
-- Mitigación: actualizar plugin; auditar usuarios.
+- Impacto: Escalación de privilegios a administrador.
+- Mitigación: Actualizar plugin; auditar usuarios.
 
 **CVE-2026-137498/137499 — Budibase (prototype pollution + bypass de auth)**
 - CVSS: 8.x-9.8. CWE: CWE-1321 (Prototype Pollution), CWE-287 (Improper Authentication).
 - MITRE ATT&CK: T1190 (Exploit Public-Facing Application); T1078 (Valid Accounts).
 - Productos: Budibase Server 3.39.18 a 3.41.x (antes de 4.0.0). Explotación: NVD (publicado 26/11/2026).
-- Impacto: borrado de filtros MongoDB y toma de control de cuentas globales.
-- Mitigación: actualizar a 4.0.0+.
+- Impacto: Borrado de filtros MongoDB y toma de control de cuentas globales.
+- Mitigación: Actualizar a 4.0.0+.
 
 ### Tabla comparativa
 
@@ -295,10 +295,10 @@ MONAI Label es una herramienta de etiquetado de imágenes médicas que tiene una
 
 ## 6. Contexto de seguimiento
 
-- CVE-2026-133323 y otros Mitel MiCollab: sin novedades desde 25/11.
-- CVE-2026-133469 Xen Orchestra: sin novedades.
-- CVE-2026-103406 HPE Juniper: sin novedades.
-- CVE-2026-129713 Danfoss: sin parche, mitigaciones vigentes.
+- CVE-2026-133323 y otros Mitel MiCollab: Sin novedades desde 25/11.
+- CVE-2026-133469 Xen Orchestra: Sin novedades.
+- CVE-2026-103406 HPE Juniper: Sin novedades.
+- CVE-2026-129713 Danfoss: Sin parche, mitigaciones vigentes.
 
 
 ## META DEL PANEL (no se muestra en la tarjeta)
@@ -364,17 +364,17 @@ CISA añadió 10 vulnerabilidades al catálogo KEV el 25/11. Cinco afectan Mitel
 
 ### Detalle técnico
 
-**CVE-2026-133275** — Mitel MiCollab (AWV): subida arbitraria de archivos, CVSS 5.3. Versiones ≤10.3. Parche: 10.3.0.18.
-**CVE-2026-133303** — Mitel MiCollab (AWV): inyección XML → ejecución de comandos, CVSS 9.0. Versiones ≤10.3. Parche: 10.3.0.18.
-**CVE-2026-133311** — Mitel MiCollab (AWV): acceso no autorizado / fuga de info, CVSS 5.9. Versiones ≤10.3. Parche: 10.3.0.18.
-**CVE-2026-133323** — Mitel MiCollab (AWV): inyección de comandos OS, CVSS 10.0. Versiones ≤10.3. Parche: 10.3.0.18.
-**CVE-2026-133324** — Mitel MiCollab (AWV): bypass de autenticación, CVSS 5.3. Versiones ≤10.3. Parche: 10.3.0.18.
-**CVE-2026-133469** — Vates Xen Orchestra: bypass de autenticación mediante token con objeto JSON vacío, CVSS 9.8. Explotado desde 91.211.251.112:8001 y dominio .onion:3333.
-**CVE-2026-103406** — HPE Juniper Session Smart Conductor/Router: inyección de comandos OS via salt minion ID, CVSS 9.8. Explotado (reportado al SIRT).
-**CVE-2023-25914** — Danfoss AK-SM 800A: path traversal via interfaz XML, CVSS 8.8.
-**CVE-2023-25915** — Danfoss AK-SM 800A: validación de entrada incorrecta → ejecución de comandos, CVSS 9.9.
-**CVE-2025-41450** — Danfoss AK-SM 800A: autenticación incorrecta → fuga de info (IPs, usuarios, nombres de tienda), CVSS 8.5.
-**CVE-2026-129713** — Danfoss AK-SM 8xxA: buffer overflow en handler CGI no autenticado, CVSS 9.8/9.3. Sin parche (previsto en 5.5.x). Mitigaciones: VPN, Strict mode, aislamiento.
+**CVE-2026-133275** — Mitel MiCollab (AWV): Subida arbitraria de archivos, CVSS 5.3. Versiones ≤10.3. Parche: 10.3.0.18.
+**CVE-2026-133303** — Mitel MiCollab (AWV): Inyección XML → ejecución de comandos, CVSS 9.0. Versiones ≤10.3. Parche: 10.3.0.18.
+**CVE-2026-133311** — Mitel MiCollab (AWV): Acceso no autorizado / fuga de info, CVSS 5.9. Versiones ≤10.3. Parche: 10.3.0.18.
+**CVE-2026-133323** — Mitel MiCollab (AWV): Inyección de comandos OS, CVSS 10.0. Versiones ≤10.3. Parche: 10.3.0.18.
+**CVE-2026-133324** — Mitel MiCollab (AWV): Bypass de autenticación, CVSS 5.3. Versiones ≤10.3. Parche: 10.3.0.18.
+**CVE-2026-133469** — Vates Xen Orchestra: Bypass de autenticación mediante token con objeto JSON vacío, CVSS 9.8. Explotado desde 91.211.251.112:8001 y dominio .onion:3333.
+**CVE-2026-103406** — HPE Juniper Session Smart Conductor/Router: Inyección de comandos OS via salt minion ID, CVSS 9.8. Explotado (reportado al SIRT).
+**CVE-2023-25914** — Danfoss AK-SM 800A: Path traversal via interfaz XML, CVSS 8.8.
+**CVE-2023-25915** — Danfoss AK-SM 800A: Validación de entrada incorrecta → ejecución de comandos, CVSS 9.9.
+**CVE-2025-41450** — Danfoss AK-SM 800A: Autenticación incorrecta → fuga de info (IPs, usuarios, nombres de tienda), CVSS 8.5.
+**CVE-2026-129713** — Danfoss AK-SM 8xxA: Buffer overflow en handler CGI no autenticado, CVSS 9.8/9.3. Sin parche (previsto en 5.5.x). Mitigaciones: VPN, Strict mode, aislamiento.
 
 ### Tabla comparativa
 
@@ -394,8 +394,8 @@ CISA añadió 10 vulnerabilidades al catálogo KEV el 25/11. Cinco afectan Mitel
 
 ## 6. Contexto de seguimiento
 
-- CVE-2026-134624 (N-able MailAssure): sin novedades; parche 20261121.1943 disponible.
-- CVEs deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall): verificar cierre.
+- CVE-2026-134624 (N-able MailAssure): Sin novedades; parche 20261121.1943 disponible.
+- CVEs deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall): Verificar cierre.
 
 
 ## META DEL PANEL (no se muestra en la tarjeta)
@@ -1460,4 +1460,22 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 - **PHP2Shell (CVE-2026-109618/109619, CVSSv4 9.2)**: explotación activa confirmada también contra **interfaces de gestión PAN-OS** además de los portales Mobile Access de Check Point.
 
 ---
+---
 
+## 7. Recomendación basada en el informe reciente y resumen de la semana
+
+### Informe más reciente (28/11)
+No hubo nuevas adiciones al KEV el 28/11. Los plazos FCEB del 28/11 vencieron para los CVE añadidos el 25/11 (Mitel MiCollab, HPE Juniper, Danfoss AK-SM 800A, Vates Xen Orchestra). Las vulnerabilidades de GeoServer y Drupal (añadidas el 27/11) mantienen plazo hasta el 30/11.
+
+### Resumen de la semana pasada (23/11 al 28/11)
+Durante la semana se añadieron al KEV de CISA: CVE-2026-134624 (N-able MailAssure, SSRF), CVE-2026-132165 (Drupal Core, RCE Fail2Install), CVE-2026-131914 (Idunno AntiCsrf), CVE-2026-132224 (Optimizely, skimming), CVE-2026-133968 (MONAI Label, deserialización), CVE-2026-134624 (N-able MailAssure), CVE-2026-133469 (Xen Orchestra, bypass auth), CVE-2026-133323 (Mitel MiCollab, CVSS 10.0), CVE-2026-103406 (HPE Juniper, inyección de comandos), CVE-2026-136716 (Drupal Core, installer), CVE-2026-120705 y CVE-2026-129243 (GeoServer, cadena RCE), CVE-2026-137481 (Traefik, bypass auth), CVE-2026-137738 (RealVNC Viewer, out-of-bounds write).
+
+### Posibles alertas que pueden entrar y cómo actuar
+
+1. **Plazo 30/11 (GeoServer y Drupal):** verificar que los parches se aplicaron. Si no, aislar los sistemas y buscar IOCs (stored queries no autorizados, accesos a install.php, cambios en cuenta 1).
+2. **Plazos 28/11 vencidos (Xen Orchestra, Mitel MiCollab, HPE Juniper, Danfoss):** verificar cierre de remediación. Si no se parchearon, asumir compromiso y cazar IOCs.
+3. **CVE-2026-129713 (Danfoss AK-SM 8xxA, sin parche):** aplicar mitigaciones temporales (VPN, Strict mode, aislamiento de red OT) hasta que esté disponible el parche 5.5.x.
+4. **CVE-2026-137481 (Traefik) y CVE-2026-137738 (RealVNC Viewer):** sin explotación confirmada en KEV, pero críticos. Actualizar a las versiones corregidas y revisar middlewares de autenticación y logs de acceso.
+5. **Monitoreo continuo:** vigilar nuevas adiciones al KEV de CISA, nuevas publicaciones en NVD y reportes de fabricantes para CVE críticos en productos empresariales. Integrar KEV en el flujo de priorización de tickets con alertas automáticas ante nuevas adiciones con deadline federal.
+6. **Acción inmediata SOC L1:** priorizar verificación de cierre de plazos vencidos (28/11) y preparar parches para los CVE con plazo 30/11. Escalar a SOC L2 cualquier indicador de compromiso confirmado.
+7. **Acción SOC L2:** hardening de sistemas expuestos, threat hunting de IOCs de la semana, tuning de reglas Sigma/YARA y documentación de estado de remediación por CVE.
