@@ -22,11 +22,11 @@
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - CVE-2026-136716 (Drupal Core ) | RCE vía installer expuesto; actualizar + update.php + asegurar install.php. Plazo 30/11. |
-| 2 | 🟠 P1 - GeoServer (CVE-2026-120705/129243) | Explotación activa, cadena RCE no autenticado; parchear y revisar stored queries. Plazo 30/11. |
-| 3 | 🔴 P2 - CVE-2026-133469 (Vates Xen Orchestra ) | Bypass de autenticación activo; verificar cierre del plazo 28/11. |
-| 4 | 🔴 P2 - Mitel MiCollab (5 CVEs) | Verificar parche 10.3.0.18; revisar logs de subida de archivos y comandos (plazo 28/11). |
-| 5 | 🟠 P2 - HPE Juniper / Danfoss | Verificar cierre de plazos 28/11 (Juniper Session Smart, Danfoss AK-SM 800A). |
+| 1 | 🔴 CVE-2026-136716 (Drupal Core) | RCE vía installer expuesto; actualizar + update.php + asegurar install.php. Plazo 30/11. |
+| 2 | 🟠 CVE-2026-120705/129243 (GeoServer) | Explotación activa, cadena RCE no autenticado; parchear y revisar stored queries. Plazo 30/11. |
+| 3 | 🔴 CVE-2026-133469 (Vates Xen Orchestra) | Bypass de autenticación activo; verificar cierre del plazo 28/11. |
+| 4 | 🔴 Mitel MiCollab (5 CVEs) | Verificar parche 10.3.0.18; revisar logs de subida de archivos y comandos (plazo 28/11). |
+| 5 | 🟠 HPE Juniper / Danfoss | Verificar cierre de plazos 28/11 (Juniper Session Smart, Danfoss AK-SM 800A). |
 | 6 | 🟢 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
 
 > ℹ️ No hubo nuevas adiciones al KEV el 28/11. CISA KEV en versión 2026.11.27. Los plazos FCEB del 28/11 corresponden a CVEs añadidos el 25/11.
@@ -109,10 +109,10 @@ No se identificaron CVE nuevos con explotación confirmada en la calle el 28/11.
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - CVE-2026-136716 (Drupal Core ) | RCE vía installer expuesto; actualizar + update.php + asegurar install.php. |
-| 2 | 🟠 P1 - GeoServer (CVE-2026-120705/129243) | Explotación activa, cadena RCE no autenticado; parchear y revisar stored queries. |
-| 3 | 🔴 P2 - CVE-2026-137481 (Traefik ) | Bypass de middleware de autenticación; actualizar. |
-| 4 | 🔴 P2 - CVE-2026-137738 (RealVNC Viewer ) | Out-of-bounds write; actualizar. |
+| 1 | 🔴 CVE-2026-136716 (Drupal Core) | RCE vía installer expuesto; actualizar + update.php + asegurar install.php. |
+| 2 | 🟠 CVE-2026-120705/129243 (GeoServer) | Explotación activa, cadena RCE no autenticado; parchear y revisar stored queries. |
+| 3 | 🔴 CVE-2026-137481 (Traefik) | Bypass de middleware de autenticación; actualizar. |
+| 4 | 🔴 CVE-2026-137738 (RealVNC Viewer) | Out-of-bounds write; actualizar. |
 | 5 | 🟢 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
 
 > ℹ️ CISA añadió los 3 CVE al KEV el 27/11 con plazo FCEB 30/11. GeoServer parche disponible desde octubre (3.0.2/2.28.6/2.27.7). Drupal publicó SA-CORE-2026-019 el 25/11.
@@ -221,10 +221,10 @@ GeoServer es un servidor de mapas de código abierto muy usado por gobiernos y u
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - CVE-2026-133968 (MONAI Label ) | Deserialización insegura con RCE; actualizar y aislar el servicio. |
-| 2 | 🟠 P1 - CVE-2026-134624 (N-able MailAssure ) | SSRF en API autenticada; actualizar y restringir acceso. |
-| 3 | 🔴 P2 - CVE-2026-133951 (WordPress Simple Membership ) | Escalación de privilegios; actualizar plugin y auditar usuarios. |
-| 4 | 🟠 P2 - Budibase (CVE-2026-137498/137499) | Prototype pollution y bypass de auth; actualizar a 4.0.0+. |
+| 1 | 🔴 CVE-2026-133968 (MONAI Label) | Deserialización insegura con RCE; actualizar y aislar el servicio. |
+| 2 | 🟠 CVE-2026-134624 (N-able MailAssure) | SSRF en API autenticada; actualizar y restringir acceso. |
+| 3 | 🔴 CVE-2026-133951 (WordPress Simple Membership) | Escalación de privilegios; actualizar plugin y auditar usuarios. |
+| 4 | 🟠 CVE-2026-137498/137499 (Budibase) | Prototype pollution y bypass de auth; actualizar a 4.0.0+. |
 | 5 | 🟢 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
 
 > ℹ️ CISA añadió ambos CVE al KEV el 23/11 con plazo FCEB 26/11. NVD publicó los CVE de WordPress y Budibase el 26/11.
@@ -329,12 +329,12 @@ MONAI Label es una herramienta de etiquetado de imágenes médicas que tiene una
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - Mitel MiCollab (5 CVEs) | Actualizar a 10.3.0.18 + parche; restringir acceso externo al componente AWV; revisar logs de subida de archivos y comandos. |
-| 2 | 🔴 P1 - CVE-2026-133469 (Xen Orchestra ) | Parchear; bloquear IOC 91.211.251.112:8001 y ustar3rqxgnskzgnwkgpofgtvxevm6cx3lxdbwt4mndtveqyaohid.onion:3333; revisar tokens de autenticación vacíos. |
-| 3 | 🔴 P1 - CVE-2026-103406 (HPE Juniper ) | Actualizar Session Smart; revisar salt minion IDs sospechosos. |
-| 4 | 🟠 P2 - Danfoss AK-SM 800A (3 CVEs) | Parchear firmware; vinculado a ataques a supermercados europeos (Shahid Kaveh/IRGC). |
-| 5 | 🟠 P2 - Danfoss AK-SM 8xxA (CVE-2026-129713, sin parche) | Aplicar mitigaciones temporales (VPN, Strict mode, aislamiento). |
-| 6 | 🟡 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
+| 1 | 🔴 Mitel MiCollab (5 CVEs) | Actualizar a 10.3.0.18 + parche; restringir acceso externo al componente AWV; revisar logs de subida de archivos y comandos. |
+| 2 | 🔴 CVE-2026-133469 (Xen Orchestra) | Parchear; bloquear IOC 91.211.251.112:8001 y ustar3rqxgnskzgnwkgpofgtvxevm6cx3lxdbwt4mndtveqyaohid.onion:3333; revisar tokens de autenticación vacíos. |
+| 3 | 🔴 CVE-2026-103406 (HPE Juniper) | Actualizar Session Smart; revisar salt minion IDs sospechosos. |
+| 4 | 🟠 Danfoss AK-SM 800A (3 CVEs) | Parchear firmware; vinculado a ataques a supermercados europeos (Shahid Kaveh/IRGC). |
+| 5 | 🟠 CVE-2026-129713 (Danfoss AK-SM 8xxA, sin parche) | Aplicar mitigaciones temporales (VPN, Strict mode, aislamiento). |
+| 6 | 🟢 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
 
 > ℹ️ CISA añadió 10 CVE al KEV el 25/11. Mitel publicó parche el 16/11; Vates y Juniper confirmaron explotación activa.
 
@@ -423,11 +423,11 @@ CISA añadió 10 vulnerabilidades al catálogo KEV el 25/11. Cinco afectan Mitel
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - CVE-2026-132165 (Drupal Core ) | Actualizar Drupal Core; revisar instaladores; buscar RCE (Fail2Install). Deadline 27/11. |
-| 2 | 🔴 P1 - CVE-2026-131914 (Idunno AntiCsrf ) | Parchear componente AntiCsrf; buscar deserialización de datos no confiables. |
-| 3 | 🟠 P2 - CVE-2026-132224 (Optimizely ) | Auditar scripts Optimizely en sitios; verificar integridad de CDN; buscar skimmers de tarjetas. |
-| 4 | 🟠 P2 - CVE-2026-134624 (N-able MailAssure ) | Actualizar a 20261121.1943; rotar credenciales/API tokens. |
-| 5 | 🟡 General | Vigilar NVD/KEV; verificar Shadowserver. |
+| 1 | 🔴 CVE-2026-132165 (Drupal Core) | Actualizar Drupal Core; revisar instaladores; buscar RCE (Fail2Install). Deadline 27/11. |
+| 2 | 🔴 CVE-2026-131914 (Idunno AntiCsrf) | Parchear componente AntiCsrf; buscar deserialización de datos no confiables. |
+| 3 | 🟠 CVE-2026-132224 (Optimizely) | Auditar scripts Optimizely en sitios; verificar integridad de CDN; buscar skimmers de tarjetas. |
+| 4 | 🟠 CVE-2026-134624 (N-able MailAssure) | Actualizar a 20261121.1943; rotar credenciales/API tokens. |
+| 5 | 🟢 General | Vigilar NVD/KEV; verificar Shadowserver. |
 
 > ℹ️ CISA añadió 3 CVE al KEV el 24/11. Optimizely usado en ataque de skimming a CNN, BBC y Zoom.
 
@@ -501,9 +501,9 @@ echo done
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - CVE-2026-134624 (N-able MailAssure) | Actualizar Mail Assure/SpamExperts a 20261121.1943; rotar credenciales y tokens API/OAuth; revisar logs de LDAP sync connection check. |
-| 2 | 🟠 P2 - CVEs deadline 23/11 | Verificar cierre de vCenter, Roller, Expressway, Synology DSM, NGINX, SAP NetWeaver, SonicWall. |
-| 3 | 🟡 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
+| 1 | 🔴 CVE-2026-134624 (N-able MailAssure) | Actualizar Mail Assure/SpamExperts a 20261121.1943; rotar credenciales y tokens API/OAuth; revisar logs de LDAP sync connection check. |
+| 2 | 🟠 CVEs deadline 23/11 | Verificar cierre de vCenter, Roller, Expressway, Synology DSM, NGINX, SAP NetWeaver, SonicWall. |
+| 3 | 🟢 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
 
 > ℹ️ CISA añadió 1 CVE al KEV el 23/11. N-able reveló el parche tras un breach activo en su nube.
 
@@ -581,9 +581,9 @@ CVE-2026-134624 es una falla SSRF (falsificación de solicitud del lado del serv
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - CVE-2026-124194 (Outlook) | Aplicar November 2026 Office updates. Deadline 24/11. Bloquear SMB/NTLM saliente. |
-| 2 | 🟠 P2 - CVEs deadline 23/11 | Cerrar vCenter, Roller, Expressway, Synology DSM, NGINX, SAP NetWeaver, SonicWall. |
-| 3 | 🟡 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
+| 1 | 🔴 CVE-2026-124194 (Outlook) | Aplicar November 2026 Office updates. Deadline 24/11. Bloquear SMB/NTLM saliente. |
+| 2 | 🟠 CVEs deadline 23/11 | Cerrar vCenter, Roller, Expressway, Synology DSM, NGINX, SAP NetWeaver, SonicWall. |
+| 3 | 🟢 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
 
 > ℹ️ Día sin nuevas adiciones al KEV. Se reporta CVE-2026-124194 por primera vez (KEV desde 10/11).
 
@@ -649,9 +649,9 @@ CVE-2026-124194 es una falla en Microsoft Outlook que no avisa al usuario antes 
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - Sin nuevos KEV el 21/11 | No hubo adiciones al KEV. Mantener foco en CVEs con deadline 23/11. |
-| 2 | 🟠 P2 - vCenter / Roller / Expressway / Synology / NGINX | Cerrar parches antes del 23/11. Verificar inventario y estado de remediación. |
-| 3 | 🟡 General | Vigilar NVD y KEV para nuevas adiciones; verificar Shadowserver para explotación en Internet de CVEs previos. |
+| 1 | 🔴 Sin nuevos KEV el 21/11 | No hubo adiciones al KEV. Mantener foco en CVEs con deadline 23/11. |
+| 2 | 🟠 vCenter / Roller / Expressway / Synology / NGINX | Cerrar parches antes del 23/11. Verificar inventario y estado de remediación. |
+| 3 | 🟢 General | Vigilar NVD y KEV para nuevas adiciones; verificar Shadowserver para explotación en Internet de CVEs previos. |
 
 > ℹ️ Día sin novedades críticas nuevas. Vigilancia continua de CVEs previamente informados.
 
@@ -708,12 +708,12 @@ Informe CTI Diario — 2026-11-20
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - VMware vCenter (CVE-2026-59310, 9.8, KEV) | Parchear vCenter a 9.1.1.0200 / 9.0.2.0200 / 8.0 U3m / 5.2.5. Directory traversal en Syslog → RCE. Ataque activo por actor China-nexus desplegando ransomware. Deadline federal 23/11. |
-| 2 | 🔴 P2 - Apache Roller (CVE-2026-129448, 9.8, KEV) | Actualizar Roller a 6.1.6 o deshabilitar XML-RPC. Deserialización pre-auth en XML-RPC endpoint. Explotación activa confirmada. Deadline federal 23/11. |
-| 3 | 🔴 P3 - Cisco Expressway (CVE-2026-76466, 9.8, KEV) | Actualizar a X15.5.20. Credenciales hard-coded en database service de clustered Expressway-C/E. RCE como root sin auth. Deadline federal 23/11. |
-| 4 | 🟡 P4 - SAP NetWeaver EP (CVE-2025-42884, 6.5, KEV) | Aplicar SAP Note 3660969. SQL injection en SAP NetWeaver Enterprise Portal. Disclose/modificación de datos. Deadline federal 23/11. |
-| 5 | 🟠 P5 - SonicWall SonicOS (CVE-2026-19868, KEV desde 06/11) | Actualizar a 7.3.4-7013 / 8.2.3-8015. Bypass de SAML MFA en SSLVPN. Explotación activa. |
-| 6 | 🟡 General | Seguimiento de hallazgos previos (Synology, NGINX, Puppet, REDCap, Axis, LiteLLM). Sin novedades adicionales el 20/11. |
+| 1 | 🔴 CVE-2026-59310 (VMware vCenter) | Parchear vCenter a 9.1.1.0200 / 9.0.2.0200 / 8.0 U3m / 5.2.5. Directory traversal en Syslog → RCE. Ataque activo por actor China-nexus desplegando ransomware. Deadline federal 23/11. |
+| 2 | 🔴 CVE-2026-129448 (Apache Roller) | Actualizar Roller a 6.1.6 o deshabilitar XML-RPC. Deserialización pre-auth en XML-RPC endpoint. Explotación activa confirmada. Deadline federal 23/11. |
+| 3 | 🔴 CVE-2026-76466 (Cisco Expressway) | Actualizar a X15.5.20. Credenciales hard-coded en database service de clustered Expressway-C/E. RCE como root sin auth. Deadline federal 23/11. |
+| 4 | 🟠 CVE-2025-42884 (SAP NetWeaver EP) | Aplicar SAP Note 3660969. SQL injection en SAP NetWeaver Enterprise Portal. Disclose/modificación de datos. Deadline federal 23/11. |
+| 5 | 🟠 CVE-2026-19868 (SonicWall SonicOS) | Actualizar a 7.3.4-7013 / 8.2.3-8015. Bypass de SAML MFA en SSLVPN. Explotación activa. |
+| 6 | 🟢 General | Seguimiento de hallazgos previos (Synology, NGINX, Puppet, REDCap, Axis, LiteLLM). Sin novedades adicionales el 20/11. |
 
 > ℹ️ CISA añadió 4 CVEs al KEV el 20/11 con deadline federal 23/11. Todos son explotación activa confirmada.
 
@@ -883,12 +883,12 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - Synology DSM (CVE-2024-10441, 9.8, KEV) | Parchear DSM a la versión fija; si no es posible, aislar del Internet. Ransomware C3RB3R desplegándose contra NAS sin parchear. Deadline federal 21/11. |
-| 2 | 🔴 P2 - NGINX (CVE-2026-123007 y hermanos, 9.2, PoC público) | Parchear a 1.31.9/1.30.7 o deshabilitar HTTP/2 como mitigación temporal. PoC público en GitHub; explotación confirmada en cloud. |
-| 3 | 🔴 P3 - REDCap (CVE-2026-90817, ~9.8, KEV) | Actualizar a 16.0.49 / 17.3.10 / 17.4.4. RCE unauth con hash de encuesta pública. Deadline federal 21/11. |
-| 4 | 🟠 P4 - Apache Axis 1.x (CVE-2026-90436, Crítico, KEV) | Eliminar Axis 1.x del classpath de Confluence/N-central u otras apps; Axis 1.x es EOL. Deadline federal 21/11. |
-| 5 | 🟠 P5 - LiteLLM (CVE-2026-40217, 8.8, KEV) | Actualizar LiteLLM a versión posterior a 2026-04-08; restringir endpoint /guardrails/test_custom_code. Deadline federal 02/12. |
-| 6 | 🟡 General | Seguimiento de hallazgos previos (Puppet Enterprise, Check Point, UnrealIRCd, dispositivos EOL). Sin novedades adicionales el 18/11. |
+| 1 | 🔴 CVE-2024-10441 (Synology DSM) | Parchear DSM a la versión fija; si no es posible, aislar del Internet. Ransomware C3RB3R desplegándose contra NAS sin parchear. Deadline federal 21/11. |
+| 2 | 🔴 CVE-2026-123007 (NGINX) | Parchear a 1.31.9/1.30.7 o deshabilitar HTTP/2 como mitigación temporal. PoC público en GitHub; explotación confirmada en cloud. |
+| 3 | 🔴 CVE-2026-90817 (REDCap) | Actualizar a 16.0.49 / 17.3.10 / 17.4.4. RCE unauth con hash de encuesta pública. Deadline federal 21/11. |
+| 4 | 🟠 CVE-2026-90436 (Apache Axis 1.x) | Eliminar Axis 1.x del classpath de Confluence/N-central u otras apps; Axis 1.x es EOL. Deadline federal 21/11. |
+| 5 | 🟠 CVE-2026-40217 (LiteLLM) | Actualizar LiteLLM a versión posterior a 2026-04-08; restringir endpoint /guardrails/test_custom_code. Deadline federal 02/12. |
+| 6 | 🟢 General | Seguimiento de hallazgos previos (Puppet Enterprise, Check Point, UnrealIRCd, dispositivos EOL). Sin novedades adicionales el 18/11. |
 
 > ℹ️ CISA añadió 4 CVEs al KEV el 18/11. NGINX no está en KEV aún pero tiene PoC público y explotación confirmada en investigación.
 
@@ -1037,10 +1037,10 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 — Perforce Puppet Enterprise (CVE-2026-115731, 9.4, KEV) | Parchear a PE 2026.0.1 / 2025.12.1 / 2023.8.13 (o Puppet Core 9.1.3/8.22.2) y reiniciar Puppet Server; revisar autosigning y certificados emitidos. Deadline federal 01/12. |
-| 2 | 🔴 P2 — Check Point Gaia / UnrealIRCd | Vencimiento federal 16/11 ya cumplido; si algún gateway/servidor sigue sin parchear, asumir compromiso y cazar IOCs. |
-| 3 | 🟠 P3 — Dispositivos EOL (D-Link, DrayTek) | CVEs críticos 9.9-10.0 sin parche confirmado; aislar o reemplazar. |
-| 4 | 🟡 General | NVD sin novedades críticas nuevas el 17/11; seguimiento de hallazgos previos. |
+| 1 | 🔴 CVE-2026-115731 (Perforce Puppet Enterprise) | Parchear a PE 2026.0.1 / 2025.12.1 / 2023.8.13 (o Puppet Core 9.1.3/8.22.2) y reiniciar Puppet Server; revisar autosigning y certificados emitidos. Deadline federal 01/12. |
+| 2 | 🔴 Check Point Gaia / UnrealIRCd | Vencimiento federal 16/11 ya cumplido; si algún gateway/servidor sigue sin parchear, asumir compromiso y cazar IOCs. |
+| 3 | 🟠 Dispositivos EOL (D-Link, DrayTek) | CVEs críticos 9.9-10.0 sin parche confirmado; aislar o reemplazar. |
+| 4 | 🟢 General | NVD sin novedades críticas nuevas el 17/11; seguimiento de hallazgos previos. |
 
 > ℹ️ **CISA añadió 1 CVE al KEV el 17/11.** Catálogo ahora incluye CVE-2026-115731 (Perforce Puppet Enterprise). Fecha límite federal: 01/12/2026.
 
@@ -1106,12 +1106,12 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 — Check Point Gaia / UnrealIRCd | Vencimiento federal **16/11**. Verificar parche aplicado; si no, asumir compromiso y cazar IOCs (webshells TSGA/TSProxy, `/tmp/dynamic_socket`, `destroy_v6`). |
-| 2 | 🔴 P2 — ConnectWise ScreenConnect (CVE-2026-84869, 9.9) | Reportado como KEV el 16/11 por fuentes de terceros. Verificar versión del servidor y parchear de inmediato. |
-| 3 | 🔴 P3 — D-Link DSL-6740C (CVE-2026-129444, 10.0) | Creds hard-coded en FTP, PoC público, producto EOL. Aislar del Internet o reemplazar. |
-| 4 | 🟠 P4 — DrayTek Vigor2960 (CVE-2026-129449, 9.9) | Heap overflow con PoC público; actualizar a 1.5.1.7. |
-| 5 | 🟠 P5 — N-able N-central / Apache Axis 1.x (CVE-2026-90436, 9.8) | Explotación confirmada. Aplicar HF3 (2026.4.1.39) y actualizar agentes/probes. |
-| 6 | 🟡 General | Dassault 3DEXPERIENCE (CVE-2026-93664, 10.0) y Prime CMS/WordPress OTP (9.8): inventario y parcheo rutinario. |
+| 1 | 🔴 Check Point Gaia / UnrealIRCd | Vencimiento federal **16/11**. Verificar parche aplicado; si no, asumir compromiso y cazar IOCs (webshells TSGA/TSProxy, `/tmp/dynamic_socket`, `destroy_v6`). |
+| 2 | 🔴 CVE-2026-84869 (ConnectWise ScreenConnect) | Reportado como KEV el 16/11 por fuentes de terceros. Verificar versión del servidor y parchear de inmediato. |
+| 3 | 🔴 CVE-2026-129444 (D-Link DSL-6740C) | Creds hard-coded en FTP, PoC público, producto EOL. Aislar del Internet o reemplazar. |
+| 4 | 🟠 CVE-2026-129449 (DrayTek Vigor2960) | Heap overflow con PoC público; actualizar a 1.5.1.7. |
+| 5 | 🟠 CVE-2026-90436 (N-able N-central / Apache Axis 1.x) | Explotación confirmada. Aplicar HF3 (2026.4.1.39) y actualizar agentes/probes. |
+| 6 | 🟢 General | Dassault 3DEXPERIENCE (CVE-2026-93664) y Prime CMS/WordPress OTP: inventario y parcheo rutinario. |
 
 > ℹ️ **Sin nuevas adiciones oficiales al KEV el 16/11.** Catálogo estable en versión 2026.11.13 (últimas adiciones 13/11). Reportes de terceros (Tuskira) marcan CVE-2026-84869 (ConnectWise ScreenConnect) y CVE-2026-111560 (Barracuda) como KEV con fecha 16/11; verificar en el catálogo CISA antes de tratarlos como obligatorios.
 
@@ -1219,10 +1219,10 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - Check Point Gaia / UnrealIRCd | Vencimiento federal **16/11**. Verificar parche aplicado; si no, asumir compromiso y cazar IOCs. |
-| 2 | 🟠 P2 - Windows Patch Tuesday (LDAP/Schannel/CredSSP/IIS/MSMQ) | CVE-2026-119958 LDAP (9.8) y otros RCEs sin KEV pero red-reachables. Parchear DCs y servidores expuestos en este ciclo. |
-| 3 | 🟠 P3 - Dispositivos EOL (D-Link, DrayTek) | CVEs críticos 9.9-10.0 en routers EOL/sin soporte. Inventariar y reemplazar o segmentar. |
-| 4 | 🟡 P4 - WordPress plugins críticos | Object injection/RCE en plugins (Auth Armor, Lazy Blocks, Document Library Pro, etc.). Inventariar sitios. |
+| 1 | 🔴 Check Point Gaia / UnrealIRCd | Vencimiento federal **16/11**. Verificar parche aplicado; si no, asumir compromiso y cazar IOCs. |
+| 2 | 🟠 Windows Patch Tuesday (LDAP/Schannel/CredSSP/IIS/MSMQ) | CVE-2026-119958 LDAP (9.8) y otros RCEs sin KEV pero red-reachables. Parchear DCs y servidores expuestos en este ciclo. |
+| 3 | 🟠 Dispositivos EOL (D-Link, DrayTek) | CVEs críticos 9.9-10.0 en routers EOL/sin soporte. Inventariar y reemplazar o segmentar. |
+| 4 | 🟡 WordPress plugins críticos | Object injection/RCE en plugins (Auth Armor, Lazy Blocks, Document Library Pro, etc.). Inventariar sitios. |
 | 5 | 🟢 General | KEV estable desde 13/11; próxima revisión de catálogo el lunes. |
 
 > ℹ️ **Sin nuevas adiciones al KEV el 15/11.** Catálogo sigue en versión 2026.11.13. Últimas adiciones: UnrealIRCd (CVE-2026-114713) y Check Point Gaia (CVE-2026-123039), vencimiento 16/11.
@@ -1309,8 +1309,8 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 — Check Point Gaia / UnrealIRCd | Siguen en KEV, vencimiento federal **16/11**. Parchear antes de esa fecha. |
-| 2 | 🟠 P2 — 5 CVEs nuevos del 14/11 | TRENDnet EOL, Shipo, Dokploy, Fluent Forms, AutomatorWP. Sin explotación: inventario y parcheo rutinario. |
+| 1 | 🔴 Check Point Gaia / UnrealIRCd | Siguen en KEV, vencimiento federal **16/11**. Parchear antes de esa fecha. |
+| 2 | 🟠 5 CVEs nuevos del 14/11 | TRENDnet EOL, Shipo, Dokploy, Fluent Forms, AutomatorWP. Sin explotación: inventario y parcheo rutinario. |
 | 3 | 🟡 Pendiente | Análisis de avisos ICS CISA ICSA-26-316-01/02/03 (Siemens, Node.js/PHP2Shell). |
 
 > ℹ️ **Sin nuevas adiciones al KEV el 14/11.** La última actualización sigue siendo la del 13/11 (CVE-2026-114713 UnrealIRCd y CVE-2026-123039 Check Point Gaia).
@@ -1369,11 +1369,11 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 — Check Point Gaia | Inventariar gateways Gaia (versión y take del Jumbo); parchear a los takes indicados o aplicar la mitigación de `dynamic_server`. Cazar: `/tmp/dynamic_socket` con permisos 0777, comandos en `dynamicCli.log` sin wrapper Clish, webshells en plantillas de login del portal, conexiones desde `130.94.19[.]204`, procesos inusuales en hosts ESXi. |
-| 2 | 🔴 P1 — UnrealIRCd | Si hay servidores IRC internos/externos, verificar 6.2.7.1 o hot-patch `bundle-20261107`. |
-| 3 | 🟠 P2 — Outlook | Confirmar despliegue del parche de noviembre y reglas de bloqueo de NTLM saliente; alertar sobre tráfico hacia servidores externos con auth NTLM tras apertura de adjuntos .msg. |
-| 4 | 🟡 P3 — XWEB EVO / PowerStore / plugins WP | Identificar instancias expuestas; parchear según avisos del fabricante. |
-| 5 | 📌 General | Las dos adiciones al KEV tienen vencimiento federal el **16/11**; usarlas como tope interno de parcheo en activos expuestos. |
+| 1 | 🔴 Check Point Gaia | Inventariar gateways Gaia (versión y take del Jumbo); parchear a los takes indicados o aplicar la mitigación de `dynamic_server`. Cazar: `/tmp/dynamic_socket` con permisos 0777, comandos en `dynamicCli.log` sin wrapper Clish, webshells en plantillas de login del portal, conexiones desde `130.94.19[.]204`, procesos inusuales en hosts ESXi. |
+| 2 | 🔴 UnrealIRCd | Si hay servidores IRC internos/externos, verificar 6.2.7.1 o hot-patch `bundle-20261107`. |
+| 3 | 🟠 Outlook | Confirmar despliegue del parche de noviembre y reglas de bloqueo de NTLM saliente; alertar sobre tráfico hacia servidores externos con auth NTLM tras apertura de adjuntos .msg. |
+| 4 | 🟡 XWEB EVO / PowerStore / plugins WP | Identificar instancias expuestas; parchear según avisos del fabricante. |
+| 5 | 🟢 General | Las dos adiciones al KEV tienen vencimiento federal el **16/11**; usarlas como tope interno de parcheo en activos expuestos. |
 
 > ℹ️ **CISA incorporó dos CVE con evidencia de explotación activa el 13/11.** Fecha límite de remediación federal: 16/11/2026 ([Alerta CISA](https://www.cisa.gov/news-events/alerts/2026/11/13/cisa-adds-two-known-exploited-vulnerabilities-catalog)).
 
