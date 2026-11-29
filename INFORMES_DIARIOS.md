@@ -49,14 +49,6 @@
 
 ## 5. Hallazgos
 
-### En simple
-
-El 28/11 no se registraron nuevas adiciones al catálogo KEV de CISA. El día marcó el vencimiento del plazo federal (28/11) para las vulnerabilidades añadidas el 25/11: Cinco en Mitel MiCollab, una en HPE Juniper Session Smart, tres en Danfoss AK-SM 800A y una en Vates Xen Orchestra. Estas ya fueron documentadas en el informe del 25/11; la acción prioritaria es verificar que las remediaciones se completaron. Las vulnerabilidades de GeoServer y Drupal (añadidas el 27/11) mantienen plazo hasta el 30/11.
-
-### Detalle técnico
-
-No se identificaron CVE nuevos con explotación confirmada en la calle el 28/11. Se vigilaron: CISA KEV (sin cambios desde 27/11), NVD (sin CVE críticos nuevos en productos empresariales de amplio uso), fabricantes oficiales y CERTs. Los CVE con plazo 28/11 vencido requieren verificación de cierre.
-
 ### Tabla comparativa
 
 | CVE | Producto | CVSS | Explotación | Plazo FCEB | Estado |
@@ -137,67 +129,6 @@ No se identificaron CVE nuevos con explotación confirmada en la calle el 28/11.
 
 ## 5. Hallazgos
 
-### En simple
-
-GeoServer es un servidor de mapas de código abierto muy usado por gobiernos y utilities. Dos de sus fallos (lectura de archivos + bypass de autorización) se explotan activamente y se encadenan con otros para lograr ejecución remota de código sin autenticación; el riesgo es compromiso total del servidor y robo de credenciales/configuración. Drupal Core es un CMS muy extendido; su instalador, si queda expuesto en estado de instalación inusual, permite takeover del sitio; el riesgo es pérdida total del sitio y datos. Traefik es un reverse proxy con un bypass de middleware de autenticación; RealVNC Viewer tiene un out-of-bounds write; ambos críticos pero sin explotación confirmada en la calle.
-
-### Detalle técnico
-
-**CVE-2026-120705 — OSGeo GeoServer XML Injection**
-- **CVE:** CVE-2026-120705 | **CVSS 3.1:** 8.6 (High) | **CWE:** CWE-91, CWE-611, CWE-918 | **EPSS:** No disponible
-- **MITRE ATT&CK:** T1190 (Exploit Public-Facing Application)
-- **Productos afectados:** GeoServer 2.27.6 y anteriores, 2.28.0-2.28.5, 3.0.0-3.0.1; GeoTools <33.7/34.6/35.2
-- **Explotación:** KEV (añadido 27/11), explotación activa confirmada (watchTowr honeypot), PoC público (Nuclei template)
-- **Impacto:** Lectura arbitraria de archivos locales + SSRF; encadenado con otros CVE para RCE no autenticado
-- **Mitigación:** Actualizar a 2.27.7/2.28.6/3.0.2 y GeoTools 33.7/34.6/35.2; restringir WFS anónimo; bloquear service param con slash en proxy
-- **IOCs:** Requests WFS GetFeatureById con ID malicioso; stored queries en data directory wfs/query
-- **Sigma:** `selection: Cs-uri-query|contains: 'GetFeatureById' AND cs-uri-query|contains: '..'` (detección simplificada)
-- **Playbook:** Triage: Verificar versión GeoServer y exposición WFS. Contención: Restringir WFS anónimo, bloquear slash en service param. Verificación: Revisar wfs/query por stored queries no creados, cambiar contraseñas admin.
-
-**CVE-2026-129243 — OSGeo GeoServer Incorrect Authorization**
-- **CVE:** CVE-2026-129243 | **CVSS 3.1:** 8.8 (High) | **CWE:** CWE-863 | **EPSS:** No disponible
-- **MITRE ATT&CK:** T1190 (Exploit Public-Facing Application)
-- **Productos afectados:** GeoServer 2.27.6 y anteriores, 2.28.0-2.28.5, 3.0.0-3.0.1
-- **Explotación:** KEV (añadido 27/11), explotación activa confirmada
-- **Impacto:** Bypass de service-level security rules vía prefixed service param (x/WFS), permite crear/deletar stored queries
-- **Mitigación:** Mismo parche (2.27.7/2.28.6/3.0.2); bloquear service param con slash en proxy
-- **IOCs:** Requests con service param prefijado (x/WFS); stored queries no autorizados
-- **Sigma:** `selection: Cs-uri-query|contains: 'service=x/'`
-- **Playbook:** Triage: Verificar versión y reglas de service security. Contención: Bloquear slash en service param. Verificación: Auditar stored queries y logs de acceso.
-
-**CVE-2026-136716 — Drupal Core Improper Check**
-- **CVE:** CVE-2026-136716 | **CVSS 3.1:** 9.8 (Critical, CISA-ADP) | **CWE:** CWE-754 | **EPSS:** 1.2%
-- **MITRE ATT&CK:** T1190 (Exploit Public-Facing Application)
-- **Productos afectados:** Drupal <10.6.23, 11.0.0-11.3.23, 11.4.0-11.4.14
-- **Explotación:** KEV (añadido 27/11), explotación activa confirmada (Drupal.org, NHS England)
-- **Impacto:** Takeover del sitio vía installer expuesto en estado de instalación inusual/incompleto
-- **Mitigación:** Actualizar a 10.6.23/11.3.23/11.4.14; ejecutar update.php; asegurar install.php
-- **IOCs:** Accesos a install.php; cambios en cuenta 1 (user 1)
-- **Sigma:** `selection: Cs-uri-stem|endswith: '/install.php' AND cs-status: 200`
-- **Playbook:** Triage: Verificar versión Drupal y exposición de install.php. Contención: Bloquear install.php en WAF/proxy. Verificación: Ejecutar update.php; verificar cuenta 1; revisar logs.
-
-**CVE-2026-137481 — Traefik Auth Middleware Bypass**
-- **CVE:** CVE-2026-137481 | **CVSS:** 9.3 | **EPSS:** No disponible
-- **MITRE ATT&CK:** T1190 (Exploit Public-Facing Application)
-- **Productos afectados:** Traefik <2.11.62, <3.7.18
-- **Explotación:** PoC (VulnCheck), sin explotación confirmada en KEV
-- **Impacto:** Bypass de middlewares de autenticación vía paths como /..;x/
-- **Mitigación:** Actualizar a 2.11.62/3.7.18
-- **IOCs:** Requests con paths /..;x/
-- **Sigma:** `selection: Cs-uri-stem|contains: '/..;'`
-- **Playbook:** Triage: Verificar versión Traefik. Contención: Actualizar. Verificación: Probar middleware con path malicioso.
-
-**CVE-2026-137738 — RealVNC Viewer Out-of-bounds Write**
-- **CVE:** CVE-2026-137738 | **CVSS:** 9.8 | **EPSS:** No disponible
-- **MITRE ATT&CK:** T1203 (Exploitation for Client Execution)
-- **Productos afectados:** RealVNC Viewer 8.X
-- **Explotación:** Sin explotación confirmada
-- **Impacto:** Out-of-bounds write, posible RCE en cliente
-- **Mitigación:** Actualizar a versión corregida
-- **IOCs:** No disponibles
-- **Sigma:** No disponible
-- **Playbook:** Triage: Verificar versión RealVNC. Contención: Actualizar. Verificación: Confirmar versión parcheada.
-
 ## 6. Contexto de seguimiento
 
 - CVE-2026-136716 (Drupal): Nuevo en KEV 27/11, follow-up de CVE-2026-132165 (SA-CORE-2026-017); sin cambios adicionales.
@@ -247,40 +178,6 @@ GeoServer es un servidor de mapas de código abierto muy usado por gobiernos y u
 
 
 ## 5. Hallazgos
-
-### En simple
-
-MONAI Label es una herramienta de etiquetado de imágenes médicas que tiene una falla de deserialización insegura que permite ejecución remota de código; MONAI es el proveedor y el riesgo es total control del servidor. N-able MailAssure es un gateway de correo con una falla SSRF que permite a usuarios autenticados de la API sondear servicios internos; el riesgo es fuga de información y movimiento lateral. WordPress Simple Membership es un plugin de membresías con escalación de privilegios que permite a usuarios sin privilegios tomar control; el riesgo es compromiso total del sitio. Budibase es una plataforma low-code con prototype pollution y bypass de autenticación que permite tomar control de cuentas globales; el riesgo es pérdida de datos y control.
-
-### Detalle técnico
-
-**CVE-2026-133968 — MONAI Label (deserialización insegura → RCE)**
-- CVSS: 9.8 (Crítica). CWE: CWE-502 (Deserialization of Untrusted Data).
-- MITRE ATT&CK: T1190 (Exploit Public-Facing Application); T1059 (Command and Scripting Interpreter).
-- Productos: MONAI Label (versiones afectadas según fabricante). Explotación: KEV (añadido 23/11/2026, plazo 26/11).
-- Impacto: Ejecución remota de código sin autenticación en el servicio de etiquetado.
-- Mitigación: Actualizar a versión corregida; aislar servicio; deshabilitar deserialización insegura.
-
-**CVE-2026-134624 — N-able MailAssure (SSRF)**
-- CVSS: 9.1 (Alta). CWE: CWE-918 (Server-Side Request Forgery).
-- MITRE ATT&CK: T1190 (Exploit Public-Facing Application); T1090 (Proxy).
-- Productos: N-able MailAssure (versiones afectadas). Explotación: KEV (añadido 23/11/2026, plazo 26/11).
-- Impacto: Sondeo de servicios internos y envío de datos elaborados.
-- Mitigación: Actualizar; restringir API a IPs de confianza.
-
-**CVE-2026-133951 — WordPress Simple Membership (escalación de privilegios)**
-- CVSS: 9.8 (Crítica). CWE: CWE-269 (Improper Privilege Management).
-- MITRE ATT&CK: T1078 (Valid Accounts); T1136 (Create Account).
-- Productos: Simple Membership plugin ≤ 4.8.9. Explotación: PoC/NVD (publicado 26/11/2026).
-- Impacto: Escalación de privilegios a administrador.
-- Mitigación: Actualizar plugin; auditar usuarios.
-
-**CVE-2026-137498/137499 — Budibase (prototype pollution + bypass de auth)**
-- CVSS: 8.X-9.8. CWE: CWE-1321 (Prototype Pollution), CWE-287 (Improper Authentication).
-- MITRE ATT&CK: T1190 (Exploit Public-Facing Application); T1078 (Valid Accounts).
-- Productos: Budibase Server 3.39.18 a 3.41.X (antes de 4.0.0). Explotación: NVD (publicado 26/11/2026).
-- Impacto: Borrado de filtros MongoDB y toma de control de cuentas globales.
-- Mitigación: Actualizar a 4.0.0+.
 
 ### Tabla comparativa
 
@@ -355,23 +252,6 @@ MONAI Label es una herramienta de etiquetado de imágenes médicas que tiene una
 - **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE; usar fechas KEV (BOD 26-04) como SLA interno; mantener inventario actualizado de activos expuestos y versiones EOL.
 
 ## 5. Hallazgos
-
-### En simple
-CISA añadió 10 vulnerabilidades al catálogo KEV el 25/11. Cinco afectan Mitel MiCollab (componente AWV), incluyendo una de severidad máxima (CVSS 10.0) que permite inyección de comandos. Vates Xen Orchestra tiene un bypass de autenticación (CVSS 9.8) que ya fue explotado desde una IP específica. HPE Juniper Session Smart tiene inyección de comandos OS (CVSS 9.8) también explotada. Tres fallos en Danfoss AK-SM 800A (controladores de refrigeración) están vinculados a ataques a supermercados europeos. Además, CISA alertó de una falla sin parche en Danfoss AK-SM 8xxA.
-
-### Detalle técnico
-
-**CVE-2026-133275** — Mitel MiCollab (AWV): Subida arbitraria de archivos, CVSS 5.3. Versiones ≤10.3. Parche: 10.3.0.18.
-**CVE-2026-133303** — Mitel MiCollab (AWV): Inyección XML → ejecución de comandos, CVSS 9.0. Versiones ≤10.3. Parche: 10.3.0.18.
-**CVE-2026-133311** — Mitel MiCollab (AWV): Acceso no autorizado / fuga de info, CVSS 5.9. Versiones ≤10.3. Parche: 10.3.0.18.
-**CVE-2026-133323** — Mitel MiCollab (AWV): Inyección de comandos OS, CVSS 10.0. Versiones ≤10.3. Parche: 10.3.0.18.
-**CVE-2026-133324** — Mitel MiCollab (AWV): Bypass de autenticación, CVSS 5.3. Versiones ≤10.3. Parche: 10.3.0.18.
-**CVE-2026-133469** — Vates Xen Orchestra: Bypass de autenticación mediante token con objeto JSON vacío, CVSS 9.8. Explotado desde 91.211.251.112:8001 y dominio .onion:3333.
-**CVE-2026-103406** — HPE Juniper Session Smart Conductor/Router: Inyección de comandos OS via salt minion ID, CVSS 9.8. Explotado (reportado al SIRT).
-**CVE-2023-25914** — Danfoss AK-SM 800A: Path traversal via interfaz XML, CVSS 8.8.
-**CVE-2023-25915** — Danfoss AK-SM 800A: Validación de entrada incorrecta → ejecución de comandos, CVSS 9.9.
-**CVE-2025-41450** — Danfoss AK-SM 800A: Autenticación incorrecta → fuga de info (IPs, usuarios, nombres de tienda), CVSS 8.5.
-**CVE-2026-129713** — Danfoss AK-SM 8xxA: Buffer overflow en handler CGI no autenticado, CVSS 9.8/9.3. Sin parche (previsto en 5.5.X). Mitigaciones: VPN, Strict mode, aislamiento.
 
 ### Tabla comparativa
 
@@ -451,15 +331,6 @@ CISA añadió 10 vulnerabilidades al catálogo KEV el 25/11. Cinco afectan Mitel
 
 ## 5. Hallazgos
 
-### En simple
-El 24/11 CISA añadió 3 vulnerabilidades al KEV. Drupal Core tiene un RCE (Fail2Install) que permite a un atacante tomar control de sitios web sin autenticación. Idunno AntiCsrf tiene una falla de deserialización que permite ejecución de código. Optimizely Web Experimentation fue explotado para inyectar un skimmer de tarjetas en sitios de alto tráfico (CNN, BBC, Zoom).
-
-### Detalle técnico
-
-**CVE-2026-131914** — Idunno AntiCsrf: Deserialización de datos no confiables, CVSS 9.8. Sin detalles de explotación pública adicionales.
-**CVE-2026-132165** — Drupal Core: RCE (Fail2Install / Too Many Connections), CVSS 9.8. Explotado en la calle; deadline 27/11. Afecta instaladores de Drupal.
-**CVE-2026-132224** — Optimizely Web Experimentation: Control externo de datos de estado crítico, CVSS 8.1. Usado en skimming de tarjetas y kits de exploit iOS en CNN, BBC y Zoom.
-
 ### Tabla comparativa
 
 | CVE | Producto | CVSS | Explotación | Plazo FCEB |
@@ -526,26 +397,6 @@ echo done
 
 ## 5. Hallazgos
 
-### En simple
-CVE-2026-134624 es una falla SSRF (falsificación de solicitud del lado del servidor) en N-able Mail Assure/SpamExperts, descubierta durante un breach activo en la nube de N-able. Un atacante autenticado con privilegios de API puede manipular la comprobación de conexión de sincronización LDAP para que el servidor Mail Assure se conecte a hosts internos arbitrarios, alcanzando servicios internos, almacenes de credenciales y endpoints de API, lo que permite escalación de privilegios y robo de credenciales. N-able parcheó la falla (versión 20261121.1943), rotó credenciales y revocó tokens; CISA la incluyó en KEV con deadline 26/11.
-
-### Detalle técnico
-- **CVE:** CVE-2026-134624
-- **CVSS:** 9.3 (Crítica, CVSSv3) — NVD reporta 8.7 en algunas fuentes; N-able reporta 9.3.
-- **CWE:** CWE-918 (Server-Side Request Forgery)
-- **Producto:** N-able Mail Assure (SpamExperts) Hosted Cloud < 20261121.1943
-- **Técnica MITRE ATT&CK:** T1190 (Exploit Public-Facing Application) y T1021 (Remote Services) para el movimiento lateral interno mediante SSRF.
-- **Explotación:** KEV (añadido 23/11/2026), explotado en la calle. Breach activo en la nube de N-able (Mail Assure y SpamExperts Hosted Cloud). Atacante autenticado con privilegios de API.
-- **Impacto:** Acceso a hosts y servicios internos de la plataforma; escalación de privilegios mediante targeting de almacenes de credenciales y endpoints de servicio; robo de credenciales, creación de admins, ejecución de código como root en el servidor Mail Assure.
-- **Mitigaciones/Parches:** Actualizar a Mail Assure 20261121.1943; rotar credenciales, API tokens y OAuth tokens; aplicar segmentación east-west y microsegmentación; restringir destinos de conexión LDAP sync.
-- **EPSS:** No disponible en fuentes consultadas.
-- **IOCs:** Conexiones internas anómalas desde el servidor Mail Assure hacia puertos no estándar; enumeración de servicios internos; actividad de LDAP sync inusual.
-- **Sigma/YARA:** `title: N-able MailAssure SSRF LDAP Sync (CVE-2026-134624) | description: Detects anomalous internal connections from Mail Assure server indicative of SSRF exploitation | logsource: Network | detection: Selection: Src_host: 'mailassure' AND dst_port: Not in (389, 636, 443, 80) | condition: Selection`
-- **Playbook:**
-  - Triage: Verificar versión de Mail Assure desplegada; revisar logs de LDAP sync connection check; buscar conexiones internas anómalas desde el servidor.
-  - Contención: Actualizar a 20261121.1943; rotar credenciales y tokens; aplicar segmentación east-west; restringir destinos de conexión.
-  - Verificación: Confirmar versión parcheada; validar ausencia de conexiones internas anómalas post-parche; auditar accesos a servicios internos.
-
 ## 6. Contexto de seguimiento
 - CVE-2026-134624 (N-able MailAssure): Nuevo en KEV el 23/11, deadline 26/11.
 - CVE-2026-124194 (Outlook): Sin cambios, deadline 24/11.
@@ -604,26 +455,6 @@ CVE-2026-134624 es una falla SSRF (falsificación de solicitud del lado del serv
 
 
 ## 5. Hallazgos
-
-### En simple
-CVE-2026-124194 es una falla en Microsoft Outlook que no avisa al usuario antes de acciones inseguras. Un atacante envía un archivo de mensaje manipulado que, al abrirse, hace que Outlook se conecte a un servidor controlado por el atacante sin mostrar la advertencia habitual, filtrando el hash NTLMv2 del usuario. Microsoft lo corrigió en el Patch Tuesday de noviembre de 2026; CISA lo incluyó en KEV con deadline 24/11.
-
-### Detalle técnico
-- **CVE:** CVE-2026-124194
-- **CVSS:** 6.5 (Media, CVSSv3)
-- **CWE:** CWE-356
-- **Producto:** Microsoft 365 Apps for Enterprise; Office LTSC 2021 (< build 16.0.14334.21048); Office LTSC 2024 (< build 16.0.17932.21140)
-- **Técnica MITRE ATT&CK:** T1557 (Adversary-in-the-Middle) / T1187 (Forced Authentication); MITRE no documenta una técnica única para este vector específico.
-- **Explotación:** KEV (añadido 10/11/2026), explotado en la calle. Código de exploit maduro (exploit code maturity "High").
-- **Impacto:** Filtración de hash NTLMv2 del usuario, posible suplantación/autenticación como el usuario. Preview Pane no es vector de ataque.
-- **Mitigaciones/Parches:** Instalar updates de noviembre 2026 de Office; builds 16.0.14334.21048 / 16.0.17932.21140. Bloquear SMB y NTLM saliente a Internet. No abrir archivos de mensaje inesperados.
-- **EPSS:** 1.9% (30 días)
-- **IOCs:** No publicados por Microsoft.
-- **Sigma/YARA:** Detección de conexiones SMB/NTLM salientes inusuales desde procesos de Outlook; regla genérica de forced authentication.
-- **Playbook:**
-  - Triage: Verificar versión de Office instalada; confirmar si el usuario abrió archivos de mensaje inesperados; buscar conexiones SMB salientes.
-  - Contención: Aplicar parche; bloquear SMB/NTLM saliente; aislar endpoints sospechosos.
-  - Verificación: Confirmar build de Office; revisar logs de firewall/proxy; validar que no haya hashes NTLM filtrados.
 
 ## 6. Contexto de seguimiento
 - CVE-2026-59310 (vCenter): Sin cambios, deadline 23/11.
