@@ -133,7 +133,7 @@
 |---|---|---|---|
 | 1 | CVE-2026-136716 (Drupal Core) | Buscar accesos a install.php, cambios en cuenta 1 (user 1), requests con payload de takeover de sitio. | WAF, Drupal logs |
 | 2 | CVE-2026-120705/129243 (GeoServer) | Buscar requests WFS GetFeatureById con ID malicioso, stored queries no autorizados en wfs/query, service param prefijado (x/WFS). | GeoServer, WAF |
-| 3 | CVE-2026-137481 (Traefik) | Buscar requests con paths /..;x/ que bypassen middlewares de autenticación. | Traefik, WAF |
+| 3 | CVE-2026-137481 (Traefik) | Buscar requests con paths /..,x/ que bypassen middlewares de autenticación. | Traefik, WAF |
 | 4 | CVE-2026-137738 (RealVNC Viewer) | Buscar out-of-bounds write en cliente, crashes de RealVNC Viewer 8.x. | EDR, endpoint logs |
 | 5 | Detecciones | Desplegar reglas Sigma para los IOCs anteriores, ajustar umbrales para reducir falsos positivos. | SIEM |
 | 6 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
@@ -1289,21 +1289,21 @@ echo done
 |---|---|---|
 | 1 | 🔴 P1 - CVE-2026-124194 (Outlook) | Aplicar November 2026 Office updates. Deadline 24/11. Bloquear SMB/NTLM saliente. |
 | 2 | 🟠 P2 - CVEs deadline 23/11 | Cerrar vCenter, Roller, Expressway, Synology DSM, NGINX, SAP NetWeaver, SonicWall. |
-| 3 | 🟡 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
+| 3 | 🟡 General | Vigilar NVD/KEV, verificar Shadowserver para explotación en Internet. |
 
 > ℹ️ Día sin nuevas adiciones al KEV. Se reporta CVE-2026-124194 por primera vez (KEV desde 10/11).
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **Prioridad 1 - Outlook (CVE-2026-124194):** aplicar updates de Office; alertar a usuarios no abrir archivos de mensaje inesperados; bloquear SMB/NTLM saliente a Internet.
+1. 🔴 **Prioridad 1 - Outlook (CVE-2026-124194):** aplicar updates de Office, alertar a usuarios no abrir archivos de mensaje inesperados, bloquear SMB/NTLM saliente a Internet.
 2. 🟠 **Prioridad 2 - Deadline 23/11:** verificar inventario y estado de parcheo de vCenter, Roller, Expressway, Synology DSM, NGINX, SAP NetWeaver, SonicWall.
-3. 🟡 **General:** revisar logs de sistemas afectados; buscar IOCs conocidos (webshells, hashes, IPs).
+3. 🟡 **General:** revisar logs de sistemas afectados, buscar IOCs conocidos (webshells, hashes, IPs).
 
 ## 3. Recomendaciones SOC L2
 
-1. 🟠 **Hardening:** deshabilitar NTLM hacia Internet; restringir SMB saliente; segmentar vCenter.
-2. 🟠 **Threat hunting:** buscar conexiones SMB/NTLM anómalas desde endpoints; buscar webshells en NGINX; buscar RPC anómalos en Expressway.
-3. 🟡 **Tuning de detecciones:** alertar ante nuevas adiciones KEV; mantener reglas Sigma/YARA existentes.
+1. 🟠 **Hardening:** deshabilitar NTLM hacia Internet, restringir SMB saliente, segmentar vCenter.
+2. 🟠 **Threat hunting:** buscar conexiones SMB/NTLM anómalas desde endpoints, buscar webshells en NGINX, buscar RPC anómalos en Expressway.
+3. 🟡 **Tuning de detecciones:** alertar ante nuevas adiciones KEV, mantener reglas Sigma/YARA existentes.
 4. 🟡 **Mejoras de proceso:** documentar estado de remediación por CVE antes de deadlines 23/11 y 24/11.
 
 ## 4. Resumen ejecutivo
@@ -1316,24 +1316,24 @@ echo done
 ## 5. Hallazgos
 
 ### En simple
-CVE-2026-124194 es una falla en Microsoft Outlook que no avisa al usuario antes de acciones inseguras. Un atacante envía un archivo de mensaje manipulado que, al abrirse, hace que Outlook se conecte a un servidor controlado por el atacante sin mostrar la advertencia habitual, filtrando el hash NTLMv2 del usuario. Microsoft lo corrigió en el Patch Tuesday de noviembre de 2026; CISA lo incluyó en KEV con deadline 24/11.
+CVE-2026-124194 es una falla en Microsoft Outlook que no avisa al usuario antes de acciones inseguras. Un atacante envía un archivo de mensaje manipulado que, al abrirse, hace que Outlook se conecte a un servidor controlado por el atacante sin mostrar la advertencia habitual, filtrando el hash NTLMv2 del usuario. Microsoft lo corrigió en el Patch Tuesday de noviembre de 2026, CISA lo incluyó en KEV con deadline 24/11.
 
 ### Detalle técnico
 - **CVE:** CVE-2026-124194
 - **CVSS:** 6.5 (Media, CVSSv3)
 - **CWE:** CWE-356
-- **Producto:** Microsoft 365 Apps for Enterprise; Office LTSC 2021 (< build 16.0.14334.21048); Office LTSC 2024 (< build 16.0.17932.21140)
-- **Técnica MITRE ATT&CK:** T1557 (Adversary-in-the-Middle) / T1187 (Forced Authentication); MITRE no documenta una técnica única para este vector específico.
+- **Producto:** Microsoft 365 Apps for Enterprise, Office LTSC 2021 (< build 16.0.14334.21048), Office LTSC 2024 (< build 16.0.17932.21140)
+- **Técnica MITRE ATT&CK:** T1557 (Adversary-in-the-Middle) / T1187 (Forced Authentication), MITRE no documenta una técnica única para este vector específico.
 - **Explotación:** KEV (añadido 10/11/2026), explotado en la calle. Código de exploit maduro (exploit code maturity "High").
 - **Impacto:** filtración de hash NTLMv2 del usuario, posible suplantación/autenticación como el usuario. Preview Pane no es vector de ataque.
-- **Mitigaciones/Parches:** instalar updates de noviembre 2026 de Office; builds 16.0.14334.21048 / 16.0.17932.21140. Bloquear SMB y NTLM saliente a Internet. No abrir archivos de mensaje inesperados.
+- **Mitigaciones/Parches:** instalar updates de noviembre 2026 de Office, builds 16.0.14334.21048 / 16.0.17932.21140. Bloquear SMB y NTLM saliente a Internet. No abrir archivos de mensaje inesperados.
 - **EPSS:** 1.9% (30 días)
 - **IOCs:** No publicados por Microsoft.
-- **Sigma/YARA:** Detección de conexiones SMB/NTLM salientes inusuales desde procesos de Outlook; regla genérica de forced authentication.
+- **Sigma/YARA:** Detección de conexiones SMB/NTLM salientes inusuales desde procesos de Outlook, regla genérica de forced authentication.
 - **Playbook:**
-  - Triage: verificar versión de Office instalada; confirmar si el usuario abrió archivos de mensaje inesperados; buscar conexiones SMB salientes.
-  - Contención: aplicar parche; bloquear SMB/NTLM saliente; aislar endpoints sospechosos.
-  - Verificación: confirmar build de Office; revisar logs de firewall/proxy; validar que no haya hashes NTLM filtrados.
+  - Triage: verificar versión de Office instalada, confirmar si el usuario abrió archivos de mensaje inesperados, buscar conexiones SMB salientes.
+  - Contención: aplicar parche, bloquear SMB/NTLM saliente, aislar endpoints sospechosos.
+  - Verificación: confirmar build de Office, revisar logs de firewall/proxy, validar que no haya hashes NTLM filtrados.
 
 ## 6. Contexto de seguimiento
 - CVE-2026-59310 (vCenter): sin cambios, deadline 23/11.
@@ -1382,7 +1382,7 @@ CVE-2026-124194 es una falla en Microsoft Outlook que no avisa al usuario antes 
 |---|---|---|
 | 1 | ðŸ”´ P1 - Sin nuevos KEV el 21/11 | No hubo adiciones al KEV. Mantener foco en CVEs con deadline 23/11. |
 | 2 | ðŸŸ  P2 - vCenter / Roller / Expressway / Synology / NGINX | Cerrar parches antes del 23/11. Verificar inventario y estado de remediaciÃ³n. |
-| 3 | ðŸŸ¡ General | Vigilar NVD y KEV para nuevas adiciones; verificar Shadowserver para explotaciÃ³n en Internet de CVEs previos. |
+| 3 | ðŸŸ¡ General | Vigilar NVD y KEV para nuevas adiciones, verificar Shadowserver para explotaciÃ³n en Internet de CVEs previos. |
 
 > â„¹ï¸ DÃ­a sin novedades crÃ­ticas nuevas. Vigilancia continua de CVEs previamente informados.
 
@@ -1390,13 +1390,13 @@ CVE-2026-124194 es una falla en Microsoft Outlook que no avisa al usuario antes 
 
 1. ðŸ”´ **Prioridad 1 - Sin nuevos hallazgos:** no se requiere acciÃ³n nueva. Mantener remediaciÃ³n de CVEs con deadline 23/11.
 2. ðŸŸ  **Prioridad 2 - VerificaciÃ³n de inventario:** confirmar que vCenter, Roller, Expressway, Synology DSM y NGINX estÃ©n parcheados o en proceso.
-3. ðŸŸ¡ **General:** revisar logs de los sistemas afectados por CVEs previos; buscar IOCs conocidos (rutas webshell, hashes, IPs).
+3. ðŸŸ¡ **General:** revisar logs de los sistemas afectados por CVEs previos, buscar IOCs conocidos (rutas webshell, hashes, IPs).
 
 ## 3. Recomendaciones SOC L2
 
 1. ðŸŸ  **Hardening:** mantener segmentaciÃ³n de vCenter, deshabilitar XML-RPC en Roller si no se usa, restringir acceso a Expressway database service.
-2. ðŸŸ¡ **Threat hunting:** buscar actividad de ransomware C3RB3R en Synology DSM; buscar webshells en NGINX; buscar RPC anÃ³malos en Expressway.
-3. ðŸŸ¢ **Tuning de detecciones:** mantener reglas Sigma/YARA existentes; alertar ante nuevas adiciones KEV.
+2. ðŸŸ¡ **Threat hunting:** buscar actividad de ransomware C3RB3R en Synology DSM, buscar webshells en NGINX, buscar RPC anÃ³malos en Expressway.
+3. ðŸŸ¢ **Tuning de detecciones:** mantener reglas Sigma/YARA existentes, alertar ante nuevas adiciones KEV.
 4. ðŸŸ¢ **Mejoras de proceso:** documentar estado de remediaciÃ³n por CVE antes del deadline 23/11.
 
 ## 4. Resumen ejecutivo
