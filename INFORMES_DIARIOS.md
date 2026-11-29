@@ -58,10 +58,12 @@
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
-| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+| 1 | CVE-2026-133469 (Xen Orchestra) | Buscar conexiones desde 91.211.251.112:8001 y dominio .onion:3333, tokens de autenticación vacíos en logs de acceso. | Firewall, proxy, Xen Orchestra |
+| 2 | CVE-2026-133323 (Mitel MiCollab) | Buscar subida de archivos y ejecución de comandos en componente AWV, IOCs de inyección OS. | MiCollab, Sysmon, EDR |
+| 3 | CVE-2026-136716 (Drupal Core) | Buscar accesos a install.php y cambios en cuenta 1 (user 1), requests con payload de takeover. | WAF, Drupal logs |
+| 4 | CVE-2026-120705/129243 (GeoServer) | Buscar requests WFS GetFeatureById con ID malicioso, stored queries no autorizados en wfs/query. | GeoServer, WAF |
+| 5 | Detecciones | Desplegar reglas Sigma para los IOCs anteriores, ajustar umbrales para reducir falsos positivos. | SIEM |
+| 6 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 
