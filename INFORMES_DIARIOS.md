@@ -22,9 +22,9 @@
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - Drupal Core (CVE-2026-136716) | RCE vía installer expuesto; actualizar + update.php + asegurar install.php. Plazo 30/11. |
+| 1 | 🔴 P1 - CVE-2026-136716 (Drupal Core ) | RCE vía installer expuesto; actualizar + update.php + asegurar install.php. Plazo 30/11. |
 | 2 | 🟠 P1 - GeoServer (CVE-2026-120705/129243) | Explotación activa, cadena RCE no autenticado; parchear y revisar stored queries. Plazo 30/11. |
-| 3 | 🔴 P2 - Vates Xen Orchestra (CVE-2026-133469) | Bypass de autenticación activo; verificar cierre del plazo 28/11. |
+| 3 | 🔴 P2 - CVE-2026-133469 (Vates Xen Orchestra ) | Bypass de autenticación activo; verificar cierre del plazo 28/11. |
 | 4 | 🔴 P2 - Mitel MiCollab (5 CVEs) | Verificar parche 10.3.0.18; revisar logs de subida de archivos y comandos (plazo 28/11). |
 | 5 | 🟠 P2 - HPE Juniper / Danfoss | Verificar cierre de plazos 28/11 (Juniper Session Smart, Danfoss AK-SM 800A). |
 | 6 | 🟢 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
@@ -113,10 +113,10 @@ No se identificaron CVE nuevos con explotación confirmada en la calle el 28/11.
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - Drupal Core (CVE-2026-136716) | RCE vía installer expuesto; actualizar + update.php + asegurar install.php. |
+| 1 | 🔴 P1 - CVE-2026-136716 (Drupal Core ) | RCE vía installer expuesto; actualizar + update.php + asegurar install.php. |
 | 2 | 🟠 P1 - GeoServer (CVE-2026-120705/129243) | Explotación activa, cadena RCE no autenticado; parchear y revisar stored queries. |
-| 3 | 🔴 P2 - Traefik (CVE-2026-137481) | Bypass de middleware de autenticación; actualizar. |
-| 4 | 🔴 P2 - RealVNC Viewer (CVE-2026-137738) | Out-of-bounds write; actualizar. |
+| 3 | 🔴 P2 - CVE-2026-137481 (Traefik ) | Bypass de middleware de autenticación; actualizar. |
+| 4 | 🔴 P2 - CVE-2026-137738 (RealVNC Viewer ) | Out-of-bounds write; actualizar. |
 | 5 | 🟢 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
 
 > ℹ️ CISA añadió los 3 CVE al KEV el 27/11 con plazo FCEB 30/11. GeoServer parche disponible desde octubre (3.0.2/2.28.6/2.27.7). Drupal publicó SA-CORE-2026-019 el 25/11.
@@ -225,9 +225,9 @@ GeoServer es un servidor de mapas de código abierto muy usado por gobiernos y u
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - MONAI Label (CVE-2026-133968) | Deserialización insegura con RCE; actualizar y aislar el servicio. |
-| 2 | 🟠 P1 - N-able MailAssure (CVE-2026-134624) | SSRF en API autenticada; actualizar y restringir acceso. |
-| 3 | 🔴 P2 - WordPress Simple Membership (CVE-2026-133951) | Escalación de privilegios; actualizar plugin y auditar usuarios. |
+| 1 | 🔴 P1 - CVE-2026-133968 (MONAI Label ) | Deserialización insegura con RCE; actualizar y aislar el servicio. |
+| 2 | 🟠 P1 - CVE-2026-134624 (N-able MailAssure ) | SSRF en API autenticada; actualizar y restringir acceso. |
+| 3 | 🔴 P2 - CVE-2026-133951 (WordPress Simple Membership ) | Escalación de privilegios; actualizar plugin y auditar usuarios. |
 | 4 | 🟠 P2 - Budibase (CVE-2026-137498/137499) | Prototype pollution y bypass de auth; actualizar a 4.0.0+. |
 | 5 | 🟢 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
 
@@ -334,8 +334,8 @@ MONAI Label es una herramienta de etiquetado de imágenes médicas que tiene una
 | # | Prioridad | Acción |
 |---|---|---|
 | 1 | 🔴 P1 - Mitel MiCollab (5 CVEs) | Actualizar a 10.3.0.18 + parche; restringir acceso externo al componente AWV; revisar logs de subida de archivos y comandos. |
-| 2 | 🔴 P1 - Xen Orchestra (CVE-2026-133469) | Parchear; bloquear IOC 91.211.251.112:8001 y ustar3rqxgnskzgnwkgpofgtvxevm6cx3lxdbwt4mndtveqyaohid.onion:3333; revisar tokens de autenticación vacíos. |
-| 3 | 🔴 P1 - HPE Juniper (CVE-2026-103406) | Actualizar Session Smart; revisar salt minion IDs sospechosos. |
+| 2 | 🔴 P1 - CVE-2026-133469 (Xen Orchestra ) | Parchear; bloquear IOC 91.211.251.112:8001 y ustar3rqxgnskzgnwkgpofgtvxevm6cx3lxdbwt4mndtveqyaohid.onion:3333; revisar tokens de autenticación vacíos. |
+| 3 | 🔴 P1 - CVE-2026-103406 (HPE Juniper ) | Actualizar Session Smart; revisar salt minion IDs sospechosos. |
 | 4 | 🟠 P2 - Danfoss AK-SM 800A (3 CVEs) | Parchear firmware; vinculado a ataques a supermercados europeos (Shahid Kaveh/IRGC). |
 | 5 | 🟠 P2 - Danfoss AK-SM 8xxA (CVE-2026-129713, sin parche) | Aplicar mitigaciones temporales (VPN, Strict mode, aislamiento). |
 | 6 | 🟡 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
@@ -429,10 +429,10 @@ CISA añadió 10 vulnerabilidades al catálogo KEV el 25/11. Cinco afectan Mitel
 
 | # | Prioridad | Acción |
 |---|---|---|
-| 1 | 🔴 P1 - Drupal Core (CVE-2026-132165) | Actualizar Drupal Core; revisar instaladores; buscar RCE (Fail2Install). Deadline 27/11. |
-| 2 | 🔴 P1 - Idunno AntiCsrf (CVE-2026-131914) | Parchear componente AntiCsrf; buscar deserialización de datos no confiables. |
-| 3 | 🟠 P2 - Optimizely (CVE-2026-132224) | Auditar scripts Optimizely en sitios; verificar integridad de CDN; buscar skimmers de tarjetas. |
-| 4 | 🟠 P2 - N-able MailAssure (CVE-2026-134624) | Actualizar a 20261121.1943; rotar credenciales/API tokens. |
+| 1 | 🔴 P1 - CVE-2026-132165 (Drupal Core ) | Actualizar Drupal Core; revisar instaladores; buscar RCE (Fail2Install). Deadline 27/11. |
+| 2 | 🔴 P1 - CVE-2026-131914 (Idunno AntiCsrf ) | Parchear componente AntiCsrf; buscar deserialización de datos no confiables. |
+| 3 | 🟠 P2 - CVE-2026-132224 (Optimizely ) | Auditar scripts Optimizely en sitios; verificar integridad de CDN; buscar skimmers de tarjetas. |
+| 4 | 🟠 P2 - CVE-2026-134624 (N-able MailAssure ) | Actualizar a 20261121.1943; rotar credenciales/API tokens. |
 | 5 | 🟡 General | Vigilar NVD/KEV; verificar Shadowserver. |
 
 > ℹ️ CISA añadió 3 CVE al KEV el 24/11. Optimizely usado en ataque de skimming a CNN, BBC y Zoom.
