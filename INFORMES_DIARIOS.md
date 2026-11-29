@@ -188,10 +188,10 @@
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVE-2026-133469 (Xen Orchestra) | Buscar conexiones desde 91.211.251.112:8001 y dominio .onion:3333, tokens de autenticación vacíos. | Firewall, Xen Orchestra |
-| 2 | CVE-2026-133323 (Mitel MiCollab) | Buscar subida de archivos y ejecución de comandos en componente AWV, inyección OS. | MiCollab, Sysmon, EDR |
-| 3 | CVE-2026-103406 (HPE Juniper) | Buscar salt minion IDs sospechosos, inyección de comandos OS vía salt. | Juniper Session Smart |
-| 4 | CVE-2023-25915 (Danfoss) | Buscar ejecución de comandos vía interfaz XML, path traversal en AK-SM 800A. | Danfoss, OT network |
+| 1 | CVE-2026-133968 (MONAI Label) | Buscar deserialización insegura, ejecución de comandos en servicio de etiquetado, logs de deserialización. | MONAI Label, EDR |
+| 2 | CVE-2026-133951 (WordPress Simple Membership) | Buscar escalación de privilegios, creación de usuarios/roles no autorizados, cambios en membresías. | WordPress, WAF |
+| 3 | CVE-2026-137498/137499 (Budibase) | Buscar prototype pollution, bypass de autenticación, borrado de filtros MongoDB, cuentas globales sin contraseña. | Budibase, MongoDB |
+| 4 | CVE-2026-134624 (N-able MailAssure) | Buscar conexiones internas anómalas desde Mail Assure, SSRF vía LDAP sync. | MailAssure, firewall |
 | 5 | Detecciones | Desplegar reglas Sigma para los IOCs anteriores, ajustar umbrales para reducir falsos positivos. | SIEM |
 | 6 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
