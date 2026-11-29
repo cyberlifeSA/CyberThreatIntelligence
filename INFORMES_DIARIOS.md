@@ -49,13 +49,14 @@
 
 ## 6. Contexto de seguimiento
 
-- CVE-2026-136716 (Drupal): Vigente, plazo 30/11, sin cambios.
-- CVE-2026-120705/129243 (GeoServer): Vigente, plazo 30/11, sin cambios.
-- CVE-2026-133469 (Xen Orchestra): Plazo 28/11 vencido, verificar cierre.
-- CVE-2026-133323/133303/133275/133311/133324 (Mitel): Plazo 28/11 vencido, verificar cierre.
-- CVE-2026-103406 (HPE Juniper): Plazo 28/11 vencido, verificar cierre.
-- CVE-2023-25914/25915, CVE-2025-41450 (Danfoss): Plazo 28/11 (algunos 09/12), verificar cierre.
-
+| CVE | Estado | Acción |
+|---|---|---|
+| CVE-2026-136716 (Drupal) | 🟢 | Vigente, plazo 30/11, sin cambios |
+| CVE-2026-120705/129243 (GeoServer) | 🟢 | Vigente, plazo 30/11, sin cambios |
+| CVE-2026-133469 (Xen Orchestra) | 🔴 | Plazo 28/11 vencido, verificar cierre |
+| CVE-2026-133323/133303/133275/133311/133324 (Mitel) | 🔴 | Plazo 28/11 vencido, verificar cierre |
+| CVE-2026-103406 (HPE Juniper) | 🔴 | Plazo 28/11 vencido, verificar cierre |
+| CVE-2023-25914/25915, CVE-2025-41450 (Danfoss) | 🟡 | Plazo 28/11 (algunos 09/12), verificar cierre |
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 
@@ -115,11 +116,12 @@
 
 ## 6. Contexto de seguimiento
 
-- CVE-2026-136716 (Drupal): Nuevo en KEV 27/11, follow-up de CVE-2026-132165 (SA-CORE-2026-017), sin cambios adicionales.
-- CVE-2026-120705/129243 (GeoServer): Nuevos en KEV 27/11, explotación activa desde 25/11 (watchTowr honeypot).
-- CVE-2026-137481 (Traefik): Publicado 27/11, sin KEV.
-- CVE-2026-137738 (RealVNC): Publicado 27/11, sin KEV.
-
+| CVE | Estado | Acción |
+|---|---|---|
+| CVE-2026-136716 (Drupal) | 🟢 | Nuevo en KEV 27/11, follow-up de CVE-2026-132165 (SA-CORE-2026-017), sin cambios adicionales |
+| CVE-2026-120705/129243 (GeoServer) | 🟡 | Nuevos en KEV 27/11, explotación activa desde 25/11 (watchTowr honeypot) |
+| CVE-2026-137481 (Traefik) | 🟡 | Publicado 27/11, sin KEV |
+| CVE-2026-137738 (RealVNC) | 🟡 | Publicado 27/11, sin KEV |
 
 ## 1. Atender primero
 
@@ -163,11 +165,12 @@
 
 ## 6. Contexto de seguimiento
 
-- CVE-2026-133323 y otros Mitel MiCollab: Sin novedades desde 25/11.
-- CVE-2026-133469 Xen Orchestra: Sin novedades.
-- CVE-2026-103406 HPE Juniper: Sin novedades.
-- CVE-2026-129713 Danfoss: Sin parche, mitigaciones vigentes.
-
+| CVE | Estado | Acción |
+|---|---|---|
+| CVE-2026-133323 y otros Mitel MiCollab | 🟢 | Sin novedades desde 25/11 |
+| CVE-2026-133469 Xen Orchestra | 🟢 | Sin novedades |
+| CVE-2026-103406 HPE Juniper | 🟢 | Sin novedades |
+| CVE-2026-129713 Danfoss | 🟢 | Sin parche, mitigaciones vigentes |
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 
@@ -226,9 +229,10 @@
 
 ## 6. Contexto de seguimiento
 
-- CVE-2026-134624 (N-able MailAssure): Sin novedades, parche 20261121.1943 disponible.
-- CVEs deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall): Verificar cierre.
-
+| CVE | Estado | Acción |
+|---|---|---|
+| CVE-2026-134624 (N-able MailAssure) | 🟢 | Sin novedades, parche 20261121.1943 disponible |
+| CVEs deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall) | 🟡 | Verificar cierre |
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 <!--
@@ -286,9 +290,10 @@
 
 ## 6. Contexto de seguimiento
 
-- CVE-2026-134624 (N-able MailAssure): Sin novedades.
-- CVEs deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall): Verificar cierre.
-
+| CVE | Estado | Acción |
+|---|---|---|
+| CVE-2026-134624 (N-able MailAssure) | 🟢 | Sin novedades |
+| CVEs deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall) | 🟡 | Verificar cierre |
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 
@@ -445,14 +450,15 @@ echo done
 
 ## 5. Contexto de seguimiento
 
-- CVE-2024-10441 (Synology DSM) — KEV desde 18/11, deadline 23/11, ransomware C3RB3R. Sin cambios.
-- CVE-2026-123007 y hermanos (NGINX) — PoC público. Sin cambios.
-- CVE-2026-59310 (VMware vCenter) — KEV desde 20/11, deadline 23/11. Sin cambios.
-- CVE-2026-129448 (Apache Roller) — KEV desde 20/11, deadline 23/11. Sin cambios.
-- CVE-2026-76466 (Cisco Expressway) — KEV desde 20/11, deadline 23/11. Sin cambios.
-- CVE-2025-42884 (SAP NetWeaver EP) — KEV desde 20/11, deadline 23/11. Sin cambios.
-- CVE-2026-19868 (SonicWall SonicOS) — KEV desde 06/11. Sin cambios.
-
+| CVE | Estado | Acción |
+|---|---|---|
+| CVE-2024-10441 (Synology DSM) — KEV desde 18/11, deadline 23/11, ransomware C3RB3R. Sin cambios. | 🟡 | - |
+| CVE-2026-123007 y hermanos (NGINX) — PoC público. Sin cambios. | 🟡 | - |
+| CVE-2026-59310 (VMware vCenter) — KEV desde 20/11, deadline 23/11. Sin cambios. | 🟡 | - |
+| CVE-2026-129448 (Apache Roller) — KEV desde 20/11, deadline 23/11. Sin cambios. | 🟡 | - |
+| CVE-2026-76466 (Cisco Expressway) — KEV desde 20/11, deadline 23/11. Sin cambios. | 🟡 | - |
+| CVE-2025-42884 (SAP NetWeaver EP) — KEV desde 20/11, deadline 23/11. Sin cambios. | 🟡 | - |
+| CVE-2026-19868 (SonicWall SonicOS) — KEV desde 06/11. Sin cambios. | 🟡 | - |
 
 ---
 
@@ -611,14 +617,16 @@ Informe CTI Diario — 2026-11-20
 
 ## 6. Contexto de seguimiento (sin cambios respecto al 18/11)
 
-- **CVE-2026-115731 (Puppet Enterprise):** Deadline federal 01/12. Sin novedades el 20/11.
-- **CVE-2024-10441 (Synology DSM):** Ransomware C3RB3R activo. Sin novedades el 20/11.
-- **CVE-2026-123007 y hermanos (NGINX):** PoC público. Sin novedades el 20/11.
-- **CVE-2026-90817 (REDCap):** Deadline federal 21/11. Sin novedades el 20/11.
-- **CVE-2026-90436 (Apache Axis 1.X):** Deadline federal 21/11. Sin novedades el 20/11.
-- **CVE-2026-40217 (LiteLLM):** Deadline federal 02/12. Sin novedades el 20/11.
-- **CVE-2026-124194 (Outlook, NTLMv2 leak):** Sin cambios.
-- **Dispositivos EOL (D-Link, DrayTek):** Sin cambios, pendiente de reemplazo.
+| CVE | Estado | Acción |
+|---|---|---|
+| **CVE-2026-115731 (Puppet Enterprise)** | 🟢 | Deadline federal 01/12. Sin novedades el 20/11 |
+| **CVE-2024-10441 (Synology DSM)** | 🟢 | Ransomware C3RB3R activo. Sin novedades el 20/11 |
+| **CVE-2026-123007 y hermanos (NGINX)** | 🟢 | PoC público. Sin novedades el 20/11 |
+| **CVE-2026-90817 (REDCap)** | 🟢 | Deadline federal 21/11. Sin novedades el 20/11 |
+| **CVE-2026-90436 (Apache Axis 1.X)** | 🟢 | Deadline federal 21/11. Sin novedades el 20/11 |
+| **CVE-2026-40217 (LiteLLM)** | 🟢 | Deadline federal 02/12. Sin novedades el 20/11 |
+| **CVE-2026-124194 (Outlook, NTLMv2 leak)** | 🟢 | Sin cambios |
+| **Dispositivos EOL (D-Link, DrayTek)** | 🟢 | Sin cambios, pendiente de reemplazo |
 
 ---
 
@@ -784,11 +792,13 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ## 6. Contexto de seguimiento (sin cambios respecto al 17/11)
 
-- **CVE-2026-115731 (Puppet Enterprise):** Deadline federal 01/12. Sin novedades el 18/11.
-- **CVE-2026-116779 (FreeSWITCH):** En KEV desde 09/11. Sin novedades el 18/11.
-- **CVE-2026-123039 (Check Point Gaia) y CVE-2026-114713 (UnrealIRCd):** Deadline federal 16/11 cumplido. Sin novedades.
-- **CVE-2026-124194 (Outlook, NTLMv2 leak):** Sin cambios.
-- **Dispositivos EOL (D-Link, DrayTek):** Sin cambios, pendiente de reemplazo.
+| CVE | Estado | Acción |
+|---|---|---|
+| **CVE-2026-115731 (Puppet Enterprise)** | 🟢 | Deadline federal 01/12. Sin novedades el 18/11 |
+| **CVE-2026-116779 (FreeSWITCH)** | 🟢 | En KEV desde 09/11. Sin novedades el 18/11 |
+| **CVE-2026-123039 (Check Point Gaia) y CVE-2026-114713 (UnrealIRCd)** | 🟢 | Deadline federal 16/11 cumplido. Sin novedades |
+| **CVE-2026-124194 (Outlook, NTLMv2 leak)** | 🟢 | Sin cambios |
+| **Dispositivos EOL (D-Link, DrayTek)** | 🟢 | Sin cambios, pendiente de reemplazo |
 
 ---
 
@@ -864,10 +874,12 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ## 6. Contexto de seguimiento (sin cambios respecto al 16/11)
 
-- **CVE-2026-123039 (Check Point Gaia)** y **CVE-2026-114713 (UnrealIRCd):** Deadline federal 16/11 cumplido. Sin novedades adicionales. Sistemas sin parchear deben asumirse comprometidos.
-- **CVE-2026-124194 (Outlook, NTLMv2 leak):** Sin cambios, controles de bloqueo NTLM saliente vigentes.
-- **PHP2Shell (CVE-2026-109618/109619):** Explotación activa contra portales Mobile Access y PAN-OS, sin novedades el 17/11.
-- **Dispositivos EOL (D-Link, DrayTek):** Sin cambios, pendiente de reemplazo o segmentación.
+| CVE | Estado | Acción |
+|---|---|---|
+| **CVE-2026-123039 (Check Point Gaia)** y **CVE-2026-114713 (UnrealIRCd)** | 🟢 | Deadline federal 16/11 cumplido. Sin novedades adicionales. Sistemas sin parchear deben asumirse comprometidos |
+| **CVE-2026-124194 (Outlook, NTLMv2 leak)** | 🟢 | Sin cambios, controles de bloqueo NTLM saliente vigentes |
+| **PHP2Shell (CVE-2026-109618/109619)** | 🟢 | Explotación activa contra portales Mobile Access y PAN-OS, sin novedades el 17/11 |
+| **Dispositivos EOL (D-Link, DrayTek)** | 🟢 | Sin cambios, pendiente de reemplazo o segmentación |
 
 ---
 
@@ -968,10 +980,12 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ## 5. Contexto de seguimiento (sin cambios respecto al 15/11)
 
-- **CVE-2026-123039 (Check Point Gaia)** y **CVE-2026-114713 (UnrealIRCd):** Vencimiento federal cumplido el 16/11. Sin novedades adicionales. Un gateway/servidor sin parchear debe asumirse comprometido.
-- **CVE-2026-124194 (Outlook, NTLMv2 leak):** Sin cambios, controles de bloqueo NTLM saliente vigentes.
-- **PHP2Shell (CVE-2026-109618/109619):** Explotación activa contra portales Mobile Access y PAN-OS, sin novedades el 16/11.
-- **Siemens Desigo / Node2Shell (CVE-2026-111497):** Advisory ICSA-26-316-02 del 12/11, pendiente de análisis detallado.
+| CVE | Estado | Acción |
+|---|---|---|
+| **CVE-2026-123039 (Check Point Gaia)** y **CVE-2026-114713 (UnrealIRCd)** | 🟢 | Vencimiento federal cumplido el 16/11. Sin novedades adicionales. Un gateway/servidor sin parchear debe asumirse comprometido |
+| **CVE-2026-124194 (Outlook, NTLMv2 leak)** | 🟢 | Sin cambios, controles de bloqueo NTLM saliente vigentes |
+| **PHP2Shell (CVE-2026-109618/109619)** | 🟢 | Explotación activa contra portales Mobile Access y PAN-OS, sin novedades el 16/11 |
+| **Siemens Desigo / Node2Shell (CVE-2026-111497)** | 🟡 | Advisory ICSA-26-316-02 del 12/11, pendiente de análisis detallado |
 
 ---
 
@@ -1066,10 +1080,12 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ## 5. Contexto de seguimiento (sin cambios respecto al 14/11)
 
-- **CVE-2026-123039 (Check Point Gaia)** y **CVE-2026-114713 (UnrealIRCd):** Siguen en KEV, vencimiento federal 16/11. Sin novedades adicionales el 15/11. Un gateway sin parchear el 17/11 debe asumirse comprometido.
-- **CVE-2026-124194 (Outlook, NTLMv2 leak):** Sin cambios, controles de bloqueo NTLM saliente vigentes.
-- **PHP2Shell (CVE-2026-109618/109619):** Explotación activa contra portales Mobile Access y PAN-OS, sin novedades el 15/11.
-- **Siemens Desigo / Node2Shell (CVE-2026-111497):** Advisory ICSA-26-316-02 del 12/11, pendiente de análisis detallado.
+| CVE | Estado | Acción |
+|---|---|---|
+| **CVE-2026-123039 (Check Point Gaia)** y **CVE-2026-114713 (UnrealIRCd)** | 🟢 | Siguen en KEV, vencimiento federal 16/11. Sin novedades adicionales el 15/11. Un gateway sin parchear el 17/11 debe asumirse comprometido |
+| **CVE-2026-124194 (Outlook, NTLMv2 leak)** | 🟢 | Sin cambios, controles de bloqueo NTLM saliente vigentes |
+| **PHP2Shell (CVE-2026-109618/109619)** | 🟢 | Explotación activa contra portales Mobile Access y PAN-OS, sin novedades el 15/11 |
+| **Siemens Desigo / Node2Shell (CVE-2026-111497)** | 🟡 | Advisory ICSA-26-316-02 del 12/11, pendiente de análisis detallado |
 
 ---
 
@@ -1127,9 +1143,11 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ## 5. Contexto de seguimiento (sin cambios respecto al 13/11)
 
-- **CVE-2026-123039 (Check Point Gaia)** y **CVE-2026-114713 (UnrealIRCd)**: Siguen en KEV con vencimiento federal 16/11. Sin novedades de explotación adicionales reportadas el 14/11.
-- **CVE-2026-124194 (Outlook, NTLMv2 leak)**: Sin cambios, controles de bloqueo NTLM saliente siguen vigentes.
-- **PHP2Shell (CVE-2026-109618/109619)**: Sin cambios, explotación activa confirmada también contra interfaces de gestión PAN-OS.
+| CVE | Estado | Acción |
+|---|---|---|
+| **CVE-2026-123039 (Check Point Gaia)** y **CVE-2026-114713 (UnrealIRCd)** | 🟢 | Siguen en KEV con vencimiento federal 16/11. Sin novedades de explotación adicionales reportadas el 14/11 |
+| **CVE-2026-124194 (Outlook, NTLMv2 leak)** | 🟢 | Sin cambios, controles de bloqueo NTLM saliente siguen vigentes |
+| **PHP2Shell (CVE-2026-109618/109619)** | 🟢 | Sin cambios, explotación activa confirmada también contra interfaces de gestión PAN-OS |
 
 ---
 
