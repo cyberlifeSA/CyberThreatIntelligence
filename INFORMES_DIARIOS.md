@@ -2,9 +2,8 @@
 
 **Fecha del informe:** 29/11/2026  **Cobertura:** novedades del sábado 28 de noviembre de 2026 (America/Santiago)
 **Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-**Leyenda de severidad:** 🔴 Crítica (9-10) 🟠 Alta (7-8.9) 🟡 Media (4-6.9) 🟢 Baja (<4).
 
-> ⚡ **Resumen en 30 segundos:** No hubo nuevas adiciones al catálogo KEV de CISA el 28/11. El día marcó el vencimiento del plazo FCEB (28/11) para los 9 CVE añadidos el 25/11 (Mitel MiCollab, HPE Juniper, Danfoss AK-SM 800A, Vates Xen Orchestra); se deben verificar las remediaciones. Los CVE de GeoServer y Drupal (añadidos el 27/11) mantienen plazo 30/11.
+> ⚡ **Resumen:** No hubo nuevas adiciones al catálogo KEV de CISA el 28/11. El día marcó el vencimiento del plazo FCEB (28/11) para los 9 CVE añadidos el 25/11 (Mitel MiCollab, HPE Juniper, Danfoss AK-SM 800A, Vates Xen Orchestra); se deben verificar las remediaciones. Los CVE de GeoServer y Drupal (añadidos el 27/11) mantienen plazo 30/11.
 
 ## 1. Turno de vigilancia — qué atender primero
 
@@ -92,9 +91,8 @@ No se identificaron CVE nuevos con explotación confirmada en la calle el 28/11.
 
 **Fecha del informe:** 28/11/2026  **Cobertura:** novedades del viernes 27 de noviembre de 2026 (America/Santiago)
 **Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-**Leyenda de severidad:** 🔴 Crítica (9-10) 🟠 Alta (7-8.9) 🟡 Media (4-6.9) 🟢 Baja (<4).
 
-> 🔴 **Resumen en 30 segundos:** CISA añadió 3 CVE al KEV el 27/11: Dos de GeoServer (CVE-2026-120705, CVE-2026-129243) y uno de Drupal Core (CVE-2026-136716), todos con plazo FCEB 30/11 y explotación activa. Los de GeoServer se encadenan con otros CVE para lograr RCE no autenticado.
+> 🔴 **Resumen:** CISA añadió 3 CVE al KEV el 27/11: Dos de GeoServer (CVE-2026-120705, CVE-2026-129243) y uno de Drupal Core (CVE-2026-136716), todos con plazo FCEB 30/11 y explotación activa. Los de GeoServer se encadenan con otros CVE para lograr RCE no autenticado.
 
 ## 1. Turno de vigilancia — qué atender primero
 
@@ -312,9 +310,8 @@ MONAI Label es una herramienta de etiquetado de imágenes médicas que tiene una
 
 **Fecha del informe:** 26/11/2026  **Cobertura:** novedades del miércoles 25 de noviembre de 2026 (America/Santiago)
 **Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-**Leyenda de severidad:** 🔴 Crítica (9-10) 🟠 Alta (7-8.9) 🟡 Media (4-6.9) 🟢 Baja (<4).
 
-> ⚡ **Resumen en 30 segundos:** CISA añadió 10 CVE al KEV el 25/11: 5 en Mitel MiCollab (uno CVSS 10.0), además de Vates Xen Orchestra (9.8, explotado desde IP 91.211.251.112), HPE Juniper Session Smart (9.8, explotado), y 3 Danfoss AK-SM 800A (8.5-9.9, vinculados a ataques a supermercados europeos). Plazos FCEB: 28/11 (mayoría) y 09/12 (CVE-2026-133311 y CVE-2025-41450). Además CISA alertó de CVE-2026-129713 en Danfoss (CVSS 9.8/9.3, sin parche).
+> ⚡ **Resumen:** CISA añadió 10 CVE al KEV el 25/11: 5 en Mitel MiCollab (uno CVSS 10.0), además de Vates Xen Orchestra (9.8, explotado desde IP 91.211.251.112), HPE Juniper Session Smart (9.8, explotado), y 3 Danfoss AK-SM 800A (8.5-9.9, vinculados a ataques a supermercados europeos). Plazos FCEB: 28/11 (mayoría) y 09/12 (CVE-2026-133311 y CVE-2025-41450). Además CISA alertó de CVE-2026-129713 en Danfoss (CVSS 9.8/9.3, sin parche).
 
 ## 1. Turno de vigilancia — qué atender primero
 
@@ -408,9 +405,8 @@ CISA añadió 10 vulnerabilidades al catálogo KEV el 25/11. Cinco afectan Mitel
 
 **Fecha del informe:** 25/11/2026  **Cobertura:** novedades del martes 24 de noviembre de 2026 (America/Santiago)
 **Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-**Leyenda de severidad:** 🔴 Crítica (9-10) 🟠 Alta (7-8.9) 🟡 Media (4-6.9) 🟢 Baja (<4).
 
-> ⚡ **Resumen en 30 segundos:** CISA añadió 3 CVE al KEV el 24/11: CVE-2026-131914 (Idunno AntiCsrf deserialización, CVSS 9.8), CVE-2026-132165 (Drupal Core RCE, CVSS 9.8, Fail2Install) y CVE-2026-132224 (Optimizely Web Experimentation, CVSS 8.1, usado en skimming de tarjetas en CNN/BBC/Zoom).
+> ⚡ **Resumen:** CISA añadió 3 CVE al KEV el 24/11: CVE-2026-131914 (Idunno AntiCsrf deserialización, CVSS 9.8), CVE-2026-132165 (Drupal Core RCE, CVSS 9.8, Fail2Install) y CVE-2026-132224 (Optimizely Web Experimentation, CVSS 8.1, usado en skimming de tarjetas en CNN/BBC/Zoom).
 
 ## 1. Turno de vigilancia — qué atender primero
 
@@ -489,9 +485,8 @@ echo done
 
 **Fecha del informe:** 24/11/2026  **Cobertura:** novedades del lunes 23 de noviembre de 2026 (America/Santiago)
 **Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-**Leyenda de severidad:** 🔴 Crítica (9-10) · 🟠 Alta (7-8.9) · 🟡 Media (4-6.9) · 🟢 Baja (<4).
 
-> ⚡ **Resumen en 30 segundos:** CISA añadió 1 CVE al KEV el 23/11: CVE-2026-134624 (N-able MailAssure/SpamExperts SSRF, CVSS 9.3), descubierto durante un breach activo en la nube de N-able. Parche disponible (versión 20261121.1943). MSPs y usuarios de Mail Assure deben actualizar ya y rotar credenciales.
+> ⚡ **Resumen:** CISA añadió 1 CVE al KEV el 23/11: CVE-2026-134624 (N-able MailAssure/SpamExperts SSRF, CVSS 9.3), descubierto durante un breach activo en la nube de N-able. Parche disponible (versión 20261121.1943). MSPs y usuarios de Mail Assure deben actualizar ya y rotar credenciales.
 
 ## 1. Turno de vigilancia — qué atender primero
 
@@ -569,9 +564,8 @@ CVE-2026-134624 es una falla SSRF (falsificación de solicitud del lado del serv
 
 **Fecha del informe:** 23/11/2026  **Cobertura:** novedades del domingo 22 de noviembre de 2026 (America/Santiago)
 **Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-**Leyenda de severidad:** 🔴 Crítica (9-10) · 🟠 Alta (7-8.9) · 🟡 Media (4-6.9) · 🟢 Baja (<4).
 
-> ⚡ **Resumen en 30 segundos:** CISA no añadió nuevos CVEs al KEV el 22/11. Se reporta por primera vez CVE-2026-124194 (Microsoft Outlook spoofing, CVSS 6.5, KEV, deadline federal 24/11) con explotación activa y fuga de hash NTLMv2. La prioridad sigue siendo cerrar los CVEs con deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall).
+> ⚡ **Resumen:** CISA no añadió nuevos CVEs al KEV el 22/11. Se reporta por primera vez CVE-2026-124194 (Microsoft Outlook spoofing, CVSS 6.5, KEV, deadline federal 24/11) con explotación activa y fuga de hash NTLMv2. La prioridad sigue siendo cerrar los CVEs con deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall).
 
 ## 1. Turno de vigilancia — qué atender primero
 
@@ -694,9 +688,8 @@ Informe CTI Diario — 2026-11-20
 
 **Fecha del informe:** 21/11/2026  **Cobertura:** novedades del viernes 20 de noviembre de 2026 (America/Santiago)
 **Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-**Leyenda de severidad:** 🔴 Crítica (9-10) · 🟠 Alta (7-8.9) · 🟡 Media (4-6.9) · 🟢 Baja (<4).
 
-> 📌 **Resumen en 30 segundos:** CISA añadió 4 CVEs al KEV el 20/11 con deadline federal 23/11: VMware vCenter (CVE-2026-59310, directory traversal, 9.8), Apache Roller (CVE-2026-129448, deserialización XML-RPC, 9.8), Cisco Expressway (CVE-2026-76466, credenciales hard-coded, 9.8) y SAP NetWeaver Enterprise Portal (CVE-2025-42884, SQL injection, 6.5). Parchear antes del 23/11; asumir compromiso si no es posible.
+> 📌 **Resumen:** CISA añadió 4 CVEs al KEV el 20/11 con deadline federal 23/11: VMware vCenter (CVE-2026-59310, directory traversal, 9.8), Apache Roller (CVE-2026-129448, deserialización XML-RPC, 9.8), Cisco Expressway (CVE-2026-76466, credenciales hard-coded, 9.8) y SAP NetWeaver Enterprise Portal (CVE-2025-42884, SQL injection, 6.5). Parchear antes del 23/11; asumir compromiso si no es posible.
 
 ---
 
@@ -869,9 +862,8 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 **Fecha del informe:** 19/11/2026  **Cobertura:** novedades del martes 18 de noviembre de 2026 (America/Santiago)
 **Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-**Leyenda de severidad:** 🔴 Crítica (9-10) · 🟠 Alta (7-8.9) · 🟡 Media (4-6.9) · 🟢 Baja (<4).
 
-> 📌 **Resumen en 30 segundos:** CISA añadió 4 CVEs al KEV el 18/11: Synology DSM (CVE-2024-10441, CVSS 9.8, explotado por ransomware C3RB3R), LiteLLM (CVE-2026-40217, RCE), Apache Axis 1.x (CVE-2026-90436, RCE unauth), REDCap (CVE-2026-90817, RCE unauth). Además se publicaron 5 CVEs críticos de NGINX (CVE-2026-123007, CVSS 9.2) con PoC público y explotación confirmada en cloud. Priorizar Synology (ransomware activo) y NGINX (PoC público).
+> 📌 **Resumen:** CISA añadió 4 CVEs al KEV el 18/11: Synology DSM (CVE-2024-10441, CVSS 9.8, explotado por ransomware C3RB3R), LiteLLM (CVE-2026-40217, RCE), Apache Axis 1.x (CVE-2026-90436, RCE unauth), REDCap (CVE-2026-90817, RCE unauth). Además se publicaron 5 CVEs críticos de NGINX (CVE-2026-123007, CVSS 9.2) con PoC público y explotación confirmada en cloud. Priorizar Synology (ransomware activo) y NGINX (PoC público).
 
 ---
 
@@ -1035,9 +1027,8 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 **Fecha del informe:** 18/11/2026  **Cobertura:** novedades del lunes 17 de noviembre de 2026 (America/Santiago)
 **Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-**Leyenda de severidad:** 🔴 Crítica (9-10) · 🟠 Alta (7-8.9) · 🟡 Media (4-6.9) · 🟢 Baja (<4).
 
-> 💡 **Resumen en 30 segundos:** CISA añadió un nuevo CVE al KEV el 17/11: CVE-2026-115731 (Perforce Puppet Enterprise, deserialización, CVSS 4.0 9.4), con fecha federal de remediación el 01/12. Explotación confirmada; parche disponible desde el 03/11 (PE 2026.0.1/2025.12.1/2023.8.13 y Puppet Core 9.1.3/8.22.2). Revisar autosigning de certificados y certificados emitidos. Sin otras adiciones al KEV ese día.
+> 💡 **Resumen:** CISA añadió un nuevo CVE al KEV el 17/11: CVE-2026-115731 (Perforce Puppet Enterprise, deserialización, CVSS 4.0 9.4), con fecha federal de remediación el 01/12. Explotación confirmada; parche disponible desde el 03/11 (PE 2026.0.1/2025.12.1/2023.8.13 y Puppet Core 9.1.3/8.22.2). Revisar autosigning de certificados y certificados emitidos. Sin otras adiciones al KEV ese día.
 
 ---
 
@@ -1218,9 +1209,8 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 **Fecha del informe:** 16/11/2026  **Cobertura:** novedades del sábado 15 de noviembre de 2026 (America/Santiago)
 **Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-**Leyenda de severidad:** 🔴 Crítica (9-10) · 🟠 Alta (7-8.9) · 🟡 Media (4-6.9) · 🟢 Baja (<4).
 
-> 💡 **Resumen en 30 segundos:** Sin nuevas adiciones al KEV (última: 13/11). NVD publicó 112 CVEs el 15/11, 15 críticos, ninguno explotado. Prioridad real sigue siendo Check Point Gaia + UnrealIRCd (vencimiento federal **16/11**). Acción inmediata: verificar parcheo antes de esa fecha.
+> 💡 **Resumen:** Sin nuevas adiciones al KEV (última: 13/11). NVD publicó 112 CVEs el 15/11, 15 críticos, ninguno explotado. Prioridad real sigue siendo Check Point Gaia + UnrealIRCd (vencimiento federal **16/11**). Acción inmediata: verificar parcheo antes de esa fecha.
 
 ---
 
