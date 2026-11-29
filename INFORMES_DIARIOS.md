@@ -131,10 +131,12 @@
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
-| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+| 1 | CVE-2026-136716 (Drupal Core) | Buscar accesos a install.php, cambios en cuenta 1 (user 1), requests con payload de takeover de sitio. | WAF, Drupal logs |
+| 2 | CVE-2026-120705/129243 (GeoServer) | Buscar requests WFS GetFeatureById con ID malicioso, stored queries no autorizados en wfs/query, service param prefijado (x/WFS). | GeoServer, WAF |
+| 3 | CVE-2026-137481 (Traefik) | Buscar requests con paths /..;x/ que bypassen middlewares de autenticación. | Traefik, WAF |
+| 4 | CVE-2026-137738 (RealVNC Viewer) | Buscar out-of-bounds write en cliente, crashes de RealVNC Viewer 8.x. | EDR, endpoint logs |
+| 5 | Detecciones | Desplegar reglas Sigma para los IOCs anteriores, ajustar umbrales para reducir falsos positivos. | SIEM |
+| 6 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ## 1. Atender primero
 
@@ -186,10 +188,12 @@
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
-| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+| 1 | CVE-2026-133469 (Xen Orchestra) | Buscar conexiones desde 91.211.251.112:8001 y dominio .onion:3333, tokens de autenticación vacíos. | Firewall, Xen Orchestra |
+| 2 | CVE-2026-133323 (Mitel MiCollab) | Buscar subida de archivos y ejecución de comandos en componente AWV, inyección OS. | MiCollab, Sysmon, EDR |
+| 3 | CVE-2026-103406 (HPE Juniper) | Buscar salt minion IDs sospechosos, inyección de comandos OS vía salt. | Juniper Session Smart |
+| 4 | CVE-2023-25915 (Danfoss) | Buscar ejecución de comandos vía interfaz XML, path traversal en AK-SM 800A. | Danfoss, OT network |
+| 5 | Detecciones | Desplegar reglas Sigma para los IOCs anteriores, ajustar umbrales para reducir falsos positivos. | SIEM |
+| 6 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 
@@ -257,10 +261,13 @@
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
-| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+| 1 | CVE-2026-132165 (Drupal Core) | Buscar RCE Fail2Install, instaladores expuestos, requests a install.php con payload. | Drupal, WAF |
+| 2 | CVE-2026-131914 (Idunno AntiCsrf) | Buscar deserialización de datos no confiables en logs de aplicación. | App logs |
+| 3 | CVE-2026-132224 (Optimizely) | Buscar scripts Optimizely comprometidos, skimmers de tarjetas en CNN/BBC/Zoom. | WAF, CDN |
+| 4 | CVE-2026-134624 (N-able MailAssure) | Buscar conexiones internas anómalas desde Mail Assure, SSRF vía LDAP sync. | MailAssure, firewall |
+| 5 | CVE-2026-59310 (VMware vCenter) | Buscar directory traversal en Syslog, ransomware activo en VMs/ESXi. | vCenter, EDR |
+| 6 | Detecciones | Desplegar reglas Sigma para los IOCs anteriores, ajustar umbrales para reducir falsos positivos. | SIEM |
+| 7 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 <!--
@@ -327,10 +334,13 @@
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
-| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+| 1 | CVE-2026-134624 (N-able MailAssure) | Buscar conexiones internas anómalas desde Mail Assure, SSRF vía LDAP sync. | MailAssure, firewall |
+| 2 | CVE-2026-124194 (Outlook) | Buscar conexiones SMB/NTLM salientes desde Outlook, fuga de hash NTLMv2. | Endpoint, proxy |
+| 3 | CVE-2026-59310 (VMware vCenter) | Buscar directory traversal en Syslog, ransomware activo en VMs/ESXi. | vCenter, EDR |
+| 4 | CVE-2026-129448 (Apache Roller) | Buscar requests POST a /xmlrpc con vendor extension types. | Roller, WAF |
+| 5 | CVE-2026-76466 (Cisco Expressway) | Buscar RPC commands anómalos al database service de Expressway. | Expressway |
+| 6 | Detecciones | Desplegar reglas Sigma para los IOCs anteriores, ajustar umbrales para reducir falsos positivos. | SIEM |
+| 7 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 
