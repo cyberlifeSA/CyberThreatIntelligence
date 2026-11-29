@@ -1,3 +1,106 @@
+# 📋 Informe CTI Diario - 2026-11-28
+
+**Fecha del informe:** 29/11/2026  **Cobertura:** novedades del sábado 28 de noviembre de 2026 (America/Santiago)
+**Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
+**Leyenda de severidad:** 🔴 Crítica (9-10) 🟠 Alta (7-8.9) 🟡 Media (4-6.9) 🟢 Baja (<4).
+**Siglas:** KEV = Known Exploited Vulnerabilities (catálogo CISA de vulnerabilidades con explotación confirmada); CVSS = Common Vulnerability Scoring System (puntaje de severidad 0-10); CWE = Common Weakness Enumeration (tipo de debilidad); PoC = Proof of Concept (código de prueba de explotación); EOL = End of Life (fin de soporte); APT = Advanced Persistent Threat (amenaza persistente avanzada); EPSS = Exploit Prediction Scoring System (probabilidad de explotación en 30 días); RCE = Remote Code Execution; SSRF = Server-Side Request Forgery; LPE = Local Privilege Escalation; FCEB = Federal Civilian Executive Branch (agencias federales civiles de EE.UU.).
+
+> ⚡ **Resumen en 30 segundos:** No hubo nuevas adiciones al catálogo KEV de CISA el 28/11. El día marcó el vencimiento del plazo FCEB (28/11) para los 9 CVE añadidos el 25/11 (Mitel MiCollab, HPE Juniper, Danfoss AK-SM 800A, Vates Xen Orchestra); se deben verificar las remediaciones. Los CVE de GeoServer y Drupal (añadidos el 27/11) mantienen plazo 30/11.
+
+## 1. Turno de vigilancia — qué atender primero
+
+### Top 5 atacar hoy
+
+| # | CVE | Severidad | Acción | Tiempo est. |
+|---|---|---|---|---|
+| 1 | CVE-2026-136716 (Drupal Core) | 🔴 9.8 | Actualizar Drupal a 10.6.23/11.3.23/11.4.14; ejecutar update.php; asegurar installer. Plazo 30/11. | 1-2 h |
+| 2 | CVE-2026-129243 (GeoServer) | 🟠 8.8 | Actualizar GeoServer a 2.27.7/2.28.6/3.0.2; revisar stored queries. Plazo 30/11. | 1-2 h |
+| 3 | CVE-2026-120705 (GeoServer) | 🟠 8.6 | Mismo parche que arriba; restringir WFS anónimo. Plazo 30/11. | 1-2 h |
+| 4 | CVE-2026-133469 (Vates Xen Orchestra) | 🔴 9.8 | Parchear a 6.9.2/6.10.1; verificar cierre (plazo vencido 28/11). | 1 h |
+| 5 | CVE-2026-133323 (Mitel MiCollab) | 🔴 10.0 | Verificar parche 10.3.0.18 (plazo vencido 28/11). | 1-2 h |
+
+### Prioridades
+
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 P1 - Drupal Core (CVE-2026-136716) | RCE vía installer expuesto; actualizar + update.php + asegurar install.php. Plazo 30/11. |
+| 2 | 🟠 P1 - GeoServer (CVE-2026-120705/129243) | Explotación activa, cadena RCE no autenticado; parchear y revisar stored queries. Plazo 30/11. |
+| 3 | 🔴 P2 - Vates Xen Orchestra (CVE-2026-133469) | Bypass de autenticación activo; verificar cierre del plazo 28/11. |
+| 4 | 🔴 P2 - Mitel MiCollab (5 CVEs) | Verificar parche 10.3.0.18; revisar logs de subida de archivos y comandos (plazo 28/11). |
+| 5 | 🟠 P2 - HPE Juniper / Danfoss | Verificar cierre de plazos 28/11 (Juniper Session Smart, Danfoss AK-SM 800A). |
+| 6 | 🟢 General | Vigilar NVD/KEV; verificar Shadowserver para explotación en Internet. |
+
+> ℹ️ No hubo nuevas adiciones al KEV el 28/11. CISA KEV en versión 2026.11.27. Los plazos FCEB del 28/11 corresponden a CVEs añadidos el 25/11.
+
+## 2. Recomendaciones SOC L1
+
+1. 🔴 **Drupal Core (CVE-2026-136716):** actualizar a 10.6.23/11.3.23/11.4.14; ejecutar update.php; asegurar install.php. Plazo 30/11.
+2. 🟠 **GeoServer (CVE-2026-120705/129243):** actualizar a 3.0.2/2.28.6/2.27.7; revisar stored queries; restringir WFS anónimo. Plazo 30/11.
+3. 🔴 **Vates Xen Orchestra (CVE-2026-133469):** verificar parche a 6.9.2/6.10.1; bloquear IOC 91.211.251.112. Plazo 28/11 vencido.
+4. 🔴 **Mitel MiCollab (5 CVEs):** verificar parche 10.3.0.18; revisar logs de subida de archivos y comandos. Plazo 28/11 vencido.
+5. 🟠 **HPE Juniper / Danfoss:** verificar parches aplicados; revisar logs de ejecución de comandos. Plazo 28/11 vencido.
+6. 🟢 **General:** monitorear NVD/KEV y Shadowserver para nuevas inclusiones.
+
+## 3. Recomendaciones SOC L2
+
+- Hardening: restringir acceso a install.php en Drupal; deshabilitar WFS anónimo en GeoServer; restringir middlewares de Traefik.
+- Threat hunting: buscar stored queries no autorizados en GeoServer; accesos a install.php en Drupal; conexiones desde IP 91.211.251.112.
+- Tuning: crear reglas Sigma/YARA para patrones de XML injection en WFS y bypass de autorización por prefijo.
+- Automatización: integrar KEV en flujo de parcheo con alertas de plazo 3 días.
+- Mejora de proceso: inventario de instancias GeoServer/Drupal/Mitel/Xen Orchestra; verificación de versiones EOL.
+
+## 4. Resumen ejecutivo
+
+- No hubo nuevas adiciones al KEV el 28/11; CISA KEV en versión 2026.11.27.
+- El 28/11 venció el plazo FCEB para 9 CVE añadidos el 25/11 (Mitel, HPE Juniper, Danfoss, Xen Orchestra); verificar remediaciones.
+- Los CVE de GeoServer (CVE-2026-120705/129243) y Drupal (CVE-2026-136716) mantienen plazo 30/11.
+- Recomendación: verificar cierre de plazos vencidos y priorizar GeoServer/Drupal antes del 30/11.
+
+## 5. Hallazgos
+
+### En simple
+
+El 28/11 no se registraron nuevas adiciones al catálogo KEV de CISA. El día marcó el vencimiento del plazo federal (28/11) para las vulnerabilidades añadidas el 25/11: cinco en Mitel MiCollab, una en HPE Juniper Session Smart, tres en Danfoss AK-SM 800A y una en Vates Xen Orchestra. Estas ya fueron documentadas en el informe del 25/11; la acción prioritaria es verificar que las remediaciones se completaron. Las vulnerabilidades de GeoServer y Drupal (añadidas el 27/11) mantienen plazo hasta el 30/11.
+
+### Detalle técnico
+
+No se identificaron CVE nuevos con explotación confirmada en la calle el 28/11. Se vigilaron: CISA KEV (sin cambios desde 27/11), NVD (sin CVE críticos nuevos en productos empresariales de amplio uso), fabricantes oficiales y CERTs. Los CVE con plazo 28/11 vencido requieren verificación de cierre.
+
+### Tabla comparativa
+
+| CVE | Producto | CVSS | Explotación | Plazo FCEB | Estado |
+|---|---|---|---|---|---|
+| CVE-2026-136716 | Drupal Core | 9.8 | KEV | 30/11 | Vigente |
+| CVE-2026-129243 | GeoServer | 8.8 | KEV | 30/11 | Vigente |
+| CVE-2026-120705 | GeoServer | 8.6 | KEV | 30/11 | Vigente |
+| CVE-2026-133469 | Xen Orchestra | 9.8 | KEV + activa | 28/11 | Vencido |
+| CVE-2026-133323 | Mitel MiCollab | 10.0 | KEV | 28/11 | Vencido |
+| CVE-2026-103406 | HPE Juniper | 9.8 | KEV + activa | 28/11 | Vencido |
+| CVE-2023-25915 | Danfoss AK-SM 800A | 9.9 | KEV | 28/11 | Vencido |
+
+## 6. Contexto de seguimiento
+
+- CVE-2026-136716 (Drupal): vigente, plazo 30/11; sin cambios.
+- CVE-2026-120705/129243 (GeoServer): vigente, plazo 30/11; sin cambios.
+- CVE-2026-133469 (Xen Orchestra): plazo 28/11 vencido; verificar cierre.
+- CVE-2026-133323/133303/133275/133311/133324 (Mitel): plazo 28/11 vencido; verificar cierre.
+- CVE-2026-103406 (HPE Juniper): plazo 28/11 vencido; verificar cierre.
+- CVE-2023-25914/25915, CVE-2025-41450 (Danfoss): plazo 28/11 (algunos 09/12); verificar cierre.
+
+## 7. Cobertura y limitaciones
+
+- Fuentes: CISA KEV (sin cambios desde 27/11), NVD, fabricantes, CERTs.
+- Limitaciones: no se consultaron Shadowserver ni VulnCheck directamente; EPSS no disponible para varios CVE.
+- Día sin nuevas adiciones KEV; se verificaron plazos vencidos del 28/11.
+
+## META DEL PANEL (no se muestra en la tarjeta)
+
+`json
+{"fecha":"2026-11-28","cves":[{"id":"CVE-2026-136716","producto":"Drupal Core","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 10.6.23/11.3.23/11.4.14 + update.php + asegurar install.php","runbook":"1. Verificar versión Drupal y exposición de install.php. 2. Actualizar core. 3. Ejecutar update.php. 4. Asegurar install.php y revisar cuenta 1.","epss":0.012,"iocs":["accesos a install.php","cambios en cuenta 1 (user 1)"],"sigma":"selection: cs-uri-stem|endswith: '/install.php' AND cs-status: 200","playbook":{"triage":["Verificar versión Drupal y exposición de install.php"],"contencion":["Bloquear install.php en WAF/proxy"],"verificacion":["Ejecutar update.php","Verificar cuenta 1","Revisar logs"]}}, {"id":"CVE-2026-129243","producto":"GeoServer","cvss":8.8,"severidad":"Alta","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 2.27.7/2.28.6/3.0.2; bloquear service param con slash en proxy","runbook":"1. Verificar versión GeoServer. 2. Actualizar. 3. Bloquear slash en service param. 4. Auditar stored queries.","epss":null,"iocs":["requests con service param prefijado (x/WFS)","stored queries no autorizados"],"sigma":"selection: cs-uri-query|contains: 'service=x/'","playbook":{"triage":["Verificar versión y reglas de service security"],"contencion":["Bloquear slash en service param"],"verificacion":["Auditar stored queries y logs de acceso"]}}, {"id":"CVE-2026-120705","producto":"GeoServer","cvss":8.6,"severidad":"Alta","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 2.27.7/2.28.6/3.0.2 + GeoTools 33.7/34.6/35.2; restringir WFS anónimo","runbook":"1. Verificar versión GeoServer y exposición WFS. 2. Actualizar. 3. Restringir WFS anónimo. 4. Revisar wfs/query.","epss":null,"iocs":["requests WFS GetFeatureById con ID malicioso","stored queries en data directory"],"sigma":"selection: cs-uri-query|contains: 'GetFeatureById' AND cs-uri-query|contains: '..'","playbook":{"triage":["Verificar versión GeoServer y exposición WFS"],"contencion":["Restringir WFS anónimo","Bloquear slash en service param"],"verificacion":["Revisar wfs/query por stored queries no creados","Cambiar contraseñas admin"]}}, {"id":"CVE-2026-133469","producto":"Vates Xen Orchestra","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 6.9.2/6.10.1; bloquear IP 91.211.251.112","runbook":"1. Verificar versión Xen Orchestra. 2. Actualizar. 3. Bloquear IOC. 4. Revisar tokens vacíos.","epss":0.32,"iocs":["91.211.251.112:8001","ustar3rqxgnskzgnwkgpofgtvxevm6cx3lxdbwt4mndtveqyaohid.onion:3333"],"sigma":"detection: xen_orchestra_auth_bypass_empty_token","playbook":{"triage":["Verificar versión Xen Orchestra","Revisar tokens de autenticación"],"contencion":["Actualizar a 6.9.2/6.10.1","Bloquear IP 91.211.251.112"],"verificacion":["Confirmar versión parcheada","Validar sin tokens vacíos"]}}, {"id":"CVE-2026-133323","producto":"Mitel MiCollab","cvss":10.0,"severidad":"Critica","mitre":{"id":"T1059","nombre":"Command and Scripting Interpreter"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab; revisar inyección de comandos en AWV","epss":0.056,"iocs":[],"sigma":"detection: mitel_micollab_os_command_injection","playbook":{"triage":["Verificar versión MiCollab","Revisar logs AWV"],"contencion":["Aplicar parche","Restringir acceso externo AWV"],"verificacion":["Confirmar versión 10.3.0.18","Validar logs limpios"]}}],"otras_amenazas":[]}
+`
+
+---
+
 # 📊 Informe CTI Diario - 2026-11-27
 
 **Fecha del informe:** 28/11/2026  **Cobertura:** novedades del viernes 27 de noviembre de 2026 (America/Santiago)
