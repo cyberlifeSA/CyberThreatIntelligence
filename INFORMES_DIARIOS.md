@@ -5,7 +5,7 @@
 
 > ⚡ **Resumen:** No hubo nuevas adiciones al catálogo KEV de CISA el 28/11. El día marcó el vencimiento del plazo FCEB (28/11) para los 9 CVE añadidos el 25/11 (Mitel MiCollab, HPE Juniper, Danfoss AK-SM 800A, Vates Xen Orchestra); se deben verificar las remediaciones. Los CVE de GeoServer y Drupal (añadidos el 27/11) mantienen plazo 30/11.
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 ### Top 5 atacar hoy
 
@@ -86,7 +86,7 @@
 
 > 🔴 **Resumen:** CISA añadió 3 CVE al KEV el 27/11: Dos de GeoServer (CVE-2026-120705, CVE-2026-129243) y uno de Drupal Core (CVE-2026-136716), todos con plazo FCEB 30/11 y explotación activa. Los de GeoServer se encadenan con otros CVE para lograr RCE no autenticado.
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 ### Top 5 atacar hoy
 
@@ -137,7 +137,7 @@
 - CVE-2026-137738 (RealVNC): Publicado 27/11, sin KEV.
 
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 ### Top 5 atacar hoy
 
@@ -210,7 +210,7 @@
 
 > ⚡ **Resumen:** CISA añadió 10 CVE al KEV el 25/11: 5 en Mitel MiCollab (uno CVSS 10.0), además de Vates Xen Orchestra (9.8, explotado desde IP 91.211.251.112), HPE Juniper Session Smart (9.8, explotado), y 3 Danfoss AK-SM 800A (8.5-9.9, vinculados a ataques a supermercados europeos). Plazos FCEB: 28/11 (mayoría) y 09/12 (CVE-2026-133311 y CVE-2025-41450). Además CISA alertó de CVE-2026-129713 en Danfoss (CVSS 9.8/9.3, sin parche).
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 ### Top 5 atacar hoy
 
@@ -288,7 +288,7 @@
 
 > ⚡ **Resumen:** CISA añadió 3 CVE al KEV el 24/11: CVE-2026-131914 (Idunno AntiCsrf deserialización, CVSS 9.8), CVE-2026-132165 (Drupal Core RCE, CVSS 9.8, Fail2Install) y CVE-2026-132224 (Optimizely Web Experimentation, CVSS 8.1, usado en skimming de tarjetas en CNN/BBC/Zoom).
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 ### Top 5 atacar hoy
 
@@ -359,7 +359,7 @@ echo done
 
 > ⚡ **Resumen:** CISA añadió 1 CVE al KEV el 23/11: CVE-2026-134624 (N-able MailAssure/SpamExperts SSRF, CVSS 9.3), descubierto durante un breach activo en la nube de N-able. Parche disponible (versión 20261121.1943). MSPs y usuarios de Mail Assure deben actualizar ya y rotar credenciales.
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 ### Top 5 atacar hoy
 
@@ -418,7 +418,7 @@ echo done
 
 > ⚡ **Resumen:** CISA no añadió nuevos CVEs al KEV el 22/11. Se reporta por primera vez CVE-2026-124194 (Microsoft Outlook spoofing, CVSS 6.5, KEV, deadline federal 24/11) con explotación activa y fuga de hash NTLMv2. La prioridad sigue siendo cerrar los CVEs con deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall).
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 ### Top 5 atacar hoy
 
@@ -466,7 +466,7 @@ echo done
 - CVE-2026-19868 (SonicWall): Sin cambios.
 
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 ### Top 5 atacar hoy
 
@@ -524,7 +524,7 @@ Informe CTI Diario — 2026-11-20
 
 ---
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 ### Top 5 atacar hoy
 
@@ -698,7 +698,7 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ---
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 ### Top 5 atacar hoy
 
@@ -863,7 +863,7 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ---
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 | # | Prioridad | Acción |
 |---|---|---|
@@ -933,7 +933,7 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ---
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 | # | Prioridad | Acción |
 |---|---|---|
@@ -1045,7 +1045,7 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ---
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 | # | Prioridad | Acción |
 |---|---|---|
@@ -1135,7 +1135,7 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ---
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 | # | Prioridad | Acción |
 |---|---|---|
@@ -1195,7 +1195,7 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ---
 
-## 1. Turno de vigilancia — qué atender primero
+## 1. Atender primero
 
 | # | Prioridad | Acción |
 |---|---|---|
