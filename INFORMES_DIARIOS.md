@@ -12,11 +12,11 @@
 
 | # | CVE | Severidad | Acción | Tiempo est. |
 |---|---|---|---|---|
-| 1 | CVE-2026-136716 (Drupal Core) | 🔴 9.8 | Actualizar Drupal a 10.6.23/11.3.23/11.4.14; ejecutar update.php; asegurar installer. Plazo 30/11. | 1-2 h |
-| 2 | CVE-2026-129243 (GeoServer) | 🟠 8.8 | Actualizar GeoServer a 2.27.7/2.28.6/3.0.2; revisar stored queries. Plazo 30/11. | 1-2 h |
-| 3 | CVE-2026-120705 (GeoServer) | 🟠 8.6 | Mismo parche que arriba; restringir WFS anónimo. Plazo 30/11. | 1-2 h |
-| 4 | CVE-2026-133469 (Vates Xen Orchestra) | 🔴 9.8 | Parchear a 6.9.2/6.10.1; verificar cierre (plazo vencido 28/11). | 1 h |
-| 5 | CVE-2026-133323 (Mitel MiCollab) | 🔴 10.0 | Verificar parche 10.3.0.18 (plazo vencido 28/11). | 1-2 h |
+| 1 | CVE-2026-133323 (Mitel MiCollab) | 🔴 10.0 | Verificar parche 10.3.0.18 (plazo vencido 28/11). | 1-2 h |
+| 2 | CVE-2026-136716 (Drupal Core) | 🔴 9.8 | Actualizar Drupal a 10.6.23/11.3.23/11.4.14; ejecutar update.php; asegurar installer. Plazo 30/11. | 1-2 h |
+| 3 | CVE-2026-133469 (Vates Xen Orchestra) | 🔴 9.8 | Parchear a 6.9.2/6.10.1; verificar cierre (plazo vencido 28/11). | 1 h |
+| 4 | CVE-2026-129243 (GeoServer) | 🟠 8.8 | Actualizar GeoServer a 2.27.7/2.28.6/3.0.2; revisar stored queries. Plazo 30/11. | 1-2 h |
+| 5 | CVE-2026-120705 (GeoServer) | 🟠 8.6 | Mismo parche que arriba; restringir WFS anónimo. Plazo 30/11. | 1-2 h |
 
 ### Prioridades
 
@@ -103,10 +103,10 @@ No se identificaron CVE nuevos con explotación confirmada en la calle el 28/11.
 | # | CVE | Severidad | Acción | Tiempo est. |
 |---|---|---|---|---|
 | 1 | CVE-2026-136716 (Drupal Core) | 🔴 9.8 | Actualizar Drupal a 10.6.23/11.3.23/11.4.14; ejecutar update.php; asegurar installer. | 1-2 h |
-| 2 | CVE-2026-129243 (GeoServer) | 🟠 8.8 | Actualizar GeoServer a 2.27.7/2.28.6/3.0.2; revisar stored queries. | 1-2 h |
-| 3 | CVE-2026-120705 (GeoServer) | 🟠 8.6 | Mismo parche que arriba; restringir WFS anónimo. | 1-2 h |
-| 4 | CVE-2026-137481 (Traefik) | 🔴 9.3 | Actualizar Traefik a 2.11.62/3.7.18. | 1 h |
-| 5 | CVE-2026-137738 (RealVNC Viewer) | 🔴 9.8 | Actualizar RealVNC Viewer a versión corregida. | 1 h |
+| 2 | CVE-2026-137738 (RealVNC Viewer) | 🔴 9.8 | Actualizar RealVNC Viewer a versión corregida. | 1 h |
+| 3 | CVE-2026-137481 (Traefik) | 🔴 9.3 | Actualizar Traefik a 2.11.62/3.7.18. | 1 h |
+| 4 | CVE-2026-129243 (GeoServer) | 🟠 8.8 | Actualizar GeoServer a 2.27.7/2.28.6/3.0.2; revisar stored queries. | 1-2 h |
+| 5 | CVE-2026-120705 (GeoServer) | 🟠 8.6 | Mismo parche que arriba; restringir WFS anónimo. | 1-2 h |
 
 ### Prioridades
 
@@ -215,9 +215,9 @@ GeoServer es un servidor de mapas de código abierto muy usado por gobiernos y u
 | # | CVE | Severidad | Acción | Tiempo est. |
 |---|---|---|---|---|
 | 1 | CVE-2026-133968 (MONAI Label) | 🔴 9.8 | Actualizar MONAI Label; aislar servicio de etiquetado. | 1-2 h |
-| 2 | CVE-2026-134624 (N-able MailAssure) | 🟠 9.1 | Actualizar MailAssure; restringir API a IPs de confianza. | 1-2 h |
-| 3 | CVE-2026-133951 (WordPress Simple Membership) | 🔴 9.8 | Actualizar plugin a versión corregida; revisar usuarios. | 1 h |
-| 4 | CVE-2026-137499 (Budibase) | 🔴 9.8 | Actualizar Budibase a 4.0.0+. | 1-2 h |
+| 2 | CVE-2026-133951 (WordPress Simple Membership) | 🔴 9.8 | Actualizar plugin a versión corregida; revisar usuarios. | 1 h |
+| 3 | CVE-2026-137499 (Budibase) | 🔴 9.8 | Actualizar Budibase a 4.0.0+. | 1-2 h |
+| 4 | CVE-2026-134624 (N-able MailAssure) | 🟠 9.1 | Actualizar MailAssure; restringir API a IPs de confianza. | 1-2 h |
 | 5 | CVE-2026-137498 (Budibase) | 🟠 8.x | Actualizar Budibase; validar filtros MongoDB. | 1-2 h |
 
 ### Prioridades
@@ -420,9 +420,9 @@ CISA añadió 10 vulnerabilidades al catálogo KEV el 25/11. Cinco afectan Mitel
 |---|---|---|---|---|
 | 1 | CVE-2026-132165 (Drupal Core) | 🔴 9.8 | Actualizar Drupal; deadline 27/11. | 1-2 h |
 | 2 | CVE-2026-131914 (Idunno AntiCsrf) | 🔴 9.8 | Parchear/actualizar componente AntiCsrf. | 1 h |
-| 3 | CVE-2026-132224 (Optimizely) | 🟠 8.1 | Auditar scripts Optimizely en sitios web; verificar integridad. | 2-4 h |
+| 3 | CVE-2026-59310 (VMware vCenter) | 🔴 9.8 | Parchear vCenter; deadline vencida. | 1-2 h |
 | 4 | CVE-2026-134624 (N-able MailAssure) | 🔴 9.3 | Actualizar a 20261121.1943; rotar credenciales. | 30 min-1 h |
-| 5 | CVE-2026-59310 (VMware vCenter) | 🔴 9.8 | Parchear vCenter; deadline vencida. | 1-2 h |
+| 5 | CVE-2026-132224 (Optimizely) | 🟠 8.1 | Auditar scripts Optimizely en sitios web; verificar integridad. | 2-4 h |
 
 ### Prioridades
 
@@ -709,8 +709,8 @@ Informe CTI Diario — 2026-11-20
 | 1 | CVE-2026-59310 (VMware vCenter) | 🔴 9.8 | Parchear vCenter a 9.1.1.0200/9.0.2.0200/8.0 U3m/5.2.5. Ransomware activo. | 1-2 h |
 | 2 | CVE-2026-129448 (Apache Roller) | 🔴 9.8 | Actualizar Roller a 6.1.6 o deshabilitar XML-RPC. Pre-auth RCE. | 30 min-1 h |
 | 3 | CVE-2026-76466 (Cisco Expressway) | 🔴 9.8 | Actualizar a X15.5.20. Creds hard-coded en DB service. RCE root. | 1-2 h |
-| 4 | CVE-2025-42884 (SAP NetWeaver EP) | 🟡 6.5 | Aplicar SAP Note 3660969. SQL injection en portal. | 1-2 h |
-| 5 | CVE-2026-19868 (SonicWall SonicOS) | 🟠 — | Actualizar SonicOS a 7.3.4-7013/8.2.3-8015. Bypass SAML MFA. KEV desde 06/11. | 30 min-1 h |
+| 4 | CVE-2026-19868 (SonicWall SonicOS) | 🟠 — | Actualizar SonicOS a 7.3.4-7013/8.2.3-8015. Bypass SAML MFA. KEV desde 06/11. | 30 min-1 h |
+| 5 | CVE-2025-42884 (SAP NetWeaver EP) | 🟡 6.5 | Aplicar SAP Note 3660969. SQL injection en portal. | 1-2 h |
 
 ### Prioridades
 
