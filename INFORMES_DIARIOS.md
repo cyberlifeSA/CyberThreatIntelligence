@@ -32,20 +32,26 @@
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **CVE-2026-133469 (Xen Orchestra, plazo 28/11 vencido):** Gestionar alerta, revisar tokens de autenticación vacíos y bloquear IOC 91.211.251.112:8001 / dominio .onion:3333, clasificar como crítica y derivar a SOC L2 por explotación activa confirmada, comentar en la alerta la contención inmediata.
-2. 🔴 **Mitel MiCollab (5 CVEs, plazo 28/11 vencido):** Gestionar alerta, verificar parche 10.3.0.18, revisar logs de subida de archivos y comandos del componente AWV, clasificar como crítica y escalar a SOC L2, comentar cada alerta con el estado de explotación (KEV).
-3. 🔴 **CVE-2026-136716 (Drupal Core, plazo 30/11):** Gestionar alerta, revisar accesos a install.php y cambios en la cuenta 1 (user 1), clasificar como crítica, derivar a SOC L2 por RCE vía installer expuesto, registrar la acción de contención en la alerta.
-4. 🟠 **CVE-2026-120705/129243 (GeoServer, plazo 30/11):** Gestionar alerta, revisar requests WFS GetFeatureById con ID malicioso y stored queries no autorizados en wfs/query, clasificar como alta, escalar a SOC L2 para evaluación de impacto, registrar comentarios sobre explotación (KEV/calle).
-5. 🟠 **HPE Juniper Session Smart y Danfoss AK-SM 800A (plazos 28/11 vencidos):** Gestionar alerta, verificar cierre de parche y mitigaciones (VPN, Strict mode, aislamiento OT), registrar en la alerta el estado de explotación, escalar solo los TP confirmados a SOC L2.
-6. 🟢 **Triage general:** Revisar todas las alertas del día, clasificar FP (falsos positivos) y TP (verdaderos positivos), comentar en cada alerta el motivo de clasificación, escalar solo los TP confirmados a SOC L2.
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **CVE-2026-133469 (Xen Orchestra, plazo 28/11 vencido):** Gestionar alerta, revisar tokens de autenticación vacíos y bloquear IOC 91.211.251.112:8001 / dominio .onion:3333, clasificar como crítica y derivar a SOC L2 por explotación activa confirmada, comentar en la alerta la contención inmediata. |
+| 2 | 🔴 | **Mitel MiCollab (5 CVEs, plazo 28/11 vencido):** Gestionar alerta, verificar parche 10.3.0.18, revisar logs de subida de archivos y comandos del componente AWV, clasificar como crítica y escalar a SOC L2, comentar cada alerta con el estado de explotación (KEV). |
+| 3 | 🔴 | **CVE-2026-136716 (Drupal Core, plazo 30/11):** Gestionar alerta, revisar accesos a install.php y cambios en la cuenta 1 (user 1), clasificar como crítica, derivar a SOC L2 por RCE vía installer expuesto, registrar la acción de contención en la alerta. |
+| 4 | 🟠 | **CVE-2026-120705/129243 (GeoServer, plazo 30/11):** Gestionar alerta, revisar requests WFS GetFeatureById con ID malicioso y stored queries no autorizados en wfs/query, clasificar como alta, escalar a SOC L2 para evaluación de impacto, registrar comentarios sobre explotación (KEV/calle). |
+| 5 | 🟠 | **HPE Juniper Session Smart y Danfoss AK-SM 800A (plazos 28/11 vencidos):** Gestionar alerta, verificar cierre de parche y mitigaciones (VPN, Strict mode, aislamiento OT), registrar en la alerta el estado de explotación, escalar solo los TP confirmados a SOC L2. |
+| 6 | 🟢 | **Triage general:** Revisar todas las alertas del día, clasificar FP (falsos positivos) y TP (verdaderos positivos), comentar en cada alerta el motivo de clasificación, escalar solo los TP confirmados a SOC L2. |
+
 
 ## 3. Recomendaciones SOC L2
 
-- **Hardening:** Aplicar parches y restricciones en Drupal Core, GeoServer, Vates Xen Orchestra, Mitel MiCollab y otros, segmentar sistemas expuestos a Internet, revisar controles de acceso y autenticación.
-- **Threat hunting:** Buscar IOCs de explotación para Drupal Core, GeoServer, Vates Xen Orchestra en logs de firewall, proxy y endpoints, rastrear actividad lateral tras posible compromiso.
-- **Tuning de detecciones:** Crear/refinar reglas Sigma y YARA para patrones de ataque de Drupal Core, GeoServer, Vates Xen Orchestra, ajustar umbrales para reducir falsos positivos reportados por SOC L1.
-- **Automatización:** Integrar catálogo KEV de CISA en flujo de priorización de tickets, automatizar alertas ante nuevas adiciones con deadline federal, orquestar contención inicial para CVEs críticos.
-- **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL.
+| # | Área | Acción |
+|---|---|---|
+| 1 | Hardening | Aplicar parches y restricciones en Drupal Core, GeoServer, Vates Xen Orchestra, Mitel MiCollab y otros, segmentar sistemas expuestos a Internet, revisar controles de acceso y autenticación. |
+| 2 | Threat hunting | Buscar IOCs de explotación para Drupal Core, GeoServer, Vates Xen Orchestra en logs de firewall, proxy y endpoints, rastrear actividad lateral tras posible compromiso. |
+| 3 | Tuning de detecciones | Crear/refinar reglas Sigma y YARA para patrones de ataque de Drupal Core, GeoServer, Vates Xen Orchestra, ajustar umbrales para reducir falsos positivos reportados por SOC L1. |
+| 4 | Automatización | Integrar catálogo KEV de CISA en flujo de priorización de tickets, automatizar alertas ante nuevas adiciones con deadline federal, orquestar contención inicial para CVEs críticos. |
+| 5 | Mejoras de proceso | Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL. |
+
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 
@@ -88,19 +94,24 @@
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **Drupal Core (CVE-2026-136716):** Actualizar a 10.6.23/11.3.23/11.4.14, ejecutar update.php, asegurar install.php, revisar logs de la cuenta 1.
-2. 🟠 **GeoServer (CVE-2026-120705/129243):** Actualizar a 3.0.2/2.28.6/2.27.7, revisar carpetas wfs/query por stored queries no creados, cambiar contraseñas admin si hay exposición.
-3. 🔴 **Traefik (CVE-2026-137481):** Actualizar a 2.11.62/3.7.18, revisar middlewares de autenticación.
-4. 🔴 **RealVNC Viewer (CVE-2026-137738):** Actualizar a versión corregida.
-5. 🟢 **General:** Monitorear NVD/KEV y Shadowserver para nuevas inclusiones.
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **Drupal Core (CVE-2026-136716):** Actualizar a 10.6.23/11.3.23/11.4.14, ejecutar update.php, asegurar install.php, revisar logs de la cuenta 1. |
+| 2 | 🟠 | **GeoServer (CVE-2026-120705/129243):** Actualizar a 3.0.2/2.28.6/2.27.7, revisar carpetas wfs/query por stored queries no creados, cambiar contraseñas admin si hay exposición. |
+| 3 | 🔴 | **Traefik (CVE-2026-137481):** Actualizar a 2.11.62/3.7.18, revisar middlewares de autenticación. |
+| 4 | 🔴 | **RealVNC Viewer (CVE-2026-137738):** Actualizar a versión corregida. |
+| 5 | 🟢 | **General:** Monitorear NVD/KEV y Shadowserver para nuevas inclusiones. |
+
 
 ## 3. Recomendaciones SOC L2
 
-- Hardening: Restringir acceso a install.php en Drupal, deshabilitar WFS anónimo en GeoServer, restringir middlewares de Traefik.
-- Threat hunting: Buscar stored queries no autorizados en GeoServer, accesos a install.php en Drupal, requests con service param prefijado.
-- Tuning: Crear reglas Sigma/YARA para patrones de XML injection en WFS y bypass de autorización por prefijo.
-- Automatización: Integrar KEV en flujo de parcheo con alertas de plazo 3 días.
-- Mejora de proceso: Inventario de instancias GeoServer/Drupal/Traefik, verificación de versiones EOL.
+| # | Área | Acción |
+|---|---|---|
+| 1 |  | Hardening: Restringir acceso a install.php en Drupal, deshabilitar WFS anónimo en GeoServer, restringir middlewares de Traefik. |
+| 2 |  | Threat hunting: Buscar stored queries no autorizados en GeoServer, accesos a install.php en Drupal, requests con service param prefijado. |
+| 3 |  | Tuning: Crear reglas Sigma/YARA para patrones de XML injection en WFS y bypass de autorización por prefijo. |
+| 4 |  | Automatización: Integrar KEV en flujo de parcheo con alertas de plazo 3 días. |
+| 5 |  | Mejora de proceso: Inventario de instancias GeoServer/Drupal/Traefik, verificación de versiones EOL. |
 
 
 ## 1. Atender primero
@@ -129,18 +140,23 @@
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **MONAI Label (CVE-2026-133968):** Actualizar a versión corregida, aislar el servicio de etiquetado, revisar logs de deserialización y ejecución de comandos.
-2. 🟠 **N-able MailAssure (CVE-2026-134624):** Actualizar, restringir API a IPs de confianza, revisar logs de peticiones SSRF.
-3. 🔴 **WordPress Simple Membership (CVE-2026-133951):** Actualizar plugin, auditar usuarios y roles creados recientemente.
-4. 🟠 **Budibase (CVE-2026-137498/137499):** Actualizar a 4.0.0+, validar filtros MongoDB y cuentas globales sin contraseña.
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **MONAI Label (CVE-2026-133968):** Actualizar a versión corregida, aislar el servicio de etiquetado, revisar logs de deserialización y ejecución de comandos. |
+| 2 | 🟠 | **N-able MailAssure (CVE-2026-134624):** Actualizar, restringir API a IPs de confianza, revisar logs de peticiones SSRF. |
+| 3 | 🔴 | **WordPress Simple Membership (CVE-2026-133951):** Actualizar plugin, auditar usuarios y roles creados recientemente. |
+| 4 | 🟠 | **Budibase (CVE-2026-137498/137499):** Actualizar a 4.0.0+, validar filtros MongoDB y cuentas globales sin contraseña. |
+
 
 ## 3. Recomendaciones SOC L2
 
-- Hardening: Restringir endpoints de API y servicios de etiquetado a redes de confianza.
-- Threat hunting: Buscar IOCs de deserialización y SSRF en logs de aplicación.
-- Tuning: Crear reglas de detección para patrones de deserialización insegura y SSRF.
-- Automatización: Integrar KEV en el flujo de parcheo con alertas de plazo.
-- Mejora de proceso: Inventario de plugins WordPress y versiones de Budibase.
+| # | Área | Acción |
+|---|---|---|
+| 1 |  | Hardening: Restringir endpoints de API y servicios de etiquetado a redes de confianza. |
+| 2 |  | Threat hunting: Buscar IOCs de deserialización y SSRF en logs de aplicación. |
+| 3 |  | Tuning: Crear reglas de detección para patrones de deserialización insegura y SSRF. |
+| 4 |  | Automatización: Integrar KEV en el flujo de parcheo con alertas de plazo. |
+| 5 |  | Mejora de proceso: Inventario de plugins WordPress y versiones de Budibase. |
 
 
 ## META DEL PANEL (no se muestra en la tarjeta)
@@ -184,19 +200,25 @@
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **CVE-2026-133323 (Mitel MiCollab, CVSS 10.0, plazo 28/11 vencido):** Gestionar alerta, verificar parche 10.3.0.18, revisar logs de subida de archivos y comandos del componente AWV, clasificar como crítica, derivar a SOC L2 por inyección de comandos OS activa, comentar en la alerta la contención inmediata.
-2. 🔴 **CVE-2026-133469 (Xen Orchestra, plazo 28/11 vencido):** Gestionar alerta, revisar tokens de autenticación vacíos, bloquear IOC 91.211.251.112:8001 y dominio .onion:3333, clasificar como crítica, derivar a SOC L2 por bypass de autenticación explotado en la calle, comentar cada alerta con estado KEV.
-3. 🔴 **CVE-2026-103406 (HPE Juniper Session Smart, plazo 28/11 vencido):** Gestionar alerta, verificar parche, revisar salt minion IDs sospechosos, clasificar como crítica, derivar a SOC L2 por inyección de comandos OS vía salt minion, registrar contención inmediata en la alerta.
-4. 🟠 **Danfoss AK-SM 800A (3 CVEs, plazo 28/11 vencido) y CVE-2026-129713 (sin parche):** Gestionar alerta, aplicar mitigaciones temporales (VPN, Strict mode, aislamiento de red OT), clasificar como alta, escalar a SOC L2 para evaluación de impacto en entorno OT, registrar en la alerta el estado de explotación.
-5. 🟢 **Triage general:** Revisar todas las alertas del día, clasificar FP (falsos positivos) y TP (verdaderos positivos), comentar en cada alerta el motivo de clasificación, escalar solo los TP confirmados a SOC L2.
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **CVE-2026-133323 (Mitel MiCollab, CVSS 10.0, plazo 28/11 vencido):** Gestionar alerta, verificar parche 10.3.0.18, revisar logs de subida de archivos y comandos del componente AWV, clasificar como crítica, derivar a SOC L2 por inyección de comandos OS activa, comentar en la alerta la contención inmediata. |
+| 2 | 🔴 | **CVE-2026-133469 (Xen Orchestra, plazo 28/11 vencido):** Gestionar alerta, revisar tokens de autenticación vacíos, bloquear IOC 91.211.251.112:8001 y dominio .onion:3333, clasificar como crítica, derivar a SOC L2 por bypass de autenticación explotado en la calle, comentar cada alerta con estado KEV. |
+| 3 | 🔴 | **CVE-2026-103406 (HPE Juniper Session Smart, plazo 28/11 vencido):** Gestionar alerta, verificar parche, revisar salt minion IDs sospechosos, clasificar como crítica, derivar a SOC L2 por inyección de comandos OS vía salt minion, registrar contención inmediata en la alerta. |
+| 4 | 🟠 | **Danfoss AK-SM 800A (3 CVEs, plazo 28/11 vencido) y CVE-2026-129713 (sin parche):** Gestionar alerta, aplicar mitigaciones temporales (VPN, Strict mode, aislamiento de red OT), clasificar como alta, escalar a SOC L2 para evaluación de impacto en entorno OT, registrar en la alerta el estado de explotación. |
+| 5 | 🟢 | **Triage general:** Revisar todas las alertas del día, clasificar FP (falsos positivos) y TP (verdaderos positivos), comentar en cada alerta el motivo de clasificación, escalar solo los TP confirmados a SOC L2. |
+
 
 ## 3. Recomendaciones SOC L2
 
-- **Hardening:** Aplicar parches y restricciones en Mitel MiCollab, Danfoss AK-SM, Vates Xen Orchestra, HPE Juniper Session Smart y otros, segmentar sistemas expuestos a Internet, revisar controles de acceso y autenticación.
-- **Threat hunting:** Buscar IOCs de explotación para Mitel MiCollab, Danfoss AK-SM, Vates Xen Orchestra en logs de firewall, proxy y endpoints, rastrear actividad lateral tras posible compromiso.
-- **Tuning de detecciones:** Crear/refinar reglas Sigma y YARA para patrones de ataque de Mitel MiCollab, Danfoss AK-SM, Vates Xen Orchestra, ajustar umbrales para reducir falsos positivos reportados por SOC L1.
-- **Automatización:** Integrar catálogo KEV de CISA en flujo de priorización de tickets, automatizar alertas ante nuevas adiciones con deadline federal, orquestar contención inicial para CVEs críticos.
-- **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL.
+| # | Área | Acción |
+|---|---|---|
+| 1 | Hardening | Aplicar parches y restricciones en Mitel MiCollab, Danfoss AK-SM, Vates Xen Orchestra, HPE Juniper Session Smart y otros, segmentar sistemas expuestos a Internet, revisar controles de acceso y autenticación. |
+| 2 | Threat hunting | Buscar IOCs de explotación para Mitel MiCollab, Danfoss AK-SM, Vates Xen Orchestra en logs de firewall, proxy y endpoints, rastrear actividad lateral tras posible compromiso. |
+| 3 | Tuning de detecciones | Crear/refinar reglas Sigma y YARA para patrones de ataque de Mitel MiCollab, Danfoss AK-SM, Vates Xen Orchestra, ajustar umbrales para reducir falsos positivos reportados por SOC L1. |
+| 4 | Automatización | Integrar catálogo KEV de CISA en flujo de priorización de tickets, automatizar alertas ante nuevas adiciones con deadline federal, orquestar contención inicial para CVEs críticos. |
+| 5 | Mejoras de proceso | Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL. |
+
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 <!--
@@ -237,20 +259,26 @@
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **CVE-2026-132165 (Drupal Core, plazo 27/11):** Gestionar alerta, actualizar Drupal Core, revisar instaladores, buscar RCE Fail2Install, clasificar como crítica, derivar a SOC L2, registrar contención inmediata en la alerta en el ticket.
-2. 🔴 **CVE-2026-131914 (Idunno AntiCsrf):** Gestionar alerta, parchear componente AntiCsrf, buscar deserialización de datos no confiables, clasificar como crítica, derivar a SOC L2.
-3. 🟠 **CVE-2026-132224 (Optimizely Web Experimentation):** Gestionar alerta, auditar scripts Optimizely en sitios web, verificar integridad de CDN, buscar skimmers de tarjetas (CNN, BBC, Zoom), clasificar como alta, escalar a SOC L2 para evaluación de impacto.
-4. 🔴 **CVE-2026-134624 (N-able MailAssure):** Gestionar alerta, actualizar a 20261121.1943, rotar credenciales y API tokens, clasificar como crítica, derivar a SOC L2 por SSRF explotado en la calle, comentar cada alerta con estado KEV.
-5. 🔴 **CVE-2026-59310 (VMware vCenter, deadline vencida):** Gestionar alerta, parchear vCenter a versión fija, clasificar como crítica, derivar a SOC L2 por RCE activo con ransomware.
-6. 🟢 **Triage general:** Revisar todas las alertas del día, clasificar FP (falsos positivos) y TP (verdaderos positivos), comentar en cada alerta el motivo de clasificación, escalar solo los TP confirmados a SOC L2.
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **CVE-2026-132165 (Drupal Core, plazo 27/11):** Gestionar alerta, actualizar Drupal Core, revisar instaladores, buscar RCE Fail2Install, clasificar como crítica, derivar a SOC L2, registrar contención inmediata en la alerta en el ticket. |
+| 2 | 🔴 | **CVE-2026-131914 (Idunno AntiCsrf):** Gestionar alerta, parchear componente AntiCsrf, buscar deserialización de datos no confiables, clasificar como crítica, derivar a SOC L2. |
+| 3 | 🟠 | **CVE-2026-132224 (Optimizely Web Experimentation):** Gestionar alerta, auditar scripts Optimizely en sitios web, verificar integridad de CDN, buscar skimmers de tarjetas (CNN, BBC, Zoom), clasificar como alta, escalar a SOC L2 para evaluación de impacto. |
+| 4 | 🔴 | **CVE-2026-134624 (N-able MailAssure):** Gestionar alerta, actualizar a 20261121.1943, rotar credenciales y API tokens, clasificar como crítica, derivar a SOC L2 por SSRF explotado en la calle, comentar cada alerta con estado KEV. |
+| 5 | 🔴 | **CVE-2026-59310 (VMware vCenter, deadline vencida):** Gestionar alerta, parchear vCenter a versión fija, clasificar como crítica, derivar a SOC L2 por RCE activo con ransomware. |
+| 6 | 🟢 | **Triage general:** Revisar todas las alertas del día, clasificar FP (falsos positivos) y TP (verdaderos positivos), comentar en cada alerta el motivo de clasificación, escalar solo los TP confirmados a SOC L2. |
+
 
 ## 3. Recomendaciones SOC L2
 
-- **Hardening:** Aplicar parches y restricciones en Idunno AntiCsrf, Drupal Core, Optimizely, N-able MailAssure y otros, segmentar sistemas expuestos a Internet, revisar controles de acceso y autenticación.
-- **Threat hunting:** Buscar IOCs de explotación para Idunno AntiCsrf, Drupal Core, Optimizely en logs de firewall, proxy y endpoints, rastrear actividad lateral tras posible compromiso.
-- **Tuning de detecciones:** Crear/refinar reglas Sigma y YARA para patrones de ataque de Idunno AntiCsrf, Drupal Core, Optimizely, ajustar umbrales para reducir falsos positivos reportados por SOC L1.
-- **Automatización:** Integrar catálogo KEV de CISA en flujo de priorización de tickets, automatizar alertas ante nuevas adiciones con deadline federal, orquestar contención inicial para CVEs críticos.
-- **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL.
+| # | Área | Acción |
+|---|---|---|
+| 1 | Hardening | Aplicar parches y restricciones en Idunno AntiCsrf, Drupal Core, Optimizely, N-able MailAssure y otros, segmentar sistemas expuestos a Internet, revisar controles de acceso y autenticación. |
+| 2 | Threat hunting | Buscar IOCs de explotación para Idunno AntiCsrf, Drupal Core, Optimizely en logs de firewall, proxy y endpoints, rastrear actividad lateral tras posible compromiso. |
+| 3 | Tuning de detecciones | Crear/refinar reglas Sigma y YARA para patrones de ataque de Idunno AntiCsrf, Drupal Core, Optimizely, ajustar umbrales para reducir falsos positivos reportados por SOC L1. |
+| 4 | Automatización | Integrar catálogo KEV de CISA en flujo de priorización de tickets, automatizar alertas ante nuevas adiciones con deadline federal, orquestar contención inicial para CVEs críticos. |
+| 5 | Mejoras de proceso | Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL. |
+
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 
@@ -290,9 +318,12 @@ echo done
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **Prioridad 1 - N-able MailAssure (CVE-2026-134624):** Actualizar a 20261121.1943, rotar todas las credenciales, API tokens y OAuth tokens, revisar logs de conexión LDAP sync, buscar conexiones internas anómalas desde el servidor Mail Assure.
-2. 🟠 **Prioridad 2 - Deadline 23/11:** Verificar estado de parcheo de vCenter, Roller, Expressway, Synology DSM, NGINX, SAP NetWeaver, SonicWall.
-3. 🟡 **General:** Revisar logs de sistemas afectados, buscar IOCs conocidos (webshells, hashes, IPs, rutas de webshell).
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **Prioridad 1 - N-able MailAssure (CVE-2026-134624):** Actualizar a 20261121.1943, rotar todas las credenciales, API tokens y OAuth tokens, revisar logs de conexión LDAP sync, buscar conexiones internas anómalas desde el servidor Mail Assure. |
+| 2 | 🟠 | **Prioridad 2 - Deadline 23/11:** Verificar estado de parcheo de vCenter, Roller, Expressway, Synology DSM, NGINX, SAP NetWeaver, SonicWall. |
+| 3 | 🟡 | **General:** Revisar logs de sistemas afectados, buscar IOCs conocidos (webshells, hashes, IPs, rutas de webshell). |
+
 
 ## 3. Recomendaciones SOC L2
 
@@ -326,9 +357,12 @@ echo done
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **Prioridad 1 - Outlook (CVE-2026-124194):** Aplicar updates de Office, alertar a usuarios no abrir archivos de mensaje inesperados, bloquear SMB/NTLM saliente a Internet.
-2. 🟠 **Prioridad 2 - Deadline 23/11:** Verificar inventario y estado de parcheo de vCenter, Roller, Expressway, Synology DSM, NGINX, SAP NetWeaver, SonicWall.
-3. 🟡 **General:** Revisar logs de sistemas afectados, buscar IOCs conocidos (webshells, hashes, IPs).
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **Prioridad 1 - Outlook (CVE-2026-124194):** Aplicar updates de Office, alertar a usuarios no abrir archivos de mensaje inesperados, bloquear SMB/NTLM saliente a Internet. |
+| 2 | 🟠 | **Prioridad 2 - Deadline 23/11:** Verificar inventario y estado de parcheo de vCenter, Roller, Expressway, Synology DSM, NGINX, SAP NetWeaver, SonicWall. |
+| 3 | 🟡 | **General:** Revisar logs de sistemas afectados, buscar IOCs conocidos (webshells, hashes, IPs). |
+
 
 ## 3. Recomendaciones SOC L2
 
@@ -362,9 +396,12 @@ echo done
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **Prioridad 1 - Sin nuevos hallazgos:** No se requiere acción nueva. Mantener remediación de CVEs con deadline 23/11.
-2. 🟠 **Prioridad 2 - Verificación de inventario:** Confirmar que vCenter, Roller, Expressway, Synology DSM y NGINX estén parcheados o en proceso.
-3. 🟡 **General:** Revisar logs de los sistemas afectados por CVEs previos, buscar IOCs conocidos (rutas webshell, hashes, IPs).
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **Prioridad 1 - Sin nuevos hallazgos:** No se requiere acción nueva. Mantener remediación de CVEs con deadline 23/11. |
+| 2 | 🟠 | **Prioridad 2 - Verificación de inventario:** Confirmar que vCenter, Roller, Expressway, Synology DSM y NGINX estén parcheados o en proceso. |
+| 3 | 🟡 | **General:** Revisar logs de los sistemas afectados por CVEs previos, buscar IOCs conocidos (rutas webshell, hashes, IPs). |
+
 
 ## 3. Recomendaciones SOC L2
 
@@ -403,14 +440,15 @@ echo done
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **Prioridad 1 - VMware vCenter:** Inventariar instancias vCenter Server, parchear a 9.1.1.0200 / 9.0.2.0200 / 8.0 U3m / 5.2.5. Revisar logs de Syslog service y buscar actividad de ransomware (archivos cifrados, procesos inusuales en ESXi host).
-2. 🔴 **Prioridad 2 - Apache Roller:** Inventariar instancias Apache Roller 4.0.0-6.1.5, actualizar a 6.1.6 o deshabilitar XML-RPC. Revisar logs de acceso al endpoint XML-RPC (/xmlrpc) para requests con vendor extension types.
-3. 🔴 **Prioridad 3 - Cisco Expressway:** Inventariar clustered Expressway-C/E devices, actualizar a X15.5.20. Revisar logs de database service para RPC commands anómalos, buscar accesos no autorizados.
-4. 🟡 **Prioridad 4 - SAP NetWeaver EP:** Inventariar SAP NetWeaver Enterprise Portal, aplicar SAP Note 3660969. Revisar logs de portal para SQL injection en parámetros de query.
-5. 🟠 **Prioridad 5 - SonicWall SonicOS:** Inventariar firewalls SonicWall con SSLVPN habilitado, actualizar a 7.3.4-7013 / 8.2.3-8015. Revisar logs de autenticación SSLVPN para bypass de MFA.
-6. 🟡 **General:** Verificar que no queden sistemas sin parchear tras el deadline del 23/11, asumir compromiso y cazar IOCs si los hay.
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **Prioridad 1 - VMware vCenter:** Inventariar instancias vCenter Server, parchear a 9.1.1.0200 / 9.0.2.0200 / 8.0 U3m / 5.2.5. Revisar logs de Syslog service y buscar actividad de ransomware (archivos cifrados, procesos inusuales en ESXi host). |
+| 2 | 🔴 | **Prioridad 2 - Apache Roller:** Inventariar instancias Apache Roller 4.0.0-6.1.5, actualizar a 6.1.6 o deshabilitar XML-RPC. Revisar logs de acceso al endpoint XML-RPC (/xmlrpc) para requests con vendor extension types. |
+| 3 | 🔴 | **Prioridad 3 - Cisco Expressway:** Inventariar clustered Expressway-C/E devices, actualizar a X15.5.20. Revisar logs de database service para RPC commands anómalos, buscar accesos no autorizados. |
+| 4 | 🟡 | **Prioridad 4 - SAP NetWeaver EP:** Inventariar SAP NetWeaver Enterprise Portal, aplicar SAP Note 3660969. Revisar logs de portal para SQL injection en parámetros de query. |
+| 5 | 🟠 | **Prioridad 5 - SonicWall SonicOS:** Inventariar firewalls SonicWall con SSLVPN habilitado, actualizar a 7.3.4-7013 / 8.2.3-8015. Revisar logs de autenticación SSLVPN para bypass de MFA. |
+| 6 | 🟡 | **General:** Verificar que no queden sistemas sin parchear tras el deadline del 23/11, asumir compromiso y cazar IOCs si los hay. |
 
----
 
 ## 3. Recomendaciones SOC L2
 
@@ -547,12 +585,15 @@ echo done
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **Prioridad 1 - Synology DSM:** Inventariar NAS Synology (versión DSM), parchear a la versión fija de la línea (7.2.2-72806-1, 7.2.1-69057-6, 7.2-64570-4, 7.1.1-42962-7). Si no es posible, aislar del Internet y verificar integridad de backups. Buscar indicadores de C3RB3R (archivos .C3rb3r, ransom note).
-2. 🔴 **Prioridad 2 - NGINX:** Inventariar servidores NGINX con HTTP/2 habilitado, parchear a 1.31.9 (mainline) o 1.30.7 (stable). Como mitigación temporal, deshabilitar HTTP/2 (`listen 443 ssl,` sin `http2`). Verificar que no haya proxies HTTP/2 terminando delante.
-3. 🔴 **Prioridad 3 - REDCap:** Inventariar instancias REDCap ≥13.3.0, actualizar a 16.0.49 / 17.3.10 / 17.4.4. Revisar logs de acceso a endpoints de survey passthrough (__passthru) y Data Import.
-4. 🟠 **Prioridad 4 - Apache Axis:** Buscar JARs de org.Apache.Axis:Axis en classpaths de Confluence, N-central y otras apps Java. Eliminar o reemplazar. Axis 1.X es EOL sin parche.
-5. 🟠 **Prioridad 5 - LiteLLM:** Inventariar instancias LiteLLM, actualizar a versión posterior a 2026-04-08. Restringir acceso al endpoint /guardrails/test_custom_code.
-6. 🟡 **General:** Verificar que no queden sistemas Synology sin parchear tras el deadline del 21/11, asumir compromiso y cazar IOCs si los hay.
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **Prioridad 1 - Synology DSM:** Inventariar NAS Synology (versión DSM), parchear a la versión fija de la línea (7.2.2-72806-1, 7.2.1-69057-6, 7.2-64570-4, 7.1.1-42962-7). Si no es posible, aislar del Internet y verificar integridad de backups. Buscar indicadores de C3RB3R (archivos .C3rb3r, ransom note). |
+| 2 | 🔴 | **Prioridad 2 - NGINX:** Inventariar servidores NGINX con HTTP/2 habilitado, parchear a 1.31.9 (mainline) o 1.30.7 (stable). Como mitigación temporal, deshabilitar HTTP/2 (`listen 443 ssl,` sin `http2`). Verificar que no haya proxies HTTP/2 terminando delante. |
+| 3 | 🔴 | **Prioridad 3 - REDCap:** Inventariar instancias REDCap ≥13.3.0, actualizar a 16.0.49 / 17.3.10 / 17.4.4. Revisar logs de acceso a endpoints de survey passthrough (__passthru) y Data Import. |
+| 4 | 🟠 | **Prioridad 4 - Apache Axis:** Buscar JARs de org.Apache.Axis:Axis en classpaths de Confluence, N-central y otras apps Java. Eliminar o reemplazar. Axis 1.X es EOL sin parche. |
+| 5 | 🟠 | **Prioridad 5 - LiteLLM:** Inventariar instancias LiteLLM, actualizar a versión posterior a 2026-04-08. Restringir acceso al endpoint /guardrails/test_custom_code. |
+| 6 | 🟡 | **General:** Verificar que no queden sistemas Synology sin parchear tras el deadline del 21/11, asumir compromiso y cazar IOCs si los hay. |
+
 
 ## 3. Recomendaciones SOC L2
 
@@ -676,18 +717,24 @@ echo done
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **CVE-2026-115731 (Perforce Puppet Enterprise, deadline federal 01/12):** Gestionar alerta, parchear a PE 2026.0.1 / 2025.12.1 / 2023.8.13 (o Puppet Core 9.1.3/8.22.2) y reiniciar Puppet Server, revisar autosigning y certificados emitidos, clasificar como crítica, derivar a SOC L2, registrar contención inmediata en la alerta.
-2. 🔴 **CVE-2026-123039 (Check Point Gaia, vencimiento federal 16/11 cumplido):** Gestionar alerta, verificar parche Jumbo Hotfix, si el gateway sigue sin parchear, asumir compromiso y cazar IOCs (webshells TSGA/TSProxy, `/tmp/dynamic_socket`, `destroy_v6`), clasificar como crítica, derivar a SOC L2.
-3. 🔴 **CVE-2026-124194 (Outlook, fuga de hash NTLMv2):** Gestionar alerta, aplicar updates de Office noviembre 2026, bloquear SMB/NTLM saliente a Internet, clasificar como crítica, derivar a SOC L2, comentar cada alerta con estado de explotación.
-4. 🟢 **Triage general:** Revisar todas las alertas del día, clasificar FP (falsos positivos) y TP (verdaderos positivos), comentar en cada alerta el motivo de clasificación, escalar solo los TP confirmados a SOC L2.
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **CVE-2026-115731 (Perforce Puppet Enterprise, deadline federal 01/12):** Gestionar alerta, parchear a PE 2026.0.1 / 2025.12.1 / 2023.8.13 (o Puppet Core 9.1.3/8.22.2) y reiniciar Puppet Server, revisar autosigning y certificados emitidos, clasificar como crítica, derivar a SOC L2, registrar contención inmediata en la alerta. |
+| 2 | 🔴 | **CVE-2026-123039 (Check Point Gaia, vencimiento federal 16/11 cumplido):** Gestionar alerta, verificar parche Jumbo Hotfix, si el gateway sigue sin parchear, asumir compromiso y cazar IOCs (webshells TSGA/TSProxy, `/tmp/dynamic_socket`, `destroy_v6`), clasificar como crítica, derivar a SOC L2. |
+| 3 | 🔴 | **CVE-2026-124194 (Outlook, fuga de hash NTLMv2):** Gestionar alerta, aplicar updates de Office noviembre 2026, bloquear SMB/NTLM saliente a Internet, clasificar como crítica, derivar a SOC L2, comentar cada alerta con estado de explotación. |
+| 4 | 🟢 | **Triage general:** Revisar todas las alertas del día, clasificar FP (falsos positivos) y TP (verdaderos positivos), comentar en cada alerta el motivo de clasificación, escalar solo los TP confirmados a SOC L2. |
+
 
 ## 3. Recomendaciones SOC L2
 
-- **Hardening:** Aplicar parches y restricciones en Perforce Puppet, Microsoft Outlook, segmentar sistemas expuestos a Internet, revisar controles de acceso y autenticación.
-- **Threat hunting:** Buscar IOCs de explotación para Perforce Puppet, Microsoft Outlook en logs de firewall, proxy y endpoints, rastrear actividad lateral tras posible compromiso.
-- **Tuning de detecciones:** Crear/refinar reglas Sigma y YARA para patrones de ataque de Perforce Puppet, Microsoft Outlook, ajustar umbrales para reducir falsos positivos reportados por SOC L1.
-- **Automatización:** Integrar catálogo KEV de CISA en flujo de priorización de tickets, automatizar alertas ante nuevas adiciones con deadline federal, orquestar contención inicial para CVEs críticos.
-- **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL.
+| # | Área | Acción |
+|---|---|---|
+| 1 | Hardening | Aplicar parches y restricciones en Perforce Puppet, Microsoft Outlook, segmentar sistemas expuestos a Internet, revisar controles de acceso y autenticación. |
+| 2 | Threat hunting | Buscar IOCs de explotación para Perforce Puppet, Microsoft Outlook en logs de firewall, proxy y endpoints, rastrear actividad lateral tras posible compromiso. |
+| 3 | Tuning de detecciones | Crear/refinar reglas Sigma y YARA para patrones de ataque de Perforce Puppet, Microsoft Outlook, ajustar umbrales para reducir falsos positivos reportados por SOC L1. |
+| 4 | Automatización | Integrar catálogo KEV de CISA en flujo de priorización de tickets, automatizar alertas ante nuevas adiciones con deadline federal, orquestar contención inicial para CVEs críticos. |
+| 5 | Mejoras de proceso | Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL. |
+
 
 ## 5. Novedades del 17/11
 
@@ -736,17 +783,23 @@ echo done
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **Clasificación y tickets (CVEs críticos):** Gestionar alertas de Check Point Gaia, UnrealIRCd y ConnectWise ScreenConnect, clasificar cada alerta como crítica, derivar inmediatamente a SOC L2 por vencimiento federal del 16/11 y explotación activa, comentar en cada ticket la acción de contención inmediata.
-2. 🟠 **Clasificación y tickets (CVEs altos):** Gestionar alertas de D-Link DSL-6740C, DrayTek Vigor2960 y N-able N-central, clasificar como alta prioridad, escalar a SOC L2 para evaluación de impacto, registrar en la alerta el estado de explotación (KEV/EOL/sin parche).
-3. 🟢 **Triage general:** Revisar todas las alertas del día, clasificar FP (falsos positivos) y TP (verdaderos positivos), comentar en cada alerta el motivo de clasificación, escalar solo los TP confirmados a SOC L2.
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **Clasificación y tickets (CVEs críticos):** Gestionar alertas de Check Point Gaia, UnrealIRCd y ConnectWise ScreenConnect, clasificar cada alerta como crítica, derivar inmediatamente a SOC L2 por vencimiento federal del 16/11 y explotación activa, comentar en cada ticket la acción de contención inmediata. |
+| 2 | 🟠 | **Clasificación y tickets (CVEs altos):** Gestionar alertas de D-Link DSL-6740C, DrayTek Vigor2960 y N-able N-central, clasificar como alta prioridad, escalar a SOC L2 para evaluación de impacto, registrar en la alerta el estado de explotación (KEV/EOL/sin parche). |
+| 3 | 🟢 | **Triage general:** Revisar todas las alertas del día, clasificar FP (falsos positivos) y TP (verdaderos positivos), comentar en cada alerta el motivo de clasificación, escalar solo los TP confirmados a SOC L2. |
+
 
 ## 3. Recomendaciones SOC L2
 
-- **Hardening:** Deshabilitar FTP en dispositivos EOL, restringir ScreenConnect a segmentos confiables, revisar configuración de Schannel/TLS en listeners, aislar D-Link DSL-6740C del perímetro.
-- **Threat hunting:** Buscar actividad de wfx-loot en repositorios GitHub, revisar logs de NetScaler/Citrix (KEV pendientes), cazar IOCs de ScreenConnect y Check Point (webshells TSGA/TSProxy, `/tmp/dynamic_socket`, `destroy_v6`).
-- **Tuning de detecciones:** Añadir reglas Sigma para webshells PHP (TSGA/TSProxy), comandos DynamicCLI sin wrapper Clish, y requests a `mainfunction.cgi` / `check_file_exist` en DrayTek, ajustar umbrales para reducir falsos positivos reportados por SOC L1.
-- **Automatización:** Integrar EPSS en el pipeline de priorización, exportar catálogo CVE a SIEM para correlación con inventario de activos, automatizar alertas ante dispositivos EOL sin parche.
-- **Mejoras de proceso:** Definir SLA interno de parcheo alineado a fechas KEV (BOD 26-04), documentar estado de remediación por CVE, verificar parcheo post-deadline federal del 16/11.
+| # | Área | Acción |
+|---|---|---|
+| 1 | Hardening | Deshabilitar FTP en dispositivos EOL, restringir ScreenConnect a segmentos confiables, revisar configuración de Schannel/TLS en listeners, aislar D-Link DSL-6740C del perímetro. |
+| 2 | Threat hunting | Buscar actividad de wfx-loot en repositorios GitHub, revisar logs de NetScaler/Citrix (KEV pendientes), cazar IOCs de ScreenConnect y Check Point (webshells TSGA/TSProxy, `/tmp/dynamic_socket`, `destroy_v6`). |
+| 3 | Tuning de detecciones | Añadir reglas Sigma para webshells PHP (TSGA/TSProxy), comandos DynamicCLI sin wrapper Clish, y requests a `mainfunction.cgi` / `check_file_exist` en DrayTek, ajustar umbrales para reducir falsos positivos reportados por SOC L1. |
+| 4 | Automatización | Integrar EPSS en el pipeline de priorización, exportar catálogo CVE a SIEM para correlación con inventario de activos, automatizar alertas ante dispositivos EOL sin parche. |
+| 5 | Mejoras de proceso | Definir SLA interno de parcheo alineado a fechas KEV (BOD 26-04), documentar estado de remediación por CVE, verificar parcheo post-deadline federal del 16/11. |
+
 
 ---
 
@@ -827,21 +880,25 @@ echo done
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **Prioridad 1 - Check Point/UnrealIRCd:** Verificar estado de parche en gateways Gaia y servidores IRC antes del 16/11, si no parcheados, cazar IOCs (webshells TSGA/TSProxy, `/tmp/dynamic_socket`, `destroy_v6`).
-2. 🟠 **Prioridad 2 - Windows:** Parchear controladores de dominio (LDAP CVE-2026-119958) y servidores con Schannel/CredSSP/IIS/MSMQ en este ciclo, mantener LDAP/LDAPS fuera de Internet.
-3. 🟠 **Prioridad 3 - Dispositivos de borde EOL:** Segmentar o reemplazar D-Link DIR-600L/DSL-6740C y DrayTek Vigor2960 con CVEs críticos sin parche disponible.
-4. 🟡 **Prioridad 4 - WordPress:** Inventariar sitios con plugins críticos (Auth Armor, Lazy Blocks, Document Library Pro, Advanced Form Integration, Estatik) y actualizar o desactivar.
-5. 🟢 **General:** Monitorear KEV el lunes 17/11, revisar que los update rings de Microsoft 365 Apps se hayan movido (cubre CVE-2026-124194 + heap overflows).
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **Prioridad 1 - Check Point/UnrealIRCd:** Verificar estado de parche en gateways Gaia y servidores IRC antes del 16/11, si no parcheados, cazar IOCs (webshells TSGA/TSProxy, `/tmp/dynamic_socket`, `destroy_v6`). |
+| 2 | 🟠 | **Prioridad 2 - Windows:** Parchear controladores de dominio (LDAP CVE-2026-119958) y servidores con Schannel/CredSSP/IIS/MSMQ en este ciclo, mantener LDAP/LDAPS fuera de Internet. |
+| 3 | 🟠 | **Prioridad 3 - Dispositivos de borde EOL:** Segmentar o reemplazar D-Link DIR-600L/DSL-6740C y DrayTek Vigor2960 con CVEs críticos sin parche disponible. |
+| 4 | 🟡 | **Prioridad 4 - WordPress:** Inventariar sitios con plugins críticos (Auth Armor, Lazy Blocks, Document Library Pro, Advanced Form Integration, Estatik) y actualizar o desactivar. |
+| 5 | 🟢 | **General:** Monitorear KEV el lunes 17/11, revisar que los update rings de Microsoft 365 Apps se hayan movido (cubre CVE-2026-124194 + heap overflows). |
+
 
 ## 3. Recomendaciones SOC L2
 
-- **Hardening:** Deshabilitar MSMQ donde no se use (TCP 1801), restringir LDAP/LDAPS a segmentos confiables, revisar configuración de Schannel en listeners TLS, segmentar dispositivos de borde EOL.
-- **Threat hunting:** Buscar actividad de wfx-loot en repositorios GitHub, revisar logs de NetScaler/Citrix (KEV pendientes), buscar indicadores de compromiso en dispositivos de borde EOL (D-Link, DrayTek).
-- **Tuning de detecciones:** Añadir reglas Sigma para webshells PHP (TSGA/TSProxy) y comandos DynamicCLI sin wrapper Clish, alertar sobre NTLMv2 hacia externos, ajustar umbrales para reducir falsos positivos reportados por SOC L1.
-- **Automatización:** Integrar EPSS en el pipeline de priorización, exportar catálogo CVE a SIEM para correlación con inventario de activos.
-- **Mejoras de proceso:** Definir SLA interno de parcheo alineado a fechas KEV (BOD 26-04), documentar estado de remediación por CVE, verificar parcheo post-deadline federal.
-4. 🟡 **Automatización:** Integrar EPSS en el pipeline de priorización, exportar catálogo CVE a SIEM para correlación con inventario de activos.
-5. 🟢 **Mejoras de proceso:** Definir SLA interno de parcheo alineado a fechas KEV (BOD 26-04), documentar estado de remediación por CVE.
+| # | Área | Acción |
+|---|---|---|
+| 1 | Hardening | Deshabilitar MSMQ donde no se use (TCP 1801), restringir LDAP/LDAPS a segmentos confiables, revisar configuración de Schannel en listeners TLS, segmentar dispositivos de borde EOL. |
+| 2 | Threat hunting | Buscar actividad de wfx-loot en repositorios GitHub, revisar logs de NetScaler/Citrix (KEV pendientes), buscar indicadores de compromiso en dispositivos de borde EOL (D-Link, DrayTek). |
+| 3 | Tuning de detecciones | Añadir reglas Sigma para webshells PHP (TSGA/TSProxy) y comandos DynamicCLI sin wrapper Clish, alertar sobre NTLMv2 hacia externos, ajustar umbrales para reducir falsos positivos reportados por SOC L1. |
+| 4 | Automatización | Integrar EPSS en el pipeline de priorización, exportar catálogo CVE a SIEM para correlación con inventario de activos. |
+| 5 | Mejoras de proceso | Definir SLA interno de parcheo alineado a fechas KEV (BOD 26-04), documentar estado de remediación por CVE, verificar parcheo post-deadline federal. |
+
 
 ---
 
@@ -903,18 +960,24 @@ echo done
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **Mantener prioridad 1**: Parcheo de Check Point Gaia (Jumbo Hotfix por take) y UnrealIRCd (6.2.7.1 o hot-patch) **antes del 16/11**.
-2. 🟠 **Inventario rutinario** de los CVEs nuevos del 14/11 (TRENDnet EOL, plugins WP, Dokploy) y parcheo según disponibilidad del fabricante, TRENDnet EOL implica plan de reemplazo.
-3. 🔍 **Seguir cazando** indicadores de la cadena Check Point (webshells TSGA/TSProxy, `destroy_v6`, movimiento SSH a ESXi, `/tmp/dynamic_socket` con permisos incorrectos).
-4. 📋 **Completar análisis** de los avisos ICS pendientes (ICSA-26-316-01/02/03) en la próxima corrida.
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **Mantener prioridad 1**: Parcheo de Check Point Gaia (Jumbo Hotfix por take) y UnrealIRCd (6.2.7.1 o hot-patch) **antes del 16/11**. |
+| 2 | 🟠 | **Inventario rutinario** de los CVEs nuevos del 14/11 (TRENDnet EOL, plugins WP, Dokploy) y parcheo según disponibilidad del fabricante, TRENDnet EOL implica plan de reemplazo. |
+| 3 |  | 🔍 **Seguir cazando** indicadores de la cadena Check Point (webshells TSGA/TSProxy, `destroy_v6`, movimiento SSH a ESXi, `/tmp/dynamic_socket` con permisos incorrectos). |
+| 4 |  | 📋 **Completar análisis** de los avisos ICS pendientes (ICSA-26-316-01/02/03) en la próxima corrida. |
+
 
 ## 3. Recomendaciones SOC L2
 
-- **Hardening:** Parchear Check Point Gaia y UnrealIRCd antes del 16/11, reemplazar dispositivos TRENDnet EOL, segmentar plugins WordPress críticos de la red interna.
-- **Threat hunting:** Buscar webshells TSGA/TSProxy, destroy_v6, y movimiento SSH a ESXi en gateways Check Point, buscar indicadores de explotación en dispositivos TRENDnet EOL.
-- **Tuning de detecciones:** Añadir reglas Sigma para webshells PHP (TSGA/TSProxy) y comandos DynamicCLI sin wrapper Clish, ajustar umbrales para reducir falsos positivos reportados por SOC L1.
-- **Automatización:** Integrar KEV en pipeline de priorización de tickets, automatizar alertas ante vencimientos federales próximos (16/11).
-- **Mejoras de proceso:** Definir SLA interno de parcheo alineado a fechas KEV (BOD 26-04), documentar estado de remediación por CVE, mantener inventario de dispositivos EOL con plan de reemplazo.
+| # | Área | Acción |
+|---|---|---|
+| 1 | Hardening | Parchear Check Point Gaia y UnrealIRCd antes del 16/11, reemplazar dispositivos TRENDnet EOL, segmentar plugins WordPress críticos de la red interna. |
+| 2 | Threat hunting | Buscar webshells TSGA/TSProxy, destroy_v6, y movimiento SSH a ESXi en gateways Check Point, buscar indicadores de explotación en dispositivos TRENDnet EOL. |
+| 3 | Tuning de detecciones | Añadir reglas Sigma para webshells PHP (TSGA/TSProxy) y comandos DynamicCLI sin wrapper Clish, ajustar umbrales para reducir falsos positivos reportados por SOC L1. |
+| 4 | Automatización | Integrar KEV en pipeline de priorización de tickets, automatizar alertas ante vencimientos federales próximos (16/11). |
+| 5 | Mejoras de proceso | Definir SLA interno de parcheo alineado a fechas KEV (BOD 26-04), documentar estado de remediación por CVE, mantener inventario de dispositivos EOL con plan de reemplazo. |
+
 
 ---
 
@@ -954,21 +1017,25 @@ echo done
 
 ## 2. Recomendaciones SOC L1
 
-1. 🔴 **Prioridad 1 — Check Point**: Inventariar gateways Gaia (versión y take del Jumbo), parchear a los takes indicados o aplicar la mitigación de `dynamic_server`. Cazar: `/tmp/dynamic_socket` con permisos 0777, comandos en `dynamicCli.log` sin wrapper Clish, webshells en plantillas de login del portal, conexiones desde `130.94.19[.]204`, procesos inusuales en hosts ESXi.
-2. 🔴 **Prioridad 1 — UnrealIRCd**: Si hay servidores IRC internos/externos, verificar 6.2.7.1 o hot-patch `bundle-20261107`.
-3. 🟠 **Prioridad 2 — Outlook**: Confirmar despliegue del parche de noviembre y reglas de bloqueo de NTLM saliente, alertar sobre tráfico hacia servidores externos con auth NTLM tras apertura de adjuntos .msg.
-4. 🟡 **Prioridad 3 — XWEB EVO / PowerStore / plugins WordPress**: Identificar instancias expuestas, parchear según avisos del fabricante.
-5. 📌 **General**: Las dos adiciones al KEV tienen vencimiento federal el **16/11**, usarlas como tope interno de parcheo en activos expuestos.
-
+| # | Prioridad | Acción |
+|---|---|---|
+| 1 | 🔴 | **Prioridad 1 — Check Point**: Inventariar gateways Gaia (versión y take del Jumbo), parchear a los takes indicados o aplicar la mitigación de `dynamic_server`. Cazar: `/tmp/dynamic_socket` con permisos 0777, comandos en `dynamicCli.log` sin wrapper Clish, webshells en plantillas de login del portal, conexiones desde `130.94.19[.]204`, procesos inusuales en hosts ESXi. |
+| 2 | 🔴 | **Prioridad 1 — UnrealIRCd**: Si hay servidores IRC internos/externos, verificar 6.2.7.1 o hot-patch `bundle-20261107`. |
+| 3 | 🟠 | **Prioridad 2 — Outlook**: Confirmar despliegue del parche de noviembre y reglas de bloqueo de NTLM saliente, alertar sobre tráfico hacia servidores externos con auth NTLM tras apertura de adjuntos .msg. |
+| 4 | 🟡 | **Prioridad 3 — XWEB EVO / PowerStore / plugins WordPress**: Identificar instancias expuestas, parchear según avisos del fabricante. |
+| 5 |  | 📌 **General**: Las dos adiciones al KEV tienen vencimiento federal el **16/11**, usarlas como tope interno de parcheo en activos expuestos. |
 
 
 ## 3. Recomendaciones SOC L2
 
-- **Hardening:** Parchear Check Point Gaia (Jumbo Hotfix) y UnrealIRCd (6.2.7.1 o bundle-20261107) antes del 16/11, identificar e isolar instancias XWEB EVO, PowerStore y plugins WordPress expuestos.
-- **Threat hunting:** Cazar indicadores de Check Point (webshells TSGA/TSProxy, `/tmp/dynamic_socket`, `destroy_v6`, movimiento SSH a ESXi), buscar actividad de UnrealIRCd en servidores IRC.
-- **Tuning de detecciones:** Añadir reglas Sigma para conexiones desde `130.94.19[.]204`, procesos inusuales en ESXi, y webshells en plantillas de login de Check Point, ajustar umbrales para reducir falsos positivos reportados por SOC L1.
-- **Automatización:** Integrar alertas de CISA KEV con deadline federal en pipeline de tickets, automatizar verificación de versiones parcheadas.
-- **Mejoras de proceso:** Usar vencimiento federal 16/11 como tope interno de parcheo en activos expuestos, documentar estado de remediación por CVE.
+| # | Área | Acción |
+|---|---|---|
+| 1 | Hardening | Parchear Check Point Gaia (Jumbo Hotfix) y UnrealIRCd (6.2.7.1 o bundle-20261107) antes del 16/11, identificar e isolar instancias XWEB EVO, PowerStore y plugins WordPress expuestos. |
+| 2 | Threat hunting | Cazar indicadores de Check Point (webshells TSGA/TSProxy, `/tmp/dynamic_socket`, `destroy_v6`, movimiento SSH a ESXi), buscar actividad de UnrealIRCd en servidores IRC. |
+| 3 | Tuning de detecciones | Añadir reglas Sigma para conexiones desde `130.94.19[.]204`, procesos inusuales en ESXi, y webshells en plantillas de login de Check Point, ajustar umbrales para reducir falsos positivos reportados por SOC L1. |
+| 4 | Automatización | Integrar alertas de CISA KEV con deadline federal en pipeline de tickets, automatizar verificación de versiones parcheadas. |
+| 5 | Mejoras de proceso | Usar vencimiento federal 16/11 como tope interno de parcheo en activos expuestos, documentar estado de remediación por CVE. |
+
 
 ---
 
