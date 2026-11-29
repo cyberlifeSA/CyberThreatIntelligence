@@ -47,9 +47,7 @@
 - **Automatización:** Integrar catálogo KEV de CISA en flujo de priorización de tickets; automatizar alertas ante nuevas adiciones con deadline federal; orquestar contención inicial para CVEs críticos.
 - **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE; usar fechas KEV (BOD 26-04) como SLA interno; mantener inventario actualizado de activos expuestos y versiones EOL.
 
-## 5. Hallazgos
-
-### Tabla comparativa
+## Tabla comparativa
 
 | CVE | Producto | CVSS | Explotación | Plazo FCEB | Estado |
 |---|---|---|---|---|---|
@@ -127,8 +125,6 @@
 - Mejora de proceso: Inventario de instancias GeoServer/Drupal/Traefik; verificación de versiones EOL.
 
 
-## 5. Hallazgos
-
 ## 6. Contexto de seguimiento
 
 - CVE-2026-136716 (Drupal): Nuevo en KEV 27/11, follow-up de CVE-2026-132165 (SA-CORE-2026-017); sin cambios adicionales.
@@ -177,9 +173,7 @@
 - Mejora de proceso: Inventario de plugins WordPress y versiones de Budibase.
 
 
-## 5. Hallazgos
-
-### Tabla comparativa
+## Tabla comparativa
 
 | CVE | Producto | CVSS | Explotación | Acción |
 |---|---|---|---|---|
@@ -251,9 +245,7 @@
 - **Automatización:** Integrar catálogo KEV de CISA en flujo de priorización de tickets; automatizar alertas ante nuevas adiciones con deadline federal; orquestar contención inicial para CVEs críticos.
 - **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE; usar fechas KEV (BOD 26-04) como SLA interno; mantener inventario actualizado de activos expuestos y versiones EOL.
 
-## 5. Hallazgos
-
-### Tabla comparativa
+## Tabla comparativa
 
 | CVE | Producto | CVSS | Explotación | Plazo FCEB |
 |---|---|---|---|---|
@@ -329,9 +321,7 @@
 - **Automatización:** Integrar catálogo KEV de CISA en flujo de priorización de tickets; automatizar alertas ante nuevas adiciones con deadline federal; orquestar contención inicial para CVEs críticos.
 - **Mejoras de proceso:** Documentar tiempo de detección a remediación por CVE; usar fechas KEV (BOD 26-04) como SLA interno; mantener inventario actualizado de activos expuestos y versiones EOL.
 
-## 5. Hallazgos
-
-### Tabla comparativa
+## Tabla comparativa
 
 | CVE | Producto | CVSS | Explotación | Plazo FCEB |
 |---|---|---|---|---|
@@ -395,8 +385,6 @@ echo done
 4. 🟡 **Mejoras de proceso:** Documentar estado de remediación por CVE; usar fechas KEV (BOD 26-04) como SLA interno.
 
 
-## 5. Hallazgos
-
 ## 6. Contexto de seguimiento
 - CVE-2026-134624 (N-able MailAssure): Nuevo en KEV el 23/11, deadline 26/11.
 - CVE-2026-124194 (Outlook): Sin cambios, deadline 24/11.
@@ -453,8 +441,6 @@ echo done
 3. 🟡 **Tuning de detecciones:** Alertar ante nuevas adiciones KEV; mantener reglas Sigma/YARA existentes.
 4. 🟡 **Mejoras de proceso:** Documentar estado de remediación por CVE antes de deadlines 23/11 y 24/11.
 
-
-## 5. Hallazgos
 
 ## 6. Contexto de seguimiento
 - CVE-2026-59310 (vCenter): Sin cambios, deadline 23/11.
