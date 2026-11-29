@@ -117,11 +117,11 @@
 
 | # | Área | Acción |
 |---|---|---|
-| 1 |  | Hardening: Restringir acceso a install.php en Drupal, deshabilitar WFS anónimo en GeoServer, restringir middlewares de Traefik. |
-| 2 |  | Threat hunting: Buscar stored queries no autorizados en GeoServer, accesos a install.php en Drupal, requests con service param prefijado. |
-| 3 |  | Tuning: Crear reglas Sigma/YARA para patrones de XML injection en WFS y bypass de autorización por prefijo. |
-| 4 |  | Automatización: Integrar KEV en flujo de parcheo con alertas de plazo 3 días. |
-| 5 |  | Mejora de proceso: Inventario de instancias GeoServer/Drupal/Traefik, verificación de versiones EOL. |
+| 1 | Hardening | Restringir acceso a install.php en Drupal, deshabilitar WFS anónimo en GeoServer, restringir middlewares de Traefik. |
+| 2 | Threat hunting | Buscar stored queries no autorizados en GeoServer, accesos a install.php en Drupal, requests con service param prefijado. |
+| 3 | Tuning | Crear reglas Sigma/YARA para patrones de XML injection en WFS y bypass de autorización por prefijo. |
+| 4 | Automatización | Integrar KEV en flujo de parcheo con alertas de plazo 3 días. |
+| 5 | Mejora de proceso | Inventario de instancias GeoServer/Drupal/Traefik, verificación de versiones EOL. |
 
 
 
@@ -172,11 +172,11 @@
 
 | # | Área | Acción |
 |---|---|---|
-| 1 |  | Hardening: Restringir endpoints de API y servicios de etiquetado a redes de confianza. |
-| 2 |  | Threat hunting: Buscar IOCs de deserialización y SSRF en logs de aplicación. |
-| 3 |  | Tuning: Crear reglas de detección para patrones de deserialización insegura y SSRF. |
-| 4 |  | Automatización: Integrar KEV en el flujo de parcheo con alertas de plazo. |
-| 5 |  | Mejora de proceso: Inventario de plugins WordPress y versiones de Budibase. |
+| 1 | Hardening | Restringir endpoints de API y servicios de etiquetado a redes de confianza. |
+| 2 | Threat hunting | Buscar IOCs de deserialización y SSRF en logs de aplicación. |
+| 3 | Tuning | Crear reglas de detección para patrones de deserialización insegura y SSRF. |
+| 4 | Automatización | Integrar KEV en el flujo de parcheo con alertas de plazo. |
+| 5 | Mejora de proceso | Inventario de plugins WordPress y versiones de Budibase. |
 
 
 
@@ -1094,8 +1094,8 @@ echo done
 |---|---|---|
 | 1 | 🔴 | **Mantener prioridad 1**: Parcheo de Check Point Gaia (Jumbo Hotfix por take) y UnrealIRCd (6.2.7.1 o hot-patch) **antes del 16/11**. |
 | 2 | 🟠 | **Inventario rutinario** de los CVEs nuevos del 14/11 (TRENDnet EOL, plugins WP, Dokploy) y parcheo según disponibilidad del fabricante, TRENDnet EOL implica plan de reemplazo. |
-| 3 |  | 🔍 **Seguir cazando** indicadores de la cadena Check Point (webshells TSGA/TSProxy, `destroy_v6`, movimiento SSH a ESXi, `/tmp/dynamic_socket` con permisos incorrectos). |
-| 4 |  | 📋 **Completar análisis** de los avisos ICS pendientes (ICSA-26-316-01/02/03) en la próxima corrida. |
+| 3 | Seguir cazando | 🔍 Indicadores de la cadena Check Point (webshells TSGA/TSProxy, `destroy_v6`, movimiento SSH a ESXi, `/tmp/dynamic_socket` con permisos incorrectos). |
+| 4 | Completar análisis | 📋 Avisos ICS pendientes (ICSA-26-316-01/02/03) en la próxima corrida. |
 
 
 ## 3. Recomendaciones SOC L2
@@ -1163,7 +1163,7 @@ echo done
 | 2 | 🔴 | **Prioridad 1 — UnrealIRCd**: Si hay servidores IRC internos/externos, verificar 6.2.7.1 o hot-patch `bundle-20261107`. |
 | 3 | 🟠 | **Prioridad 2 — Outlook**: Confirmar despliegue del parche de noviembre y reglas de bloqueo de NTLM saliente, alertar sobre tráfico hacia servidores externos con auth NTLM tras apertura de adjuntos .msg. |
 | 4 | 🟡 | **Prioridad 3 — XWEB EVO / PowerStore / plugins WordPress**: Identificar instancias expuestas, parchear según avisos del fabricante. |
-| 5 |  | 📌 **General**: Las dos adiciones al KEV tienen vencimiento federal el **16/11**, usarlas como tope interno de parcheo en activos expuestos. |
+| 5 | 📌 **General** | Las dos adiciones al KEV tienen vencimiento federal el **16/11**, usarlas como tope interno de parcheo en activos expuestos. |
 
 
 ## 3. Recomendaciones SOC L2
