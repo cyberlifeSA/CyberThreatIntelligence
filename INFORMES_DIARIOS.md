@@ -400,9 +400,9 @@ echo done
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell, webshells TSGA/TSProxy) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados, buscar webshells en NGINX, RPC anómalos en Expressway, autenticaciones SMB/NTLM salientes. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos, movimiento SSH a ESXi). | AD, EDR, Sysmon |
 | 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ## 1. Atender primero
@@ -449,9 +449,9 @@ echo done
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell, webshells TSGA/TSProxy) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados, buscar webshells en NGINX, RPC anómalos en Expressway, autenticaciones SMB/NTLM salientes. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos, movimiento SSH a ESXi). | AD, EDR, Sysmon |
 | 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ## 1. Atender primero
@@ -498,9 +498,9 @@ echo done
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell, webshells TSGA/TSProxy) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados, buscar webshells en NGINX, RPC anómalos en Expressway, autenticaciones SMB/NTLM salientes. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos, movimiento SSH a ESXi). | AD, EDR, Sysmon |
 | 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ## 1. Atender primero
@@ -556,9 +556,9 @@ echo done
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell, webshells TSGA/TSProxy) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados, buscar webshells en NGINX, RPC anómalos en Expressway, autenticaciones SMB/NTLM salientes. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos, movimiento SSH a ESXi). | AD, EDR, Sysmon |
 | 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ---
@@ -711,9 +711,9 @@ echo done
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell, webshells TSGA/TSProxy) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados, buscar webshells en NGINX, RPC anómalos en Expressway, autenticaciones SMB/NTLM salientes. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos, movimiento SSH a ESXi). | AD, EDR, Sysmon |
 | 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ---
@@ -853,9 +853,9 @@ echo done
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell, webshells TSGA/TSProxy) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados, buscar webshells en NGINX, RPC anómalos en Expressway, autenticaciones SMB/NTLM salientes. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos, movimiento SSH a ESXi). | AD, EDR, Sysmon |
 | 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ## 5. Novedades del 17/11
@@ -928,9 +928,9 @@ echo done
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell, webshells TSGA/TSProxy) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados, buscar webshells en NGINX, RPC anómalos en Expressway, autenticaciones SMB/NTLM salientes. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos, movimiento SSH a ESXi). | AD, EDR, Sysmon |
 | 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ---
@@ -1037,9 +1037,9 @@ echo done
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell, webshells TSGA/TSProxy) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados, buscar webshells en NGINX, RPC anómalos en Expressway, autenticaciones SMB/NTLM salientes. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos, movimiento SSH a ESXi). | AD, EDR, Sysmon |
 | 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ---
@@ -1126,9 +1126,9 @@ echo done
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell, webshells TSGA/TSProxy) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados, buscar webshells en NGINX, RPC anómalos en Expressway, autenticaciones SMB/NTLM salientes. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos, movimiento SSH a ESXi). | AD, EDR, Sysmon |
 | 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ---
@@ -1194,9 +1194,9 @@ echo done
 
 | # | CVE / Amenaza | Acción de hunting | Fuente de logs |
 |---|---|---|---|
-| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
-| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
-| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell, webshells TSGA/TSProxy) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados, buscar webshells en NGINX, RPC anómalos en Expressway, autenticaciones SMB/NTLM salientes. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos, movimiento SSH a ESXi). | AD, EDR, Sysmon |
 | 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ---
