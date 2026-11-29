@@ -316,7 +316,13 @@
     }
 
     function stripJsonBlocks(text) {
-      return (text || "").replace(/```json[\s\S]*?```/g, "").trim();
+      let out = (text || "").replace(/```json[\s\S]*?```/g, "");
+      // Oculta la sección META DEL PANEL y su contenido.
+      out = out.replace(/\n##\s*META DEL PANEL[\s\S]*$/i, "");
+      // Elimina secciones retiradas del informe.
+      out = out.replace(/\n##\s*\d*\.\s*Resumen ejecutivo[\s\S]*?(?=\n##\s|\n#\s|$)/gi, "\n");
+      out = out.replace(/\n##\s*\d*\.\s*Cobertura y limitaciones[\s\S]*?(?=\n##\s|\n#\s|$)/gi, "\n");
+      return out.trim();
     }
 
     function splitReports(markdown) {

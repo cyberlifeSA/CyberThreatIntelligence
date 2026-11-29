@@ -3,7 +3,6 @@
 **Fecha del informe:** 29/11/2026  **Cobertura:** novedades del sábado 28 de noviembre de 2026 (America/Santiago)
 **Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
 **Leyenda de severidad:** 🔴 Crítica (9-10) 🟠 Alta (7-8.9) 🟡 Media (4-6.9) 🟢 Baja (<4).
-**Siglas:** KEV = Known Exploited Vulnerabilities (catálogo CISA de vulnerabilidades con explotación confirmada); CVSS = Common Vulnerability Scoring System (puntaje de severidad 0-10); CWE = Common Weakness Enumeration (tipo de debilidad); PoC = Proof of Concept (código de prueba de explotación); EOL = End of Life (fin de soporte); APT = Advanced Persistent Threat (amenaza persistente avanzada); EPSS = Exploit Prediction Scoring System (probabilidad de explotación en 30 días); RCE = Remote Code Execution; SSRF = Server-Side Request Forgery; LPE = Local Privilege Escalation; FCEB = Federal Civilian Executive Branch (agencias federales civiles de EE.UU.).
 
 > ⚡ **Resumen en 30 segundos:** No hubo nuevas adiciones al catálogo KEV de CISA el 28/11. El día marcó el vencimiento del plazo FCEB (28/11) para los 9 CVE añadidos el 25/11 (Mitel MiCollab, HPE Juniper, Danfoss AK-SM 800A, Vates Xen Orchestra); se deben verificar las remediaciones. Los CVE de GeoServer y Drupal (añadidos el 27/11) mantienen plazo 30/11.
 
@@ -49,12 +48,6 @@
 - Automatización: integrar KEV en flujo de parcheo con alertas de plazo 3 días.
 - Mejora de proceso: inventario de instancias GeoServer/Drupal/Mitel/Xen Orchestra; verificación de versiones EOL.
 
-## 4. Resumen ejecutivo
-
-- No hubo nuevas adiciones al KEV el 28/11; CISA KEV en versión 2026.11.27.
-- El 28/11 venció el plazo FCEB para 9 CVE añadidos el 25/11 (Mitel, HPE Juniper, Danfoss, Xen Orchestra); verificar remediaciones.
-- Los CVE de GeoServer (CVE-2026-120705/129243) y Drupal (CVE-2026-136716) mantienen plazo 30/11.
-- Recomendación: verificar cierre de plazos vencidos y priorizar GeoServer/Drupal antes del 30/11.
 
 ## 5. Hallazgos
 
@@ -87,11 +80,6 @@ No se identificaron CVE nuevos con explotación confirmada en la calle el 28/11.
 - CVE-2026-103406 (HPE Juniper): plazo 28/11 vencido; verificar cierre.
 - CVE-2023-25914/25915, CVE-2025-41450 (Danfoss): plazo 28/11 (algunos 09/12); verificar cierre.
 
-## 7. Cobertura y limitaciones
-
-- Fuentes: CISA KEV (sin cambios desde 27/11), NVD, fabricantes, CERTs.
-- Limitaciones: no se consultaron Shadowserver ni VulnCheck directamente; EPSS no disponible para varios CVE.
-- Día sin nuevas adiciones KEV; se verificaron plazos vencidos del 28/11.
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 
@@ -106,7 +94,6 @@ No se identificaron CVE nuevos con explotación confirmada en la calle el 28/11.
 **Fecha del informe:** 28/11/2026  **Cobertura:** novedades del viernes 27 de noviembre de 2026 (America/Santiago)
 **Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
 **Leyenda de severidad:** 🔴 Crítica (9-10) 🟠 Alta (7-8.9) 🟡 Media (4-6.9) 🟢 Baja (<4).
-**Siglas:** KEV = Known Exploited Vulnerabilities (catálogo CISA de vulnerabilidades con explotación confirmada); CVSS = Common Vulnerability Scoring System (puntaje de severidad 0-10); CWE = Common Weakness Enumeration (tipo de debilidad); PoC = Proof of Concept (código de prueba de explotación); EOL = End of Life (fin de soporte); APT = Advanced Persistent Threat (amenaza persistente avanzada); EPSS = Exploit Prediction Scoring System (probabilidad de explotación en 30 días); RCE = Remote Code Execution; SSRF = Server-Side Request Forgery; LPE = Local Privilege Escalation; WFS = Web Feature Service.
 
 > 🔴 **Resumen en 30 segundos:** CISA añadió 3 CVE al KEV el 27/11: dos de GeoServer (CVE-2026-120705, CVE-2026-129243) y uno de Drupal Core (CVE-2026-136716), todos con plazo FCEB 30/11 y explotación activa. Los de GeoServer se encadenan con otros CVE para lograr RCE no autenticado.
 
@@ -150,12 +137,6 @@ No se identificaron CVE nuevos con explotación confirmada en la calle el 28/11.
 - Automatización: integrar KEV en flujo de parcheo con alertas de plazo 3 días.
 - Mejora de proceso: inventario de instancias GeoServer/Drupal/Traefik; verificación de versiones EOL.
 
-## 4. Resumen ejecutivo
-
-- CISA añadió 3 CVE al KEV el 27/11: 2 de GeoServer y 1 de Drupal Core, todos con plazo FCEB 30/11.
-- GeoServer: cadena de RCE no autenticado combinando 5 CVE; parche disponible desde octubre.
-- Drupal: follow-up de SA-CORE-2026-017; sitios en estado de instalación inusual siguen vulnerables.
-- Traefik (CVE-2026-137481, 9.3) y RealVNC Viewer (CVE-2026-137738, 9.8) publicados el 27/11 sin explotación confirmada.
 
 ## 5. Hallazgos
 
@@ -227,25 +208,6 @@ GeoServer es un servidor de mapas de código abierto muy usado por gobiernos y u
 - CVE-2026-137481 (Traefik): publicado 27/11, sin KEV.
 - CVE-2026-137738 (RealVNC): publicado 27/11, sin KEV.
 
-## 7. Cobertura y limitaciones
-
-- Fuentes: CISA KEV, NVD, fabricantes (GeoServer, Drupal, Traefik, RealVNC), CERTs (NHS England, Canadian Centre).
-- Limitaciones: EPSS no disponible para CVE-2026-120705, 129243, 137481, 137738; NVD sin score para GeoServer (CVSS de GeoServer/CISA).
-- Shadowserver y VulnCheck no consultados directamente en esta corrida.
-
-```json
-{"fecha":"2026-11-27","cves":[{"id":"CVE-2026-136716","producto":"Drupal Core","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 10.6.23/11.3.23/11.4.14 + update.php + asegurar install.php","runbook":"1. Verificar versión Drupal y exposición de install.php. 2. Actualizar core. 3. Ejecutar update.php. 4. Asegurar install.php y revisar cuenta 1.","epss":0.012,"iocs":["accesos a install.php","cambios en cuenta 1 (user 1)"],"sigma":"selection: cs-uri-stem|endswith: '/install.php' AND cs-status: 200","playbook":{"triage":["Verificar versión Drupal y exposición de install.php"],"contencion":["Bloquear install.php en WAF/proxy"],"verificacion":["Ejecutar update.php","Verificar cuenta 1","Revisar logs"]}}, {"id":"CVE-2026-129243","producto":"GeoServer","cvss":8.8,"severidad":"Alta","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 2.27.7/2.28.6/3.0.2; bloquear service param con slash en proxy","runbook":"1. Verificar versión GeoServer. 2. Actualizar. 3. Bloquear slash en service param. 4. Auditar stored queries.","epss":null,"iocs":["requests con service param prefijado (x/WFS)","stored queries no autorizados"],"sigma":"selection: cs-uri-query|contains: 'service=x/'","playbook":{"triage":["Verificar versión y reglas de service security"],"contencion":["Bloquear slash en service param"],"verificacion":["Auditar stored queries y logs de acceso"]}}, {"id":"CVE-2026-120705","producto":"GeoServer","cvss":8.6,"severidad":"Alta","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 2.27.7/2.28.6/3.0.2 + GeoTools 33.7/34.6/35.2; restringir WFS anónimo","runbook":"1. Verificar versión GeoServer y exposición WFS. 2. Actualizar. 3. Restringir WFS anónimo. 4. Revisar wfs/query.","epss":null,"iocs":["requests WFS GetFeatureById con ID malicioso","stored queries en data directory wfs/query"],"sigma":"selection: cs-uri-query|contains: 'GetFeatureById' AND cs-uri-query|contains: '..'","playbook":{"triage":["Verificar versión GeoServer y exposición WFS"],"contencion":["Restringir WFS anónimo","Bloquear slash en service param"],"verificacion":["Revisar wfs/query por stored queries no creados","Cambiar contraseñas admin"]}}, {"id":"CVE-2026-137481","producto":"Traefik","cvss":9.3,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"PoC","parche":"Actualizar a 2.11.62/3.7.18","runbook":"1. Verificar versión Traefik. 2. Actualizar. 3. Probar middleware con path malicioso.","epss":null,"iocs":["requests con paths /..;x/"],"sigma":"selection: cs-uri-stem|contains: '/..;'","playbook":{"triage":["Verificar versión Traefik"],"contencion":["Actualizar"],"verificacion":["Probar middleware con path malicioso"]}}, {"id":"CVE-2026-137738","producto":"RealVNC Viewer","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1203","nombre":"Exploitation for Client Execution"},"explotacion":"sin explotacion confirmada","parche":"Actualizar a versión corregida","runbook":"1. Verificar versión RealVNC. 2. Actualizar. 3. Confirmar versión parcheada.","epss":null,"iocs":[],"sigma":"no disponible","playbook":{"triage":["Verificar versión RealVNC"],"contencion":["Actualizar"],"verificacion":["Confirmar versión parcheada"]}}],"otras_amenazas":[]}
-```
-path: C:/Users/Seba/AppData/Local/Temp/opencode/new_entry.md
-
-# 📋 Informe CTI Diario - 2026-11-26
-
-**Fecha del informe:** 27/11/2026  **Cobertura:** novedades del jueves 26 de noviembre de 2026 (America/Santiago)
-**Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-**Leyenda de severidad:** 🔴 Crítica (9-10) 🟠 Alta (7-8.9) 🟡 Media (4-6.9) 🟢 Baja (<4).
-**Siglas:** KEV = Known Exploited Vulnerabilities (catálogo CISA de vulnerabilidades con explotación confirmada); CVSS = Common Vulnerability Scoring System (puntaje de severidad 0-10); CWE = Common Weakness Enumeration (tipo de debilidad); PoC = Proof of Concept (código de prueba de explotación); EOL = End of Life (fin de soporte); APT = Advanced Persistent Threat (amenaza persistente avanzada); EPSS = Exploit Prediction Scoring System (probabilidad de explotación en 30 días); SSRF = Server-Side Request Forgery; RCE = Remote Code Execution; LPE = Local Privilege Escalation.
-
-> ℹ️ **Resumen en 30 segundos:** CISA mantuvo activo el plazo del 26/11 para dos CVE recién añadidos al KEV el 23/11: CVE-2026-134624 (N-able MailAssure, SSRF, CVSS 9.1) y CVE-2026-133968 (MONAI Label, deserialización insegura, CVSS 9.8, RCE). Además, NVD publicó CVE-2026-133951 (WordPress Simple Membership, escalación de privilegios, CVSS 9.8) y CVE-2026-137498/137499 (Budibase, prototype pollution y bypass de autenticación).
 
 ## 1. Turno de vigilancia — qué atender primero
 
@@ -286,12 +248,6 @@ path: C:/Users/Seba/AppData/Local/Temp/opencode/new_entry.md
 - Automatización: integrar KEV en el flujo de parcheo con alertas de plazo.
 - Mejora de proceso: inventario de plugins WordPress y versiones de Budibase.
 
-## 4. Resumen ejecutivo
-
-- CISA mantuvo el plazo del 26/11 para dos CVE KEV (MONAI Label y N-able MailAssure).
-- NVD publicó CVE-2026-133951 (WordPress Simple Membership) con CVSS 9.8.
-- NVD publicó CVE-2026-137498/137499 (Budibase) con prototype pollution y bypass de auth.
-- Recomendación: parchear MONAI Label y MailAssure de inmediato; actualizar plugins WordPress y Budibase.
 
 ## 5. Hallazgos
 
@@ -345,9 +301,6 @@ MONAI Label es una herramienta de etiquetado de imágenes médicas que tiene una
 - CVE-2026-103406 HPE Juniper: sin novedades.
 - CVE-2026-129713 Danfoss: sin parche, mitigaciones vigentes.
 
-## 7. Cobertura y limitaciones
-
-Cobertura: CISA KEV, NVD, MITRE ATT&CK. Limitaciones: sin acceso a feeds privados; EPSS estimado; IOCs no disponibles para estos CVE en fuentes públicas.
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 
@@ -404,13 +357,6 @@ Cobertura: CISA KEV, NVD, MITRE ATT&CK. Limitaciones: sin acceso a feeds privado
 3. 🟠 **Tuning de detecciones:** alertar ante nuevas adiciones KEV; detectar inyección XML y command injection en MiCollab; detectar bypass de autenticación en Xen Orchestra.
 4. 🟠 **Mejoras de proceso:** documentar estado de remediación por CVE; usar fechas KEV (BOD 26-04) como SLA; priorizar dispositivos OT sin parche.
 
-## 4. Resumen ejecutivo
-
-- CISA añadió 10 CVE al KEV el 25/11: 5 Mitel MiCollab, 1 Vates Xen Orchestra, 1 HPE Juniper, 3 Danfoss AK-SM 800A.
-- Xen Orchestra (CVE-2026-133469, CVSS 9.8) explotado activamente desde IP 91.211.251.112 y dominio .onion.
-- HPE Juniper (CVE-2026-103406, CVSS 9.8) con al menos un caso de explotación reportado.
-- Danfoss AK-SM 800A vinculado a ataques a supermercados europeos atribuidos a Shahid Kaveh (IRGC).
-- CISA alertó de CVE-2026-129713 en Danfoss AK-SM 8xxA (CVSS 9.8/9.3) sin parche disponible.
 
 ## 5. Hallazgos
 
@@ -452,12 +398,9 @@ CISA añadió 10 vulnerabilidades al catálogo KEV el 25/11. Cinco afectan Mitel
 - CVE-2026-134624 (N-able MailAssure): sin novedades; parche 20261121.1943 disponible.
 - CVEs deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall): verificar cierre.
 
-## 7. Cobertura y limitaciones
-
-Fuentes: CISA KEV/alertas, NIST NVD, MITRE ATT&CK, The Hacker News, fabricantes oficiales (Mitel, Vates, Juniper, Danfoss). No se encontraron IOCs adicionales para Mitel/HPE/Juniper más allá de los documentados. EPSS no disponible en fuentes consultadas.
 
 ## META DEL PANEL (no se muestra en la tarjeta)
-```json
+<!--
 {"fecha":"2026-11-25","cves":[{"id":"CVE-2026-133275","producto":"Mitel MiCollab","cvss":5.3,"severidad":"Media","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab; restringir acceso externo AWV; revisar logs de subida de archivos","epss":null,"iocs":[],"sigma":"detection: mitel_micollab_arbitrary_file_upload","playbook":{"triage":["Verificar versión MiCollab","Revisar logs AWV"],"contencion":["Restringir acceso externo AWV","Aplicar parche"],"verificacion":["Confirmar versión 10.3.0.18","Validar logs limpios"]}}, {"id":"CVE-2026-133303","producto":"Mitel MiCollab","cvss":9.0,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab; revisar inyección XML en AWV","epss":null,"iocs":[],"sigma":"detection: mitel_micollab_xml_injection","playbook":{"triage":["Verificar versión","Revisar logs XML"],"contencion":["Aplicar parche","Restringir AWV"],"verificacion":["Confirmar parche","Validar sin comandos ejecutados"]}}, {"id":"CVE-2026-133311","producto":"Mitel MiCollab","cvss":5.9,"severidad":"Media","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab; revisar accesos no autorizados","epss":null,"iocs":[],"sigma":"detection: mitel_micollab_unauth_access","playbook":{"triage":["Verificar versión","Revisar logs de acceso"],"contencion":["Aplicar parche"],"verificacion":["Confirmar versión","Validar sin fugas"]}}, {"id":"CVE-2026-133323","producto":"Mitel MiCollab","cvss":10.0,"severidad":"Critica","mitre":{"id":"T1059","nombre":"Command and Scripting Interpreter"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab; buscar ejecución de comandos en AWV","epss":null,"iocs":[],"sigma":"detection: mitel_micollab_command_injection","playbook":{"triage":["Verificar versión","Buscar comandos ejecutados"],"contencion":["Aplicar parche","Aislar AWV"],"verificacion":["Confirmar versión","Validar sin RCE"]}}, {"id":"CVE-2026-133324","producto":"Mitel MiCollab","cvss":5.3,"severidad":"Media","mitre":{"id":"T1078","nombre":"Valid Accounts"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab; revisar bypass de autenticación","epss":null,"iocs":[],"sigma":"detection: mitel_micollab_auth_bypass","playbook":{"triage":["Verificar versión","Revisar logs auth"],"contencion":["Aplicar parche"],"verificacion":["Confirmar versión","Validar auth"]}}, {"id":"CVE-2026-133469","producto":"Vates Xen Orchestra","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1078","nombre":"Valid Accounts"},"explotacion":"KEV","parche":"Parchear Xen Orchestra","runbook":"Parchear; bloquear IP 91.211.251.112; revisar tokens vacíos","epss":null,"iocs":["91.211.251.112:8001","ustar3rqxgnskzgnwkgpofgtvxevm6cx3lxdbwt4mndtveqyaohid.onion:3333"],"sigma":"detection: xen_orchestra_empty_json_token_bypass","playbook":{"triage":["Revisar tokens vacíos","Buscar acciones admin"],"contencion":["Bloquear IPs","Parchear"],"verificacion":["Confirmar parche","Validar sin bypass"]}}, {"id":"CVE-2026-103406","producto":"HPE Juniper Session Smart","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1059","nombre":"Command and Scripting Interpreter"},"explotacion":"KEV","parche":"Actualizar Session Smart","runbook":"Actualizar; revisar salt minion IDs sospechosos","epss":null,"iocs":[],"sigma":"detection: juniper_session_smart_salt_minion_injection","playbook":{"triage":["Revisar salt minion IDs","Buscar comandos root"],"contencion":["Actualizar firmware"],"verificacion":["Confirmar versión","Validar sin RCE"]}}, {"id":"CVE-2023-25914","producto":"Danfoss AK-SM 800A","cvss":8.8,"severidad":"Alta","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar firmware","runbook":"Parchear firmware; revisar acceso XML","epss":null,"iocs":[],"sigma":"detection: danfoss_aksm800a_path_traversal","playbook":{"triage":["Verificar firmware","Revisar logs XML"],"contencion":["Parchear"],"verificacion":["Confirmar firmware","Validar sin traversal"]}}, {"id":"CVE-2023-25915","producto":"Danfoss AK-SM 800A","cvss":9.9,"severidad":"Critica","mitre":{"id":"T1059","nombre":"Command and Scripting Interpreter"},"explotacion":"KEV","parche":"Actualizar firmware","runbook":"Parchear firmware; buscar comandos ejecutados","epss":null,"iocs":[],"sigma":"detection: danfoss_aksm800a_command_injection","playbook":{"triage":["Verificar firmware","Buscar comandos"],"contencion":["Parchear"],"verificacion":["Confirmar firmware","Validar sin RCE"]}}, {"id":"CVE-2025-41450","producto":"Danfoss AK-SM 800A","cvss":8.5,"severidad":"Alta","mitre":{"id":"T1078","nombre":"Valid Accounts"},"explotacion":"KEV","parche":"Actualizar firmware","runbook":"Parchear firmware; revisar informes web generados","epss":null,"iocs":[],"sigma":"detection: danfoss_aksm800a_info_disclosure","playbook":{"triage":["Verificar firmware","Revisar informes web"],"contencion":["Parchear"],"verificacion":["Confirmar firmware","Validar sin fuga"]}}, {"id":"CVE-2026-129713","producto":"Danfoss AK-SM 8xxA","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"sin explotacion confirmada","parche":"Sin parche (previsto 5.5.x); mitigaciones temporales","runbook":"Aplicar VPN/Strict mode/aislamiento; monitorear CGI POST","epss":null,"iocs":[],"sigma":"detection: danfoss_aksm8xxa_cgi_buffer_overflow","playbook":{"triage":["Verificar versión ≤5.4.0","Monitorear CGI POST"],"contencion":["VPN/Strict mode","Aislar red OT"],"verificacion":["Confirmar mitigaciones","Validar sin explotación"]}}],"otras_amenazas":[{"nombre":"Shahid Kaveh (Cyber Aveng3rs)","tipo":"APT","resumen":"Unidad cibernética iraní vinculada a ataques a supermercados europeos usando Danfoss AK-SM 800A."}]}
 
 ---
@@ -508,12 +451,6 @@ Fuentes: CISA KEV/alertas, NIST NVD, MITRE ATT&CK, The Hacker News, fabricantes 
 3. 🟠 **Tuning de detecciones:** alertar ante nuevas adiciones KEV; detectar manipulación de scripts de terceros (Optimizely); detectar CVE-2026-132165 (Drupal).
 4. 🟠 **Mejoras de proceso:** documentar estado de remediación por CVE; usar fechas KEV como SLA.
 
-## 4. Resumen ejecutivo
-
-- CISA añadió 3 CVE al KEV el 24/11: Idunno AntiCsrf (9.8), Drupal Core RCE (9.8), Optimizely (8.1).
-- Drupal Core RCE (Fail2Install) con deadline 27/11; explotado en la calle.
-- Optimizely usado en ataque de skimming de tarjetas a visitantes de CNN, BBC y Zoom.
-- Idunno AntiCsrf: deserialización de datos no confiables, sin detalles de explotación.
 
 ## 5. Hallazgos
 
@@ -539,12 +476,10 @@ El 24/11 CISA añadió 3 vulnerabilidades al KEV. Drupal Core tiene un RCE (Fail
 - CVE-2026-134624 (N-able MailAssure): sin novedades.
 - CVEs deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall): verificar cierre.
 
-## 7. Cobertura y limitaciones
-
-Fuentes: CISA KEV/alertas, NIST NVD, The Hacker News, fabricantes oficiales. No se encontraron IOCs específicos para Idunno AntiCsrf. EPSS no disponible en fuentes consultadas.
 
 ## META DEL PANEL (no se muestra en la tarjeta)
-```json
+
+-->json
 {"fecha":"2026-11-24","cves":[{"id":"CVE-2026-131914","producto":"Idunno AntiCsrf","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Parchear componente AntiCsrf","runbook":"Parchear AntiCsrf; buscar deserialización en logs","epss":null,"iocs":[],"sigma":"detection: idunno_anticsrf_deserialization","playbook":{"triage":["Verificar componente","Revisar logs deserialización"],"contencion":["Parchear"],"verificacion":["Confirmar parche","Validar sin RCE"]}}, {"id":"CVE-2026-132165","producto":"Drupal Core","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar Drupal Core","runbook":"Actualizar Drupal; revisar instaladores; buscar RCE","epss":null,"iocs":[],"sigma":"detection: drupal_fail2install_rce","playbook":{"triage":["Verificar versión Drupal","Revisar instaladores"],"contencion":["Actualizar Core","Restringir instaladores"],"verificacion":["Confirmar versión","Validar sin RCE"]}}, {"id":"CVE-2026-132224","producto":"Optimizely Web Experimentation","cvss":8.1,"severidad":"Alta","mitre":{"id":"T1185","nombre":"Browser Session Hijacking"},"explotacion":"KEV","parche":"Auditar scripts Optimizely; verificar integridad CDN","runbook":"Auditar scripts; verificar integridad CDN; buscar skimmers","epss":null,"iocs":[],"sigma":"detection: optimizely_script_tampering","playbook":{"triage":["Auditar scripts Optimizely","Verificar CDN"],"contencion":["Eliminar scripts maliciosos","Bloquear CDN comprometido"],"verificacion":["Confirmar integridad","Validar sin skimmers"]}}],"otras_amenazas":[{"nombre":"Skimming CNN/BBC/Zoom","tipo":"campana","resumen":"Ataque de skimming de tarjetas usando scripts Optimizely comprometidos en sitios de alto tráfico."}]}
 PYEOF
 echo done
@@ -592,12 +527,6 @@ echo done
 3. 🟡 **Tuning de detecciones:** alertar ante nuevas adiciones KEV; mantener reglas Sigma/YARA existentes; detectar SSRF en conexión LDAP sync.
 4. 🟡 **Mejoras de proceso:** documentar estado de remediación por CVE; usar fechas KEV (BOD 26-04) como SLA interno.
 
-## 4. Resumen ejecutivo
-
-- CISA añadió 1 CVE al KEV el 23/11: CVE-2026-134624 (N-able MailAssure SSRF, CVSS 9.3, explotado en la calle).
-- La vulnerabilidad fue descubierta durante un breach activo en la nube de N-able (Mail Assure y SpamExperts Hosted Cloud).
-- Parche disponible (versión 20261121.1943); N-able rotó credenciales y revocó tokens.
-- La prioridad sigue siendo cerrar los CVEs con deadline 23/11 (vCenter, Roller, Expressway, Synology, NGINX, SAP, SonicWall).
 
 ## 5. Hallazgos
 
@@ -632,15 +561,6 @@ CVE-2026-134624 es una falla SSRF (falsificación de solicitud del lado del serv
 - CVE-2025-42884 (SAP NetWeaver): sin cambios, deadline 23/11 vencida.
 - CVE-2026-19868 (SonicWall): sin cambios.
 
-## 7. Cobertura y limitaciones
-- Fuentes consultadas: CISA KEV, NVD, securityonline.info, SecurityWeek, The Hacker News, Aviatrix. 1 nueva adición KEV el 23/11.
-- EPSS no disponible para CVE-2026-134624 en las fuentes consultadas.
-- IOCs no publicados por N-able.
-- Posibles CVEs no incluidos si no aparecieron en fuentes priorizadas.
-
-```json
-{"fecha":"2026-11-23","cves":[{"id":"CVE-2026-134624","producto":"N-able Mail Assure (SpamExperts) Hosted Cloud","cvss":9.3,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a Mail Assure 20261121.1943; rotar credenciales y tokens API/OAuth","runbook":"1) Verificar version de Mail Assure desplegada. 2) Actualizar a 20261121.1943. 3) Rotar credenciales y tokens. 4) Revisar logs de LDAP sync connection check.","epss":null,"iocs":["conexiones internas anomalas desde Mail Assure","enumeracion de servicios internos","actividad de LDAP sync inusual"],"sigma":"Regla Sigma: deteccion de conexiones internas anomalas desde servidor Mail Assure indicativas de SSRF (puertos no estandar).","playbook":{"triage":["Verificar version de Mail Assure desplegada.","Revisar logs de LDAP sync connection check.","Buscar conexiones internas anomalas desde el servidor."],"contencion":["Actualizar a 20261121.1943.","Rotar credenciales y tokens.","Aplicar segmentacion east-west.","Restringir destinos de conexion."],"verificacion":["Confirmar version parcheada.","Validar ausencia de conexiones internas anomalas post-parche.","Auditar accesos a servicios internos."]}}],"otras_amenazas":[]}
-```
 
 ---
 
@@ -687,12 +607,6 @@ CVE-2026-134624 es una falla SSRF (falsificación de solicitud del lado del serv
 3. 🟡 **Tuning de detecciones:** alertar ante nuevas adiciones KEV; mantener reglas Sigma/YARA existentes.
 4. 🟡 **Mejoras de proceso:** documentar estado de remediación por CVE antes de deadlines 23/11 y 24/11.
 
-## 4. Resumen ejecutivo
-
-- CISA no añadió nuevos CVEs al KEV el 22/11.
-- Se reporta por primera vez CVE-2026-124194 (Outlook spoofing, CVSS 6.5, KEV, deadline 24/11) con explotación activa y fuga de hash NTLMv2.
-- La prioridad sigue siendo cerrar los CVEs con deadline federal 23/11.
-- Vigilancia continua de Shadowserver y VulnCheck KEV para nuevos indicadores.
 
 ## 5. Hallazgos
 
@@ -725,22 +639,6 @@ CVE-2026-124194 es una falla en Microsoft Outlook que no avisa al usuario antes 
 - CVE-2025-42884 (SAP NetWeaver): sin cambios, deadline 23/11.
 - CVE-2026-19868 (SonicWall): sin cambios.
 
-## 7. Cobertura y limitaciones
-- Fuentes consultadas: CISA KEV, NVD, securityonline.info, Microsoft MSRC. No se encontraron nuevas adiciones KEV el 22/11.
-- Datos de EPSS e IOCs parciales (Microsoft no publicó IOCs para CVE-2026-124194).
-- Posibles CVEs no incluidos si no aparecieron en fuentes priorizadas.
-
-```json
-{"fecha":"2026-11-22","cves":[{"id":"CVE-2026-124194","producto":"Microsoft Outlook / Microsoft 365 Apps","cvss":6.5,"severidad":"Media","mitre":{"id":"T1187","nombre":"Forced Authentication"},"explotacion":"KEV","parche":"Instalar updates de noviembre 2026 de Office (builds 16.0.14334.21048 / 16.0.17932.21140)","runbook":"1) Verificar versión de Office instalada. 2) Aplicar parche. 3) Bloquear SMB/NTLM saliente. 4) Revisar logs de conexiones SMB anómalas.","epss":0.019,"iocs":[],"sigma":"Detección de conexiones SMB/NTLM salientes inusuales desde procesos de Outlook","playbook":{"triage":["Verificar versión de Office","Confirmar si el usuario abrió archivos de mensaje inesperados","Buscar conexiones SMB salientes"],"contencion":["Aplicar parche","Bloquear SMB/NTLM saliente","Aislar endpoints sospechosos"],"verificacion":["Confirmar build de Office","Revisar logs de firewall/proxy","Validar que no haya hashes NTLM filtrados"]}}],"otras_amenazas":[]}
-```
-
-# 📡 Informe CTI Diario - 2026-11-21
-
-**Fecha del informe:** 22/11/2026  **Cobertura:** novedades del sábado 21 de noviembre de 2026 (America/Santiago)
-**Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-**Leyenda de severidad:** 🔴 Crítica (9-10) · 🟠 Alta (7-8.9) · 🟡 Media (4-6.9) · 🟢 Baja (<4).
-
-> ℹ️ **Resumen en 30 segundos:** CISA no añadió nuevos CVEs al KEV el 21/11. Sin hallazgos críticos nuevos ni PoC publicados ese día. La prioridad sigue siendo cerrar los CVEs del 18/11 con deadline federal 23/11 (Synology DSM, LiteLLM, Apache Axis, REDCap, NGINX) y los del 20/11 (vCenter, Roller, Expressway, SAP, SonicWall).
 
 ## 1. Turno de vigilancia — qué atender primero
 
@@ -777,12 +675,6 @@ CVE-2026-124194 es una falla en Microsoft Outlook que no avisa al usuario antes 
 3. 🟢 **Tuning de detecciones:** mantener reglas Sigma/YARA existentes; alertar ante nuevas adiciones KEV.
 4. 🟢 **Mejoras de proceso:** documentar estado de remediación por CVE antes del deadline 23/11.
 
-## 4. Resumen ejecutivo
-
-- CISA no añadió nuevos CVEs al KEV el 21/11.
-- No se detectaron PoC públicos nuevos ni explotación confirmada nueva ese día.
-- La prioridad sigue siendo cerrar los CVEs del 18/11 y 20/11 con deadline federal 23/11.
-- Vigilancia continua de Shadowserver y VulnCheck KEV para nuevas señales.
 
 ## 5. Contexto de seguimiento
 
@@ -794,15 +686,6 @@ CVE-2026-124194 es una falla en Microsoft Outlook que no avisa al usuario antes 
 - CVE-2025-42884 (SAP NetWeaver EP) — KEV desde 20/11, deadline 23/11. Sin cambios.
 - CVE-2026-19868 (SonicWall SonicOS) — KEV desde 06/11. Sin cambios.
 
-## 6. Cobertura y limitaciones
-
-- Fuentes consultadas: CISA KEV, NVD, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-- No se encontraron nuevas adiciones KEV el 21/11.
-- Algunos CVEs recientes pueden no tener EPSS disponible aún.
-
-```json
-{"fecha":"2026-11-21","cves":[],"otras_amenazas":[]}
-```
 
 ---
 
@@ -865,13 +748,6 @@ Informe CTI Diario — 2026-11-20
 
 ---
 
-## 4. Resumen ejecutivo
-
-- **4 nuevos CVEs en KEV el 20/11:** VMware vCenter (CVE-2026-59310, 9.8, directory traversal en Syslog), Apache Roller (CVE-2026-129448, 9.8, deserialización XML-RPC pre-auth), Cisco Expressway (CVE-2026-76466, 9.8, creds hard-coded), SAP NetWeaver EP (CVE-2025-42884, 6.5, SQL injection). Deadline federal 23/11.
-- **vCenter bajo ataque activo:** actor China-nexus desplegando ransomware mediante CVE-2026-59310. Parche disponible desde agosto 2026 pero muchos sistemas siguen sin actualizar.
-- **Apache Roller con RCE pre-auth:** deserialización de vendor extension types en XML-RPC antes de autenticación. Afecta versiones 4.0.0-6.1.4. Fix en 6.1.6.
-- **Cisco Expressway RCE como root:** credenciales hard-coded en database service de clustered devices. Sin workaround; solo parche X15.5.20.
-- **SonicWall SonicOS sigue en KEV:** CVE-2026-19868 (bypass SAML MFA en SSLVPN). Explotación activa desde 06/11. Actualizar a 7.3.4-7013/8.2.3-8015.
 
 ---
 
@@ -980,18 +856,6 @@ Informe CTI Diario — 2026-11-20
 
 ---
 
-## 7. Cobertura y limitaciones
-
-- CISA añadió 4 CVEs al KEV el 20/11 (CVE-2026-59310, CVE-2026-129448, CVE-2026-76466, CVE-2025-42884) con deadline federal 23/11.
-- CVE-2026-19868 (SonicWall SonicOS) sigue en KEV desde 06/11; incluido por explotación activa continua.
-- EPSS no disponible para los CVEs del 20/11 en las fuentes consultadas.
-- Cobertura centrada en KEV y CVEs críticos con PoC público. No se detectaron otras adiciones oficiales al KEV el 20/11.
-- CISA no publicó IOCs para los 4 CVEs añadidos al KEV el 20/11.
-- Nota: la entrada del 19/11 no se encontró en el documento; puede haberse omitido en una corrida anterior. Se recomienda verificar.
-
-```json
-{"fecha":"2026-11-20","cves":[{"id":"CVE-2026-59310","producto":"VMware vCenter Server","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar vCenter a 9.1.1.0200 / 9.0.2.0200 / 8.0 U3m / 5.2.5.","runbook":"1) Inventariar instancias vCenter. 2) Parchear a version fija. 3) Revisar logs de Syslog service. 4) Buscar actividad de ransomware en VMs/ESXi.","epss":null,"iocs":["archivos cifrados en VMs/ESXi","procesos inusuales en ESXi","actividad anomala en Syslog service"],"sigma":"Regla Sigma: deteccion de patrones de acceso a archivos anormal en Syslog service de vCenter indicativos de directory traversal.","playbook":{"triage":["Verificar version vCenter instalada.","Revisar logs de Syslog service.","Buscar archivos cifrados o procesos inusuales en ESXi hosts."],"contencion":["Aislar vCenter de la red si se sospecha compromiso.","Deshabilitar acceso remoto innecesario.","Verificar integridad de backups de VMs."],"verificacion":["Confirmar version vCenter parcheada.","Validar ausencia de actividad anomala post-parche.","Auditar VMs y ESXi hosts."]}},{"id":"CVE-2026-129448","producto":"Apache Roller","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a Apache Roller 6.1.6 o deshabilitar XML-RPC.","runbook":"1) Inventariar instancias Apache Roller 4.0.0-6.1.5. 2) Actualizar a 6.1.6 o deshabilitar XML-RPC. 3) Revisar logs de /xmlrpc. 4) Buscar procesos hijo inesperados de JVM.","epss":null,"iocs":["requests HTTP POST a /xmlrpc con vendor extension types","procesos hijo inesperados de JVM de Roller"],"sigma":"Regla Sigma: deteccion de requests HTTP POST a endpoint XML-RPC de Apache Roller con vendor extension types sospechosos.","playbook":{"triage":["Verificar version Roller instalada.","Revisar logs de acceso a /xmlrpc.","Buscar procesos hijo inesperados de la JVM."],"contencion":["Actualizar a 6.1.6 o deshabilitar XML-RPC.","Implementar WAF con firmas.","Segmentar el servidor Roller."],"verificacion":["Confirmar version parcheada.","Validar ausencia de actividad anomala post-parche.","Auditar logs de acceso."]}},{"id":"CVE-2026-76466","producto":"Cisco Expressway Series","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a X15.5.20. Sin workaround disponible.","runbook":"1) Inventariar clustered Expressway-C/E devices. 2) Actualizar a X15.5.20. 3) Revisar logs de database service. 4) Buscar RPC commands anomalos.","epss":null,"iocs":["RPC commands anomalos al database service","accesos no autorizados a Expressway-C/E","procesos hijo inesperados"],"sigma":"Regla Sigma: deteccion de RPC commands anomalos al database service de Expressway indicativos de explotacion.","playbook":{"triage":["Inventariar clustered Expressway-C/E devices.","Verificar version instalada.","Revisar logs de database service."],"contencion":["Actualizar a X15.5.20.","Restringir acceso de red al database service.","Segmentar dispositivos Expressway."],"verificacion":["Confirmar version parcheada.","Validar ausencia de RPC commands anomalos post-parche.","Auditar accesos."]}},{"id":"CVE-2025-42884","producto":"SAP NetWeaver Enterprise Portal","cvss":6.5,"severidad":"Media","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Aplicar SAP Note 3660969.","runbook":"1) Inventariar SAP NetWeaver Enterprise Portal. 2) Aplicar SAP Note 3660969. 3) Revisar logs de portal para SQL injection. 4) Buscar errores SQL anomalos.","epss":null,"iocs":["requests HTTP con parametros SQL sospechosos en portal","errores SQL en logs del portal"],"sigma":"Regla Sigma: deteccion de requests HTTP a SAP NetWeaver Enterprise Portal con parametros SQL sospechosos.","playbook":{"triage":["Verificar version SAP NetWeaver EP instalada.","Revisar logs de portal para SQL injection.","Buscar errores SQL anomalos."],"contencion":["Aplicar SAP Note 3660969.","Restringir acceso al portal.","Segmentar el servidor SAP."],"verificacion":["Confirmar nota SAP aplicada.","Validar ausencia de SQL injection post-parche.","Auditar datos del portal."]}},{"id":"CVE-2026-19868","producto":"SonicWall SonicOS SSLVPN","cvss":null,"severidad":"Alta","mitre":{"id":"T1078","nombre":"Valid Accounts"},"explotacion":"KEV","parche":"Actualizar a 7.3.4-7013 / 8.2.3-8015.","runbook":"1) Inventariar firewalls SonicWall con SSLVPN. 2) Actualizar a 7.3.4-7013 / 8.2.3-8015. 3) Revisar logs de auth SSLVPN. 4) Buscar bypass de MFA.","epss":null,"iocs":["autenticaciones SSLVPN exitosas sin MFA","accesos a VPN desde IPs no reconocidas"],"sigma":"Regla Sigma: deteccion de autenticaciones SSLVPN que evaden controles SAML MFA.","playbook":{"triage":["Inventariar firewalls SonicWall con SSLVPN.","Verificar version SonicOS.","Revisar logs de auth SSLVPN."],"contencion":["Actualizar a 7.3.4-7013 / 8.2.3-8015.","Deshabilitar SSLVPN si no se usa.","Forzar MFA en todos los metodos de auth."],"verificacion":["Confirmar version parcheada.","Validar que MFA se aplique en todos los metodos.","Auditar accesos VPN."]}}],"otras_amenazas":[]}
-```
 
 ---
 
@@ -1057,13 +921,6 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ---
 
-## 4. Resumen ejecutivo
-
-- **4 nuevos CVEs en KEV el 18/11:** Synology DSM (CVE-2024-10441, 9.8, ransomware C3RB3R), LiteLLM (CVE-2026-40217, RCE), Apache Axis 1.x (CVE-2026-90436, RCE unauth), REDCap (CVE-2026-90817, RCE unauth). Deadlines federales 21/11 y 02/12.
-- **NGINX crítico con PoC público:** CVE-2026-123007 (CVSS 9.2) y 4 CVEs hermanos afectan NGINX 1.9.5-1.31.8 con HTTP/2. PoC público en GitHub; explotación confirmada en cloud. Parche disponible (1.31.9/1.30.7).
-- **Ransomware activo contra Synology:** C3RB3R está desplegándose contra NAS Synology sin parchear con CVE-2024-10441 (parcheado desde dic 2024 pero muchos dispositivos siguen sin actualizar).
-- **Axis 1.x es EOL:** sin parche disponible; la única mitigación es eliminarlo del classpath. Afecta Confluence Data Center y N-able N-central.
-- **REDCap expone datos de investigación:** RCE unauth con hash de encuesta pública; afecta plataformas de captura de datos de investigación y clínicos.
 
 ---
 
@@ -1170,17 +1027,6 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ---
 
-## 7. Cobertura y limitaciones
-
-- CISA añadió 4 CVEs al KEV el 18/11 (CVE-2024-10441, CVE-2026-40217, CVE-2026-90436, CVE-2026-90817). NGINX no está en KEV aún.
-- NVD publicó CVEs de NGINX el 18/11 con PoC público; explotación confirmada en investigación pero no en KEV.
-- EPSS no disponible para los CVEs del 18/11 en las fuentes consultadas.
-- Cobertura centrada en KEV y CVEs críticos con PoC público. No se detectaron otras adiciones oficiales al KEV el 18/11.
-- CISA no publicó IOCs para los 4 CVEs añadidos al KEV el 18/11.
-
-```json
-{"fecha":"2026-11-18","cves":[{"id":"CVE-2024-10441","producto":"Synology DiskStation Manager (DSM)","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar DSM a version fija de la linea correspondiente (7.2.2-72806-1, 7.2.1-69057-6, 7.2-64570-4, 7.1.1-42962-7).","runbook":"1) Inventariar NAS Synology y version DSM. 2) Parchear a version fija. 3) Si no es posible, aislar del Internet. 4) Buscar indicadores de C3RB3R (.c3rb3r, ransom notes).","epss":null,"iocs":["archivos .c3rb3r","ransom note C3RB3R","procesos inusuales en NAS"],"sigma":"Regla Sigma: deteccion de creacion de archivos con extension .c3rb3r en Synology DSM.","playbook":{"triage":["Verificar version DSM instalada.","Buscar archivos .c3rb3r o ransom notes.","Revisar logs de acceso al NAS."],"contencion":["Aislar NAS de la red.","Deshabilitar acceso remoto.","Verificar integridad de backups offline."],"verificacion":["Confirmar version DSM parcheada.","Validar ausencia de archivos cifrados.","Restaurar desde backup limpio si es necesario."]}},"id":"CVE-2026-90817","producto":"Vanderbilt University REDCap","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a REDCap 16.0.49 / 17.3.10 / 17.4.4.","runbook":"1) Inventariar instancias REDCap >=13.3.0. 2) Actualizar a version fija. 3) Revisar logs de acceso a __passthru y Data Import. 4) Buscar procesos hijo inesperados del servidor web.","epss":null,"iocs":["requests HTTP anomalos a __passthru con file-path manipulado","procesos hijo inesperados del servidor web"],"sigma":"Regla Sigma: deteccion de requests HTTP a endpoint __passthru de REDCap con parametros de file-path sospechosos.","playbook":{"triage":["Verificar version REDCap instalada.","Revisar logs de acceso a __passthru y Data Import.","Buscar procesos hijo inesperados del servidor web."],"contencion":["Actualizar REDCap a version fija.","Restringir acceso a encuestas publicas si no son necesarias.","Segmentar el servidor REDCap."],"verificacion":["Confirmar version parcheada.","Validar ausencia de actividad anomala en logs post-parche."]}},"id":"CVE-2026-90436","producto":"Apache Axis 1.x","cvss":10.0,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Eliminar Axis 1.x del classpath (EOL, sin parche). N-able deshabilito Legacy API.","runbook":"1) Buscar JARs de org.apache.axis:axis en classpaths. 2) Eliminar o reemplazar Axis 1.x. 3) Revisar logs SOAP en Confluence/N-central. 4) Buscar procesos hijo inesperados de la JVM.","epss":null,"iocs":["requests SOAP con exceptionName sospechoso","procesos hijo inesperados de la JVM"],"sigma":"Regla Sigma: deteccion de requests SOAP con elemento exceptionName hacia Axis 1.x.","playbook":{"triage":["Buscar JARs de org.apache.axis:axis en classpaths.","Revisar logs de acceso SOAP en Confluence/N-central.","Buscar procesos hijo inesperados de la JVM."],"contencion":["Eliminar Axis 1.x del classpath.","Deshabilitar Legacy API en N-central.","Segmentar servidores afectados."],"verificacion":["Confirmar ausencia de JARs de Axis 1.x.","Validar que no haya actividad SOAP anomala post-mitigacion."]}},"id":"CVE-2026-40217","producto":"BerriAI LiteLLM","cvss":8.8,"severidad":"Alta","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar LiteLLM a version posterior a 2026-04-08; restringir /guardrails/test_custom_code.","runbook":"1) Inventariar instancias LiteLLM. 2) Actualizar a version posterior a 2026-04-08. 3) Restringir acceso a /guardrails/test_custom_code. 4) Revisar logs de acceso al endpoint.","epss":null,"iocs":["requests POST a /guardrails/test_custom_code","actividad anomala en contenedor LiteLLM","procesos hijo inesperados"],"sigma":"Regla Sigma: deteccion de requests POST a endpoint /guardrails/test_custom_code en LiteLLM.","playbook":{"triage":["Verificar version LiteLLM.","Revisar logs de acceso a /guardrails/test_custom_code.","Buscar procesos hijo inesperados en el contenedor."],"contencion":["Actualizar LiteLLM.","Restringir endpoint.","Rotar claves de API de LLM si se sospecha compromiso."],"verificacion":["Confirmar version parcheada.","Validar ausencia de actividad anomala post-parche.","Auditar claves de API."]}},"id":"CVE-2026-123007","producto":"NGINX (HTTP/2)","cvss":9.2,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"PoC","parche":"Actualizar a NGINX 1.31.9 (mainline) o 1.30.7 (stable); mitigacion temporal: deshabilitar HTTP/2.","runbook":"1) Inventariar servidores NGINX con HTTP/2 habilitado. 2) Verificar version instalada. 3) Parchear o deshabilitar HTTP/2. 4) Implementar IPS con firmas CVE-2026-123007.","epss":null,"iocs":["trafico HTTP/2 con volumen anomalo de control frames (WINDOW_UPDATE, RST_STREAM)","conexiones HTTP/2 de larga duracion con alto volumen de datos"],"sigma":"Regla Sigma: deteccion de trafico HTTP/2 con alto volumen de control frames indicativo de intento de explotacion CVE-2026-123007.","playbook":{"triage":["Inventariar servidores NGINX con HTTP/2 habilitado.","Verificar version instalada.","Revisar logs de acceso HTTP/2."],"contencion":["Parchear a 1.31.9/1.30.7.","Deshabilitar HTTP/2 como mitigacion temporal.","Implementar IPS con firmas CVE-2026-123007."],"verificacion":["Confirmar version parcheada.","Validar que HTTP/2 este deshabilitado si no se parcheo.","Monitorear trafico HTTP/2 post-mitigacion."]}}],"otras_amenazas":[{"nombre":"C3RB3R","tipo":"ransomware","resumen":"Ransomware desplegandose contra NAS Synology sin parchear con CVE-2024-10441."},{"nombre":"nginx2root","tipo":"campana","resumen":"5 CVEs de NGINX con PoC publico y explotacion confirmada en cloud (AWS, GCP, Azure)."}]}
-```
 
 ---
 
@@ -1224,13 +1070,6 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ---
 
-## 4. Resumen ejecutivo
-
-- **Nuevo KEV el 17/11:** CVE-2026-115731 (Perforce Puppet Enterprise, deserialización de datos no confiables, CVSS 4.0 9.4). Explotación confirmada por CISA; deadline federal 01/12/2026.
-- **Parche disponible desde el 03/11:** PE 2026.0.1 / 2025.12.1 / 2023.8.13 y Puppet Core 9.1.3 / 8.22.2. Requiere reinicio del Puppet Server.
-- **Riesgo principal:** un cliente con certificado firmado por la CA puede enviar un reporte manipulado y ejecutar código en el Puppet Server; con autosigning abierto, la barrera de entrada cae a casi cero.
-- **CVE hermano CVE-2026-115732** (bypass de autorización, CVSS ~9.0) se corrige en las mismas versiones; parchear una corrige ambas.
-- **Check Point Gaia y UnrealIRCd:** deadline del 16/11 cumplido; verificar que no queden sistemas sin parchear.
 
 ---
 
@@ -1273,25 +1112,6 @@ cd "F:\Repositorios\CyberThreatIntelligence" && ls -la
 
 ---
 
-## 7. Cobertura y limitaciones
-
-- CISA añadió un único CVE al KEV el 17/11 (CVE-2026-115731). No se detectaron otras adiciones oficiales.
-- NVD sin novedades críticas adicionales publicadas el 17/11; cobertura centrada en el KEV y seguimiento de hallazgos previos.
-- EPSS y estados de explotación corresponden a las fuentes citadas a la fecha de consulta (18/11/2026). CISA no publicó IOCs para CVE-2026-115731.
-
-```json
-{"fecha":"2026-11-17","cves":[{"id":"CVE-2026-115731","producto":"Perforce Puppet Enterprise (Puppet Server)","cvss":9.4,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a PE 2026.0.1 / 2025.12.1 / 2023.8.13 o Puppet Core 9.1.3 / 8.22.2 y reiniciar Puppet Server.","runbook":"1) Inventariar servidores Puppet y version instalada. 2) Parchear a la version fija de la linea correspondiente. 3) Reiniciar Puppet Server. 4) Revisar autosigning y certificados firmados; revocar los no reconocidos.","epss":null,"iocs":[],"sigma":"Regla Sigma: deteccion de submissions de reportes Puppet anormales hacia el Puppet Server desde hosts no reconocidos.","playbook":{"triage":["Verificar version instalada de Puppet Server.","Revisar configuracion de autosigning."],"contencion":["Deshabilitar o restringir autosigning.","Segmentar el Puppet Server de la red."],"verificacion":["Confirmar version parcheada tras reinicio.","Validar ausencia de certificados no reconocidos y de actividad anomala desde el 03/11."]}}],"otras_amenazas":[]}
-```
-ENTRYEOF
-echo done
-
-# 📋 Informe CTI Diario — 2026-11-16
-
-**Fecha del informe:** 17/11/2026  **Cobertura:** novedades del domingo 16 de noviembre de 2026 (America/Santiago)
-**Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
-**Leyenda de severidad:** 🔴 Crítica (9-10) · 🟠 Alta (7-8.9) · 🟡 Media (4-6.9) · 🟢 Baja (<4).
-
-> 💡 **Resumen en 30 segundos:** Sin nuevas adiciones oficiales al KEV el 16/11 (última: 13/11). Hoy venció la fecha federal para Check Point Gaia y UnrealIRCd: verificar parcheo antes de cerrar el turno. NVD publicó ~200 CVEs en 30 h, 32 de score ≥8.5; destacan Dassault 3DEXPERIENCE (CVSS 10), D-Link DSL-6740C (10, creds hard-coded, PoC público), DrayTek Vigor2960 (9.9, fix 1.5.1.7), ConnectWise ScreenConnect (9.9, marcado KEV por terceros) y Apache Axis 1.x/N-able (9.8, explotado). Prioridad: confirmar que Gaia/UnrealIRCd quedaron parcheados; si no, asumir compromiso y cazar IOCs.
 
 ---
 
@@ -1331,13 +1151,6 @@ echo done
 
 ---
 
-## 3. Resumen ejecutivo
-
-- **Deadline federal 16/11 para Check Point Gaia y UnrealIRCd:** verificar hoy que ambos quedaron parcheados; si no, asumir compromiso y cazar IOCs.
-- **KEV sin cambios oficiales el 16/11:** catálogo estable en 2026.11.13. Reportes de terceros marcan ConnectWise ScreenConnect (CVE-2026-84869) y Barracuda (CVE-2026-111560) como KEV con fecha 16/11; verificar en CISA.
-- **NVD publicó ~200 CVEs en 30 h:** 32 de score ≥8.5. Destacan Dassault 3DEXPERIENCE (10.0, deserialización), D-Link DSL-6740C (10.0, creds hard-coded, PoC público) y DrayTek Vigor2960 (9.9, heap overflow, PoC público).
-- **Explotación confirmada:** Apache Axis 1.x / N-able N-central (CVE-2026-90436, 9.8) con fix en HF3; ConnectWise ScreenConnect (9.9) marcado KEV por terceros.
-- **Dispositivos EOL críticos:** D-Link DSL-6740C sin parche confirmado; planificar reemplazo o segmentación urgente.
 
 ---
 
@@ -1408,15 +1221,6 @@ echo done
 
 ---
 
-## 6. Cobertura y limitaciones
-
-- No se detectaron nuevas adiciones oficiales al KEV el 16/11; cobertura centrada en NVD (~200 CVEs en 30 h) y seguimiento de hallazgos previos.
-- ScreenConnect (CVE-2026-84869) y Barracuda (CVE-2026-111560) figuran como KEV solo en fuentes de terceros (Tuskira); verificar en catálogo CISA.
-- EPSS y estados de explotación corresponden a las fuentes citadas a la fecha de consulta (17/11/2026).
-
-```json
-{"fecha":"2026-11-16","cves":[{"id":"CVE-2026-93664","producto":"Dassault Systemes 3DEXPERIENCE Station Launcher App","cvss":10.0,"severidad":"Critica","mitre":null,"explotacion":"sin explotacion confirmada","parche":"Sin version parcheada confirmada; consultar al fabricante.","runbook":"1) Identificar instancias 3DEXPERIENCE con Station Launcher. 2) Consultar al fabricante version y fix. 3) Restringir acceso al launcher. 4) Monitorear deserializacion anormal.","epss":null,"iocs":[],"sigma":"Regla Sigma: deteccion de deserializacion Java anormal en Station Launcher.","playbook":{"triage":["Verificar version instalada.","Revisar logs de deserializacion."],"contencion":["Restringir acceso al launcher.","Segmentar la plataforma."],"verificacion":["Confirmar version parcheada.","Validar ausencia de actividad anomala."]}},{"id":"CVE-2026-129444","producto":"D-Link DSL-6740C","cvss":10.0,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"PoC","parche":"Producto EOL; sin parche confirmado; aislar FTP o reemplazar.","runbook":"1) Inventariar dispositivos DSL-6740C expuestos. 2) Bloquear FTP (puerto 21) en perimetro. 3) Planificar reemplazo. 4) Monitorear trafico FTP.","epss":null,"iocs":[],"sigma":"Regla Sigma: deteccion de conexiones FTP a dispositivos D-Link DSL-6740C.","playbook":{"triage":["Identificar dispositivos expuestos.","Verificar firmware 20131126."],"contencion":["Bloquear FTP en firewall.","Aislar del Internet."],"verificacion":["Confirmar ausencia de trafico FTP externo.","Documentar plan de reemplazo."]}},{"id":"CVE-2026-129449","producto":"DrayTek Vigor2960","cvss":9.9,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"PoC","parche":"Actualizar a 1.5.1.7.","runbook":"1) Identificar instancias Vigor2960. 2) Actualizar a 1.5.1.7. 3) Monitorear requests a mainfunction.cgi. 4) Revisar logs de check_file_exist.","epss":null,"iocs":[],"sigma":"Regla Sigma: deteccion de requests HTTP a mainfunction.cgi con check_file_exist en DrayTek.","playbook":{"triage":["Verificar version instalada.","Revisar logs HTTP."],"contencion":["Aplicar parche 1.5.1.7.","Bloquear acceso externo a CGI."],"verificacion":["Confirmar version >= 1.5.1.7.","Validar ausencia de requests sospechosos."]}},{"id":"CVE-2026-84869","producto":"ConnectWise ScreenConnect","cvss":9.9,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV (reportado por terceros)","parche":"Aplicar version parcheada del fabricante.","runbook":"1) Inventariar servidores ScreenConnect. 2) Aplicar parche. 3) Revisar sesiones remotas y cuentas admin. 4) Monitorear accesos anormales.","epss":null,"iocs":[],"sigma":"Regla Sigma: deteccion de sesiones remotas anormales en ScreenConnect.","playbook":{"triage":["Verificar version del servidor.","Revisar cuentas admin."],"contencion":["Aplicar parche.","Restringir a segmentos confiables."],"verificacion":["Confirmar version parcheada.","Validar ausencia de sesiones no autorizadas."]}},{"id":"CVE-2026-90436","producto":"Apache Axis 1.x / N-able N-central","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"explotada en la calle","parche":"Aplicar HF3 (2026.4.1.39) y actualizar agentes/probes.","runbook":"1) Identificar instancias N-central. 2) Aplicar HF3. 3) Actualizar agentes y probes. 4) Deshabilitar Legacy API.","epss":null,"iocs":[],"sigma":"Regla Sigma: deteccion de uso de Legacy API en N-able N-central.","playbook":{"triage":["Verificar version de N-central.","Revisar uso de Legacy API."],"contencion":["Aplicar HF3.","Deshabilitar Legacy API."],"verificacion":["Confirmar HF3 aplicado.","Validar ausencia de explotacion."]}},{"id":"CVE-2026-8760","producto":"Plugin WordPress OTP","cvss":9.8,"severidad":"Critica","mitre":null,"explotacion":"sin explotacion confirmada","parche":"Actualizar o desactivar el plugin.","runbook":"1) Inventariar sitios WordPress con el plugin OTP. 2) Actualizar o desactivar. 3) Revisar cuentas creadas recientemente. 4) Auditar logs de autenticacion.","epss":null,"iocs":[],"sigma":"Regla Sigma: deteccion de bypass de autenticacion OTP en WordPress.","playbook":{"triage":["Identificar sitios afectados.","Verificar version del plugin."],"contencion":["Actualizar o desactivar.","Revisar cuentas admin."],"verificacion":["Confirmar version parcheada.","Validar ausencia de cuentas no autorizadas."]}}],"otras_amenazas":[{"nombre":"Check Point Gaia / UnrealIRCd (deadline federal 16/11)","tipo":"campana","resumen":"Vencimiento federal cumplido el 16/11; verificar parcheo y asumir compromiso si no parcheado."}]}
-```
 
 ---
 
@@ -1461,13 +1265,6 @@ echo done
 
 ---
 
-## 3. Resumen ejecutivo
-
-- **KEV sin cambios el 15/11:** no se detectaron nuevas adiciones; catálogo estable en versión 2026.11.13. Check Point Gaia y UnrealIRCd siguen siendo prioridad 1 con vencimiento 16/11.
-- **NVD publicó 112 CVEs el 15/11:** 15 críticos y 39 altos, ninguno en KEV. Destacan RCEs sin autenticación en Windows (LDAP, Schannel, CredSSP, IIS, MSMQ) y dispositivos de borde EOL (D-Link, DrayTek).
-- **Windows Patch Tuesday reciente:** CVE-2026-119958 (LDAP, 9.8, EPSS 1.3%) es el más urgente por exposición de controladores de dominio; Schannel/CredSSP/IIS/MSMQ (8.1) en ciclo normal.
-- **Dispositivos EOL críticos:** D-Link DIR-600L/DSL-6740C y DrayTek Vigor2960 con CVEs 9.9-10.0 sin parche confirmado; planificar reemplazo o segmentación.
-- **WordPress:** múltiples plugins con RCE/object injection críticos; inventario y parcheo rutinario.
 
 ---
 
@@ -1521,23 +1318,6 @@ echo done
 
 ---
 
-## 6. Cobertura y limitaciones
-
-- No se detectaron nuevas adiciones al KEV el 15/11; cobertura centrada en NVD (112 CVEs publicados) y seguimiento de hallazgos previos.
-- EPSS y estados de explotación corresponden a las fuentes citadas a la fecha de consulta (16/11/2026).
-- No se analizaron individualmente los 39 CVEs de severidad alta de WordPress/XSS; se agruparon como rutinarios.
-
-```json
-{"fecha":"2026-11-15","cves":[{"id":"CVE-2026-119958","producto":"Windows LDAP","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"sin explotacion confirmada","parche":"Parche de noviembre (Patch Tuesday); actualizar DCs.","runbook":"1) Identificar controladores de dominio. 2) Aplicar parche de noviembre. 3) Mantener LDAP/LDAPS fuera de Internet. 4) Monitorear trafico LDAP anormal.","epss":0.013,"iocs":[],"sigma":"Regla Sigma: deteccion de trafico LDAP inusual hacia DCs desde segmentos no confiables.","playbook":{"triage":["Verificar version del DC y estado del parche.","Revisar logs de eventos LDAP (4662, 5136)."],"contencion":["Aislar DCs de segmentos no confiables.","Bloquear LDAP/LDAPS en firewall perimetral."],"verificacion":["Confirmar build >= version parcheada.","Validar ausencia de conexiones LDAP externas."]}},{"id":"CVE-2026-129353","producto":"D-Link DIR-600L","cvss":10.0,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"sin explotacion confirmada","parche":"Producto EOL; sin parche confirmado; planificar reemplazo o segmentacion.","runbook":"1) Inventariar dispositivos DIR-600L expuestos. 2) Segmentar o retirar de Internet. 3) Planificar reemplazo. 4) Monitorear trafico hacia el dispositivo.","epss":0.018,"iocs":[],"sigma":"Regla Sigma: deteccion de requests HTTP a /authentication.cgi o /HNAP en dispositivos D-Link.","playbook":{"triage":["Identificar dispositivos DIR-600L en inventario.","Verificar exposicion a Internet."],"contencion":["Desconectar de Internet o segmentar.","Bloquear puertos de gestion."],"verificacion":["Confirmar ausencia de trafico hacia el dispositivo desde externos.","Documentar plan de reemplazo."]}},{"id":"CVE-2026-129449","producto":"DrayTek Vigor2960","cvss":9.9,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"sin explotacion confirmada","parche":"Actualizar firmware segun aviso del fabricante.","runbook":"1) Inventariar Vigor2960. 2) Actualizar firmware. 3) Restringir acceso a mainfunction.cgi. 4) Revisar logs de acceso.","epss":null,"iocs":[],"sigma":"Regla Sigma: deteccion de requests a mainfunction.cgi con parametros de command injection o path traversal.","playbook":{"triage":["Identificar instancias Vigor2960 expuestas.","Revisar version de firmware."],"contencion":["Restringir acceso a la interfaz de gestion.","Aplicar firmware actualizado."],"verificacion":["Confirmar version de firmware actualizada.","Validar ausencia de requests maliciosos en logs."]}},{"id":"CVE-2026-123039","producto":"Check Point Gaia OS (DynamicCLI)","cvss":7.8,"severidad":"Alta","mitre":{"id":"T1068","nombre":"Exploitation for Privilege Escalation"},"explotacion":"KEV","parche":"Jumbo Hotfix R82.20 Take 14+, R82.10 Take 52+, R82 Take 132+, R81.20 Take 174+; verificar /tmp/dynamic_socket en 0660.","runbook":"1) Inventariar gateways Gaia y take del Jumbo. 2) Parchear o detener dynamic_server. 3) Cazar comandos en /var/log/dynamicCli.log sin wrapper Clish. 4) Buscar webshells TSGA/TSProxy y wiper destroy_v6 en ESXi.","epss":0.3,"iocs":["/tmp/dynamic_socket","130.94.19.204","webshell TSGA","webshell TSProxy","destroy_v6","DREAM_ANNEXATION.txt"],"sigma":"Regla YARA: deteccion de webshells PHP TSGA/TSProxy en plantillas de login del portal Check Point.","playbook":{"triage":["Verificar version y take del Jumbo en cada gateway.","Revisar /tmp/dynamic_socket permisos (debe ser 0660).","Buscar webshells en plantillas de login."],"contencion":["Aplicar Jumbo Hotfix o detener dynamic_server.","Bloquear conexiones desde 130.94.19.204.","Aislar gateways sospechosos."],"verificacion":["Confirmar socket en 0660.","Validar ausencia de comandos sin wrapper Clish en dynamicCli.log.","Verificar no haya movimiento SSH a ESXi ni wiper destroy_v6."]}}],"otras_amenazas":[{"nombre":"wfx-loot","tipo":"campana","resumen":"Campana dirigida a repositorios GitHub reportada el 15/11."}]}
-```
-
-# ️ Informe CTI Diario — 2026-11-14
-
-**Fecha del informe:** 15/11/2026  **Cobertura:** novedades del sábado 14 de noviembre de 2026 (America/Santiago)
-**Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs y fabricantes oficiales.
-**Leyenda de severidad:** 🔴 Crítica (9-10) · 🟠 Alta (7-8.9) · 🟡 Media (4-6.9) · 🟢 Baja (<4).
-
-> ⚡ **Resumen en 30 segundos:** 5 CVEs criticos nuevos el 14/11, ninguno en KEV. Prioridad real sigue siendo Check Point Gaia + UnrealIRCd (vencimiento 16/11). Accion inmediata: parchear antes del 16/11.
 
 ---
 
@@ -1562,12 +1342,6 @@ echo done
 
 ---
 
-## 3. Resumen ejecutivo
-
-- **KEV sin cambios el 14/11**: no se detectó explotación confirmada nueva ese día.
-- **CVEs ya informados (Check Point Gaia, UnrealIRCd, PHP2Shell, Outlook CVE-2026-124194) siguen siendo prioridad 1**: sin cambios en el estado de explotación.
-- **NVD publicó ~20 CVEs nuevos el 14/11**, todos sin confirmación de explotación masiva. Los más relevantes por severidad: TRENDnet TEW-657BRM (EOL, out-of-bounds write remoto), Shipo WordPress (bypass de autenticación), Dokploy (inyección de comandos OS como root), Fluent Forms (arbitrary file write → RCE) y AutomatorWP Pro (bypass de autorización → takeover de cuenta).
-- **Vigilancia ICS pendiente**: los avisos CISA ICSA-26-316-01/02/03 siguen sin análisis detallado; se mantienen en cola.
 
 ---
 
@@ -1593,23 +1367,6 @@ echo done
 
 ---
 
-## 6. Cobertura y limitaciones
-
-- No se detectaron nuevas adiciones al KEV ni alertas CISA el 14/11; la cobertura se centró en NVD (publicaciones del día) y seguimiento de hallazgos previos.
-- EPSS y estados de explotación corresponden a las fuentes citadas a la fecha de consulta (15/11/2026).
-
-```json
-{"fecha":"2026-11-14","cves":[{"id":"CVE-2026-129351","producto":"TRENDnet TEW-657BRM (mini_httpd)","cvss":9.8,"severidad":"Critica","mitre":null,"explotacion":"sin explotacion confirmada","parche":"Producto EOL; fabricante no confirma la vulnerabilidad; planificar reemplazo.","runbook":"1) Identificar dispositivos TEW-657BRM expuestos. 2) Aislar de Internet. 3) Planificar reemplazo por falta de soporte. 4) Monitorear trafico anormal hacia el dispositivo."},{"id":"CVE-2026-19907","producto":"Plugin WordPress Shipo","cvss":9.8,"severidad":"Critica","mitre":null,"explotacion":"sin explotacion confirmada","parche":"Actualizar o desactivar el plugin; revisar configuracion de cookies de autenticacion.","runbook":"1) Inventariar sitios WordPress con el plugin Shipo. 2) Actualizar o desactivar. 3) Revisar cuentas de administrador creadas recientemente. 4) Auditar logs REST API."},{"id":"CVE-2026-129433","producto":"Dokploy","cvss":9.8,"severidad":"Critica","mitre":null,"explotacion":"sin explotacion confirmada","parche":"Actualizar Dokploy segun aviso del fabricante.","runbook":"1) Identificar instancias Dokploy. 2) Parchear. 3) Revisar operaciones de backup y nombres de servicio. 4) Auditar comandos ejecutados como root."},{"id":"CVE-2026-120522","producto":"Plugin WordPress Fluent Forms (cloud storage)","cvss":9.8,"severidad":"Critica","mitre":null,"explotacion":"sin explotacion confirmada","parche":"Actualizar el plugin o desactivar la integracion de almacenamiento en la nube.","runbook":"1) Inventariar sitios con Fluent Forms. 2) Actualizar o desactivar. 3) Buscar archivos PHP subidos en directorios web. 4) Revisar endpoints REST expuestos."},{"id":"CVE-2026-126173","producto":"Plugin WordPress AutomatorWP Pro (webhook addon)","cvss":9.8,"severidad":"Critica","mitre":null,"explotacion":"sin explotacion confirmada","parche":"Actualizar el plugin; revisar configuracion de webhooks.","runbook":"1) Inventariar sitios con AutomatorWP Pro. 2) Actualizar. 3) Revisar configuraciones de webhooks. 4) Auditar resets de contrasena recientes."}],"otras_amenazas":[]}
-```
-
-
-# ️ Informe CTI Diario — 2026-11-13
-
-**Fecha del informe:** 14/11/2026  **Cobertura:** novedades del viernes 13 de noviembre de 2026 (America/Santiago)
-**Fuentes:** CISA (KEV/Alertas), NIST NVD, fabricantes oficiales (UnrealIRCd, Check Point), CERT locales (CCB Bélgica), investigación de proveedores.
-**Leyenda de severidad:** 🔴 Crítica (9-10) · 🟠 Alta (7-8.9) · 🟡 Media (4-6.9) · 🟢 Baja (<4).
-
-> ⚡ **Resumen en 30 segundos:** CISA anadio 2 CVEs al KEV el 13/11 (UnrealIRCd + Check Point Gaia), vencimiento 16/11. Cadena de ataque Check Point activa con wiper destructivo en victimas israelies. Parchear antes del 16/11.
 
 ---
 
@@ -1637,12 +1394,6 @@ echo done
 
 ---
 
-## 3. Resumen ejecutivo
-
-- **CISA añadió dos vulnerabilidades explotadas activamente al catálogo KEV el 13/11**: CVE-2026-114713 (UnrealIRCd, inyección de comandos servidor-a-servidor) y CVE-2026-123039 (Check Point Gaia OS, escalada de privilegios a root).
-- **Cadena de ataque Check Point**: PHP2Shell (CVE-2026-109618/109619) sobre portal Mobile Access → shell como cuenta del portal → root vía DynamicCLI → persistencia con webshells PHP y backdoor TSGA (con proxy TSProxy). En víctimas israelíes hubo actividad destructiva: movimiento por SSH a VMware ESXi y ejecución del wiper `destroy_v6` con notas `DREAM_ANNEXATION.txt`.
-- **Novedades sin explotación confirmada el 13/11**: XWEB EVO (3 CVEs pre-autenticación), Dell PowerStore, plugins WordPress Chatterbug Forms y ELEX HelpDesk.
-- **Seguimiento**: CVE-2026-124194 (Outlook, NTLMv2 leak) y PHP2Shell contra interfaces de gestión PAN-OS.
 
 ---
 
@@ -1695,11 +1446,3 @@ echo done
 
 ---
 
-## 7. Cobertura y limitaciones
-
-- Se priorizaron CISA/KEV, NVD, fabricantes y CERT; no se revisaron todos los avisos ICS publicados el 13/11 (CISA ICSA-26-316-03, 12/11, pendiente de análisis detallado).
-- EPSS y contadores de explotación corresponden a las fuentes citadas a la fecha de consulta.
-
-```json
-{"fecha":"2026-11-13","cves":[{"id":"CVE-2026-114713","producto":"UnrealIRCd 6.0.0-6.2.7 (modulo labeled-response)","cvss":8.6,"severidad":"Alta","mitre":null,"explotacion":"KEV","parche":"Actualizar a 6.2.7.1 o hot-patch bundle-20261107 sin reinicio; en v5 deshabilitar labeled-response y migrar a v6.","runbook":"1) Inventariar servidores IRC y version. 2) Aplicar regla spamfilter oficial que bloquea etiquetas invalidas. 3) Parchear o actualizar y reiniciar. 4) Revisar comandos ejecutados con autoridad de IRCOp en logs."},{"id":"CVE-2026-123039","producto":"Check Point Gaia OS (DynamicCLI)","cvss":7.8,"severidad":"Alta","mitre":null,"explotacion":"KEV","parche":"Jumbo Hotfix R82.20 Take 14+, R82.10 Take 52+, R82 Take 132+, R81.20 Take 174+; verificar /tmp/dynamic_socket en 0660.","runbook":"1) Inventariar gateways Gaia y take del Jumbo. 2) Parchear o detener dynamic_server. 3) Cazar comandos en /var/log/dynamicCli.log sin wrapper Clish. 4) Buscar webshells TSGA/TSProxy y wiper destroy_v6 en ESXi."},{"id":"CVE-2026-124002","producto":"XWEB EVO 5.2.3-5.7.0","cvss":9.3,"severidad":"Critica","mitre":null,"explotacion":"sin explotacion confirmada","parche":"Actualizar segun aviso del fabricante.","runbook":"1) Identificar instancias expuestas. 2) Parchear. 3) Restringir acceso a la interfaz."},{"id":"CVE-2026-124010","producto":"XWEB EVO < 5.6.2","cvss":9.3,"severidad":"Critica","mitre":null,"explotacion":"sin explotacion confirmada","parche":"Actualizar segun aviso del fabricante.","runbook":"1) Identificar instancias expuestas. 2) Parchear. 3) Restringir acceso."},{"id":"CVE-2026-124006","producto":"XWEB EVO <= 5.8.8","cvss":9.2,"severidad":"Critica","mitre":null,"explotacion":"sin explotacion confirmada","parche":"Actualizar segun aviso del fabricante.","runbook":"1) Identificar instancias. 2) Parchear. 3) Rotar credenciales root derivables."},{"id":"CVE-2026-103813","producto":"Dell PowerStore","cvss":9.1,"severidad":"Critica","mitre":null,"explotacion":"sin explotacion confirmada","parche":"Actualizar segun aviso de Dell.","runbook":"1) Inventariar equipos. 2) Parchear. 3) Revisar cuentas de bajos privilegios."},{"id":"CVE-2026-125055","producto":"Plugin WordPress Chatterbug Forms","cvss":9.8,"severidad":"Critica","mitre":null,"explotacion":"sin explotacion confirmada","parche":"Actualizar o desactivar el plugin.","runbook":"1) Inventariar sitios WordPress. 2) Actualizar o desactivar. 3) Buscar archivos subidos inesperados."},{"id":"CVE-2026-119077","producto":"Plugin WordPress ELEX HelpDesk & Ticketing","cvss":9.8,"severidad":"Critica","mitre":null,"explotacion":"sin explotacion confirmada","parche":"Actualizar o desactivar el plugin.","runbook":"1) Inventariar sitios WordPress. 2) Actualizar o desactivar. 3) Buscar objetos PHP inyectados."},{"id":"CVE-2026-124194","producto":"Microsoft Outlook","cvss":6.5,"severidad":"Media","mitre":null,"explotacion":"KEV","parche":"Parche de noviembre (Patch Tuesday).","runbook":"1) Confirmar despliegue del parche. 2) Bloquear NTLM saliente. 3) Alertar sobre trafico NTLMv2 hacia externos tras abrir .msg."},{"id":"CVE-2026-109618","producto":"PHP2Shell (CVE-2026-109618/109619): portales Mobile Access de Check Point e interfaces de gestion PAN-OS","cvss":9.2,"severidad":"Critica","mitre":null,"explotacion":"explotada en la calle","parche":"Parchear portal Mobile Access e interfaces de gestion PAN-OS.","runbook":"1) Inventariar portales e interfaces de gestion expuestas. 2) Parchear. 3) Buscar webshells PHP en plantillas de login."}],"otras_amenazas":[]}
-```
