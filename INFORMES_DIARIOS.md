@@ -138,6 +138,13 @@
 | 5 | Detecciones | Desplegar reglas Sigma para los IOCs anteriores, ajustar umbrales para reducir falsos positivos. | SIEM |
 | 6 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
+# 📋 Informe CTI Diario - 2026-11-26
+
+**Fecha del informe:** 27/11/2026  **Cobertura:** Novedades del miércoles 26 de noviembre de 2026 (America/Santiago)
+**Fuentes:** CISA (KEV/Alertas), NIST NVD, MITRE ATT&CK, CERTs, fabricantes oficiales, VulnCheck KEV, Shadowserver, GitHub Security Advisories.
+
+> 🔴 **Resumen:** CISA añadió ambos CVE al KEV el 23/11 con plazo FCEB 26/11. NVD publicó los CVE de WordPress y Budibase el 26/11.
+
 ## 1. Atender primero
 
 ### Top 5 atacar hoy
