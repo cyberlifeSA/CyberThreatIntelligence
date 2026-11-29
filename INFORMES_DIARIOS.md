@@ -53,6 +53,16 @@
 | 5 | Mejoras de proceso | Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL. |
 
 
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+
 ## META DEL PANEL (no se muestra en la tarjeta)
 
 `json
@@ -114,6 +124,16 @@
 | 5 |  | Mejora de proceso: Inventario de instancias GeoServer/Drupal/Traefik, verificación de versiones EOL. |
 
 
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+
 ## 1. Atender primero
 
 ### Top 5 atacar hoy
@@ -158,6 +178,16 @@
 | 4 |  | Automatización: Integrar KEV en el flujo de parcheo con alertas de plazo. |
 | 5 |  | Mejora de proceso: Inventario de plugins WordPress y versiones de Budibase. |
 
+
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ## META DEL PANEL (no se muestra en la tarjeta)
 
@@ -220,6 +250,16 @@
 | 5 | Mejoras de proceso | Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL. |
 
 
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+
 ## META DEL PANEL (no se muestra en la tarjeta)
 <!--
 {"fecha":"2026-11-25","cves":[{"id":"CVE-2026-133275","producto":"Mitel MiCollab","cvss":5.3,"severidad":"Media","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab, restringir acceso externo AWV, revisar logs de subida de archivos","epss":null,"iocs":[],"sigma":"detection: Mitel_micollab_arbitrary_file_upload","playbook":{"triage":["Verificar versión MiCollab","Revisar logs AWV"],"contencion":["Restringir acceso externo AWV","Aplicar parche"],"verificacion":["Confirmar versión 10.3.0.18","Validar logs limpios"]}}, {"id":"CVE-2026-133303","producto":"Mitel MiCollab","cvss":9.0,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab, revisar inyección XML en AWV","epss":null,"iocs":[],"sigma":"detection: Mitel_micollab_xml_injection","playbook":{"triage":["Verificar versión","Revisar logs XML"],"contencion":["Aplicar parche","Restringir AWV"],"verificacion":["Confirmar parche","Validar sin comandos ejecutados"]}}, {"id":"CVE-2026-133311","producto":"Mitel MiCollab","cvss":5.9,"severidad":"Media","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab, revisar accesos no autorizados","epss":null,"iocs":[],"sigma":"detection: Mitel_micollab_unauth_access","playbook":{"triage":["Verificar versión","Revisar logs de acceso"],"contencion":["Aplicar parche"],"verificacion":["Confirmar versión","Validar sin fugas"]}}, {"id":"CVE-2026-133323","producto":"Mitel MiCollab","cvss":10.0,"severidad":"Critica","mitre":{"id":"T1059","nombre":"Command and Scripting Interpreter"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab, buscar ejecución de comandos en AWV","epss":null,"iocs":[],"sigma":"detection: Mitel_micollab_command_injection","playbook":{"triage":["Verificar versión","Buscar comandos ejecutados"],"contencion":["Aplicar parche","Aislar AWV"],"verificacion":["Confirmar versión","Validar sin RCE"]}}, {"id":"CVE-2026-133324","producto":"Mitel MiCollab","cvss":5.3,"severidad":"Media","mitre":{"id":"T1078","nombre":"Valid Accounts"},"explotacion":"KEV","parche":"Actualizar a 10.3.0.18 + parche","runbook":"Actualizar MiCollab, revisar bypass de autenticación","epss":null,"iocs":[],"sigma":"detection: Mitel_micollab_auth_bypass","playbook":{"triage":["Verificar versión","Revisar logs auth"],"contencion":["Aplicar parche"],"verificacion":["Confirmar versión","Validar auth"]}}, {"id":"CVE-2026-133469","producto":"Vates Xen Orchestra","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1078","nombre":"Valid Accounts"},"explotacion":"KEV","parche":"Parchear Xen Orchestra","runbook":"Parchear, bloquear IP 91.211.251.112, revisar tokens vacíos","epss":null,"iocs":["91.211.251.112:8001","ustar3rqxgnskzgnwkgpofgtvxevm6cx3lxdbwt4mndtveqyaohid.onion:3333"],"sigma":"detection: Xen_orchestra_empty_json_token_bypass","playbook":{"triage":["Revisar tokens vacíos","Buscar acciones admin"],"contencion":["Bloquear IPs","Parchear"],"verificacion":["Confirmar parche","Validar sin bypass"]}}, {"id":"CVE-2026-103406","producto":"HPE Juniper Session Smart","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1059","nombre":"Command and Scripting Interpreter"},"explotacion":"KEV","parche":"Actualizar Session Smart","runbook":"Actualizar, revisar salt minion IDs sospechosos","epss":null,"iocs":[],"sigma":"detection: Juniper_session_smart_salt_minion_injection","playbook":{"triage":["Revisar salt minion IDs","Buscar comandos root"],"contencion":["Actualizar firmware"],"verificacion":["Confirmar versión","Validar sin RCE"]}}, {"id":"CVE-2023-25914","producto":"Danfoss AK-SM 800A","cvss":8.8,"severidad":"Alta","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"KEV","parche":"Actualizar firmware","runbook":"Parchear firmware, revisar acceso XML","epss":null,"iocs":[],"sigma":"detection: Danfoss_aksm800a_path_traversal","playbook":{"triage":["Verificar firmware","Revisar logs XML"],"contencion":["Parchear"],"verificacion":["Confirmar firmware","Validar sin traversal"]}}, {"id":"CVE-2023-25915","producto":"Danfoss AK-SM 800A","cvss":9.9,"severidad":"Critica","mitre":{"id":"T1059","nombre":"Command and Scripting Interpreter"},"explotacion":"KEV","parche":"Actualizar firmware","runbook":"Parchear firmware, buscar comandos ejecutados","epss":null,"iocs":[],"sigma":"detection: Danfoss_aksm800a_command_injection","playbook":{"triage":["Verificar firmware","Buscar comandos"],"contencion":["Parchear"],"verificacion":["Confirmar firmware","Validar sin RCE"]}}, {"id":"CVE-2025-41450","producto":"Danfoss AK-SM 800A","cvss":8.5,"severidad":"Alta","mitre":{"id":"T1078","nombre":"Valid Accounts"},"explotacion":"KEV","parche":"Actualizar firmware","runbook":"Parchear firmware, revisar informes web generados","epss":null,"iocs":[],"sigma":"detection: Danfoss_aksm800a_info_disclosure","playbook":{"triage":["Verificar firmware","Revisar informes web"],"contencion":["Parchear"],"verificacion":["Confirmar firmware","Validar sin fuga"]}}, {"id":"CVE-2026-129713","producto":"Danfoss AK-SM 8xxA","cvss":9.8,"severidad":"Critica","mitre":{"id":"T1190","nombre":"Exploit Public-Facing Application"},"explotacion":"sin explotacion confirmada","parche":"Sin parche (previsto 5.5.X), mitigaciones temporales","runbook":"Aplicar VPN/Strict mode/aislamiento, monitorear CGI POST","epss":null,"iocs":[],"sigma":"detection: Danfoss_aksm8xxa_cgi_buffer_overflow","playbook":{"triage":["Verificar versión ≤5.4.0","Monitorear CGI POST"],"contencion":["VPN/Strict mode","Aislar red OT"],"verificacion":["Confirmar mitigaciones","Validar sin explotación"]}}],"otras_amenazas":[{"nombre":"Shahid Kaveh (Cyber Aveng3rs)","tipo":"APT","resumen":"Unidad cibernética iraní vinculada a ataques a supermercados europeos usando Danfoss AK-SM 800A."}]}
@@ -280,6 +320,16 @@
 | 5 | Mejoras de proceso | Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL. |
 
 
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+
 ## META DEL PANEL (no se muestra en la tarjeta)
 
 -->json
@@ -333,6 +383,16 @@ echo done
 4. 🟡 **Mejoras de proceso:** Documentar estado de remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno.
 
 
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+
 ## 1. Atender primero
 
 ### Top 5 atacar hoy
@@ -372,6 +432,16 @@ echo done
 4. 🟡 **Mejoras de proceso:** Documentar estado de remediación por CVE antes de deadlines 23/11 y 24/11.
 
 
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+
 ## 1. Atender primero
 
 ### Top 5 atacar hoy
@@ -410,6 +480,16 @@ echo done
 3. 🟢 **Tuning de detecciones:** Mantener reglas Sigma/YARA existentes, alertar ante nuevas adiciones KEV.
 4. 🟢 **Mejoras de proceso:** Documentar estado de remediación por CVE antes del deadline 23/11.
 
+
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ## 1. Atender primero
 
@@ -458,6 +538,16 @@ echo done
 4. 🟠 **Tuning de detecciones:** Crear reglas Sigma para deserialización Java en XML-RPC (Apache Roller), alertar sobre accesos al Syslog service de vCenter desde IPs no reconocidas, detectar RPC commands anómalos en Expressway database service.
 5. 🟡 **Automatización:** Integrar KEV en pipeline de priorización, alertar automáticamente ante nuevas adiciones con deadline federal, monitorear NVD para CVEs con PoC público en Java deserialization.
 6. 🟡 **Mejoras de proceso:** Documentar estado de remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de software expuesto a Internet (vCenter, Roller, Expressway, SonicWall).
+
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ---
 
@@ -604,6 +694,16 @@ echo done
 5. 🟡 **Automatización:** Integrar KEV en pipeline de priorización, alertar automáticamente ante nuevas adiciones con deadline federal, monitorear NVD para CVEs con PoC público en HTTP/2.
 6. 🟡 **Mejoras de proceso:** Documentar estado de remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de software expuesto a Internet (NGINX, Synology, REDCap).
 
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+
 ---
 
 
@@ -736,6 +836,16 @@ echo done
 | 5 | Mejoras de proceso | Documentar tiempo de detección a remediación por CVE, usar fechas KEV (BOD 26-04) como SLA interno, mantener inventario actualizado de activos expuestos y versiones EOL. |
 
 
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+
 ## 5. Novedades del 17/11
 
 ### 5.1 KEV / explotación confirmada
@@ -800,6 +910,16 @@ echo done
 | 4 | Automatización | Integrar EPSS en el pipeline de priorización, exportar catálogo CVE a SIEM para correlación con inventario de activos, automatizar alertas ante dispositivos EOL sin parche. |
 | 5 | Mejoras de proceso | Definir SLA interno de parcheo alineado a fechas KEV (BOD 26-04), documentar estado de remediación por CVE, verificar parcheo post-deadline federal del 16/11. |
 
+
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ---
 
@@ -900,6 +1020,16 @@ echo done
 | 5 | Mejoras de proceso | Definir SLA interno de parcheo alineado a fechas KEV (BOD 26-04), documentar estado de remediación por CVE, verificar parcheo post-deadline federal. |
 
 
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+
 ---
 
 
@@ -979,6 +1109,16 @@ echo done
 | 5 | Mejoras de proceso | Definir SLA interno de parcheo alineado a fechas KEV (BOD 26-04), documentar estado de remediación por CVE, mantener inventario de dispositivos EOL con plan de reemplazo. |
 
 
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
+
 ---
 
 
@@ -1036,6 +1176,16 @@ echo done
 | 4 | Automatización | Integrar alertas de CISA KEV con deadline federal en pipeline de tickets, automatizar verificación de versiones parcheadas. |
 | 5 | Mejoras de proceso | Usar vencimiento federal 16/11 como tope interno de parcheo en activos expuestos, documentar estado de remediación por CVE. |
 
+
+
+## 4. Recomendaciones para Threat Hunter Junior
+
+| # | CVE / Amenaza | Acción de hunting | Fuente de logs |
+|---|---|---|---|
+| 1 | CVEs del día | Buscar IOCs (IPs, hashes, dominios, rutas de webshell) en logs de firewall, proxy y endpoints. | Firewall, proxy, EDR |
+| 2 | Detecciones | Desplegar reglas Sigma/YARA de los CVEs informados y ajustar umbrales para reducir falsos positivos. | SIEM |
+| 3 | Movimiento lateral | Rastrear actividad lateral tras posible compromiso (autenticaciones anómalas, ejecución de comandos). | AD, EDR, Sysmon |
+| 4 | Monitoreo continuo | Vigilar nuevas adiciones al KEV de CISA y Shadowserver para explotación en Internet. | KEV, Shadowserver |
 
 ---
 
